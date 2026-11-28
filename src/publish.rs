@@ -19,7 +19,8 @@ use crate::content::{
     IDEA_POINTS, IDEA_STAGES, INSTALL_BACK, INSTALL_EXPERIMENTAL, INSTALLATION, INSTALLER,
     INSTALLER_DOES, INSTALLER_SOURCE, INSTALLER_UPDATES, Illustration, LICENSE, Media,
     ORGANIZATION, OWN_EMACS, OWN_EMACS_HEADLINE, PROJECTS, Platform, Point, Project, QUESTIONS,
-    QUESTIONS_HEADLINE, Question, REQUIREMENTS, SITE, TAGLINE, TITLE, X, illustrations,
+    QUESTIONS_HEADLINE, Question, REQUIREMENTS, RINGS_INSTITUTE, SITE, TAGLINE, TITLE, X,
+    illustrations,
 };
 #[cfg(not(target_arch = "wasm32"))]
 use crate::content::{Spotlight, Stage};
@@ -159,7 +160,11 @@ pub(crate) fn organization() -> String {
         json_string(&Node::Organization.id()),
         json_string(SITE),
         json_string(&format!("{SITE}{logo}")),
-        json_array([ORGANIZATION, X].into_iter().map(json_string)),
+        json_array(
+            [ORGANIZATION, X, RINGS_INSTITUTE]
+                .into_iter()
+                .map(json_string)
+        ),
     )
 }
 
@@ -693,6 +698,7 @@ pub fn llms_txt() -> String {
          - [Questions & Answers]({SITE}qa/)\n\
          - [LispMachineLab on GitHub]({ORGANIZATION})\n\
          - [LispM on X]({X})\n\
+         - [Research Institute for Network Geometry & Security (RINGS)]({RINGS_INSTITUTE})\n\
          - [The film]({SITE}{}): {}\n\
          - [Model servers for LispM Agent]({BACKENDS})\n\n\
          LispM's projects are all free software, under the GNU Affero General Public License, version 3 or later. {CREDITS}",
@@ -767,9 +773,10 @@ mod tests {
             assert!(ld.contains(platform.requirements()), "{}", platform.name());
         }
         assert!(ld.contains(&format!(
-            "\"sameAs\":[{},{}]",
+            "\"sameAs\":[{},{},{}]",
             json_string(ORGANIZATION),
-            json_string(X)
+            json_string(X),
+            json_string(RINGS_INSTITUTE),
         )));
         assert!(!head().trim_end_matches("</script>").contains("</script"));
         assert_eq!(ld.matches('{').count(), ld.matches('}').count());

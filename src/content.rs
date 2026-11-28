@@ -1785,6 +1785,9 @@ pub const ORGANIZATION: &str = "https://github.com/LispMachineLab";
 /// LispM's account on X.
 pub const X: &str = "https://x.com/lispm_ai";
 
+/// The research institute publishing LispM's technical monographs.
+pub const RINGS_INSTITUTE: &str = "https://rings.edu.rs/";
+
 /// Where to read about other model servers.
 pub const BACKENDS: &str = "https://github.com/LispMachineLab/lispm-agent#backends";
 
