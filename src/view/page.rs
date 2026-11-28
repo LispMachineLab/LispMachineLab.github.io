@@ -12,7 +12,8 @@ use crate::content::{
     EXPLORE_HEADLINE, EXPLORE_LEAD, FILM, HERO_EYEBROW, HOME_QUESTION_COUNT, IDEA, IDEA_HEADLINE,
     IDEA_POINTS, IDEA_STAGES, INSTALLATION, INSTALLER_DOES, INSTALLER_SOURCE, INSTALLER_UPDATES,
     Media, ORGANIZATION, PLATFORMS, PRIVACY, PROJECTS, Platform, Point, QA, QUESTIONS,
-    QUESTIONS_HEADLINE, QUESTIONS_LEAD, REMOTE, REQUIREMENTS, SUMMARY, Spotlight, Step, TAGLINE, X,
+    QUESTIONS_HEADLINE, QUESTIONS_LEAD, REMOTE, REQUIREMENTS, RINGS_INSTITUTE, SUMMARY, Spotlight,
+    Step, TAGLINE, X,
 };
 
 use crate::effects;
@@ -511,7 +512,14 @@ pub(crate) fn footer(place: Place) -> Html {
                 <li><a href="/llms-full.txt">{ "llms-full.txt" }</a></li>
                 <li><a href={PRIVACY}>{ "Privacy" }</a></li>
             </ul>
-            <p>{ "Free software, under the GNU Affero General Public License, version 3 or later." }</p>
+            <p>
+                { "Free software, under the GNU Affero General Public License, version 3 or later · " }
+                { outward(
+                    RINGS_INSTITUTE,
+                    "",
+                    "Research Institute for Network Geometry & Security (RINGS)",
+                ) }
+            </p>
             if place == Place::Home {
                 <p class="credits">{ CREDITS }</p>
             }
