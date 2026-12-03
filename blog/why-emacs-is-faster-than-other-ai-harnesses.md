@@ -36,4 +36,10 @@ With normal JSON tool calling, the model has to do 40 reads and 10 edits in 50 s
 
 That brings 50 rounds and 45,455 tokens down to 1 round and 255 tokens, taking about a second instead of a minute of waiting on API calls.
 
+Since LispM is written in Elisp, we also tested [Rings](https://github.com/RingsNetwork/rings-node), a Rust repo (1,002 `.rs` files, 13.63 MB, ~360k lines), without `treesit` and with `treesit`.
+
+![Benchmark table on 1,002 Rust files comparing CLI tools against Emacs without treesit and Emacs with treesit](/assets/blog/why-emacs-is-faster-than-other-ai-harnesses/fig-4.webp)
+
+On 1,002 Rust files, `rg` wins cold search on Linux, Emacs buffers still win on slices and open files, and `treesit` brings 30-symbol lookup down to 5 microseconds.
+
 Emacs is 50 years old, and I honestly thought building on top of it meant giving up speed. After running the benchmarks, the result was the exact opposite.
