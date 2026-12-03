@@ -121,7 +121,34 @@ pub(crate) fn named_paths(body: &str) -> Vec<&str> {
 }
 
 /// The posts, the latest first.
-pub static POSTS: [Post; 4] = [
+pub static POSTS: [Post; 5] = [
+    Post {
+        slug: "why-emacs-is-faster-than-other-ai-harnesses",
+        title: "Why Emacs Is Faster Than Other AI Harnesses",
+        description: "Benchmarking native GNU Emacs against ripgrep, fd, find, sed, and \
+             sequential JSON tool calling across 260 Elisp files: how an in-process Lisp \
+             environment compares on file queries, symbol lookups, and multi-step edits.",
+        summary: "Benchmarking native Emacs against ripgrep, fd, sed, and JSON tool calls \
+             across 260 files: faster file slices, 50-us symbol lookups, and 1-round Lisp edits.",
+        keywords: "Emacs AI agent harness, ripgrep vs Emacs benchmark, GNU Emacs introspection, \
+             LispM run_lisp, Claude Code vs Emacs, Codex harness benchmark, Lisp Machine AI, \
+             LispM",
+        date: Date {
+            year: 2026,
+            month: 12,
+            day: 3,
+        },
+        author: RYAN_KUNG,
+        cover: Picture {
+            src: "/assets/blog/why-emacs-is-faster-than-other-ai-harnesses/cover.webp",
+            alt: "Benchmark summary comparing CLI and sequential JSON tool calls against native \
+                  Emacs across file finding, 20-file slicing, open-buffer literal search, \
+                  30-symbol lookup, and 40-file edits.",
+        },
+        card: "/assets/blog/why-emacs-is-faster-than-other-ai-harnesses/card.png",
+        on_x: None,
+        body: include_str!("../../blog/why-emacs-is-faster-than-other-ai-harnesses.md"),
+    },
     Post {
         slug: "zero-lock-how-lispm-kernel-made-emacs-157x-faster",
         title: "Zero Lock: How LispM-Kernel Made Emacs 157x Faster",
