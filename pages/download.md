@@ -4,7 +4,7 @@ One line installs LispM, the open-source Emacs AI agent harness, on macOS or GNU
 curl -fsSL https://lispm.ai/install.sh | sh
 ```
 
-The installer script at [install.sh](https://github.com/LispMachineLab/lispm-desktop/blob/main/install.sh)
+The installer script at [install.sh](https://github.com/LispMachineLab/lispm/blob/main/desktop/install.sh)
 keeps LispM's files locally in `~/.lispm`. On a Mac (`macOS 11` or later, on Apple silicon or Intel) LispM
 installs Apple's command line tools if they are missing and puts `LispM.app` in `Applications`. On
 GNU/Linux (`Debian 12` or `13`, or `Ubuntu 22.04` or `24.04`, on `amd64` or `arm64`) LispM installs
@@ -13,7 +13,7 @@ system, and adds the `lispm` command and LispM to the applications menu.
 
 From then on, Software Update in LispM brings new releases automatically, and running the install line
 again updates LispM too. To uninstall LispM, see
-[LispM Desktop's installation guide](https://github.com/LispMachineLab/lispm-desktop#installation).
+[LispM's installation guide](https://github.com/LispMachineLab/lispm#installation).
 
 ## LispM Experimental (GNU Emacs 32)
 
