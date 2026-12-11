@@ -227,10 +227,7 @@ fn the_install_line_runs_the_installer_served_here() {
         .replace("github.com", "raw.githubusercontent.com")
         .replace("/blob/main/", "/${release:-main}/");
     assert!(served.contains(&source), "{source}");
-    assert!(
-        served
-            .contains("https://api.github.com/repos/LispMachineLab/lispm-desktop/releases/latest")
-    );
+    assert!(served.contains("https://api.github.com/repos/LispMachineLab/lispm/releases/latest"));
     let index = std::fs::read_to_string(root.join("index.html")).unwrap_or_default();
     assert!(index.contains(&format!("rel=\"copy-file\" href=\"static/{INSTALLER}\"")));
     assert!(INSTALLER_SOURCE.starts_with(ORGANIZATION));

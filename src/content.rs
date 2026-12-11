@@ -1704,17 +1704,17 @@ pub const PLATFORMS: &str = "Free, for macOS and GNU/Linux.";
 /// What LispM runs on everywhere, and what it costs.
 pub const REQUIREMENTS: &str = "On GNU Emacs 31.1. Free.";
 
-/// The installer, served beside the page; it runs lispm-desktop's.
+/// The installer, served beside the page; it runs LispM's desktop/install.sh.
 pub const INSTALLER: &str = "install.sh";
 
 /// The installer the served one runs, to read before running it: the
-/// served one runs it as of lispm-desktop's latest release, main's before
+/// served one runs it as of lispm's latest release, main's before
 /// the first.
 pub const INSTALLER_SOURCE: &str =
-    "https://github.com/LispMachineLab/lispm-desktop/blob/main/install.sh";
+    "https://github.com/LispMachineLab/lispm/blob/main/desktop/install.sh";
 
-/// LispM Desktop's guide to installing LispM, uninstalling it too.
-pub const INSTALLATION: &str = "https://github.com/LispMachineLab/lispm-desktop#installation";
+/// LispM's guide to installing LispM, uninstalling it too.
+pub const INSTALLATION: &str = "https://github.com/LispMachineLab/lispm#installation";
 
 /// The line that installs LispM, or updates it, on every system.
 pub const INSTALL: Snippet = Snippet {
