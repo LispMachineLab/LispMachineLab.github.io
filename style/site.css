@@ -1111,6 +1111,12 @@ code {
   font-size: 13px;
 }
 
+.mode-config-links {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
 @media (max-width: 760px) {
   .mode-config {
     grid-template-columns: minmax(0, 1fr);

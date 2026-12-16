@@ -368,15 +368,24 @@ pub fn browser() -> Html {
                     { subpage_stages(&BROWSER_STAGES) }
                     <div class="mode-config">
                         <div class="mode-config-head">
-                            <h2>{ "Install in your own GNU Emacs" }</h2>
+                            <h2>{ "Install standalone in your own GNU Emacs" }</h2>
                             <p>
-                                { "LispM Browser runs inside LispM Desktop as a Netscape Communicator \
-                                   window, or stands alone in GNU Emacs 30.1+ built with xwidgets:" }
+                                { "LispM Browser is fully decoupled with zero dependencies on \
+                                   LispM Desktop or LispM Agent. Requires GNU Emacs 30.1+ built \
+                                   with xwidgets (macOS NS or Linux WebKitGTK; Chrome extensions \
+                                   require macOS 15.4+ and Swift), or install LispM for a prebuilt \
+                                   GNU Emacs 31.1 with xwidgets." }
                             </p>
                         </div>
-                        <code class="theme-setting">
-                            { "(use-package lispm-browser :vc (:url \"https://github.com/LispMachineLab/lispm-browser\" :rev :newest) :config (lispm-browser-setup))" }
-                        </code>
+                        <div class="mode-config-code">
+                            <code class="theme-setting">
+                                { "(use-package lispm-browser :vc (:url \"https://github.com/LispMachineLab/lispm-browser\" :rev :newest) :config (lispm-browser-setup))" }
+                            </code>
+                            <p class="mode-config-links">
+                                { "Standalone releases: " }
+                                { outward("https://github.com/LispMachineLab/lispm-browser/releases", "", "github.com/LispMachineLab/lispm-browser/releases") }
+                            </p>
+                        </div>
                     </div>
                     { points(&BROWSER_POINTS) }
                 </section>
@@ -395,6 +404,7 @@ pub fn browser() -> Html {
                         <a class="button primary" href={DOWNLOAD}>
                             { "Download LispM" }
                         </a>
+                        { outward("https://github.com/LispMachineLab/lispm-browser/releases", "button", "Standalone Releases") }
                         <a class="button" href={DESKTOP}>
                             { "LispM Desktop" }
                         </a>
