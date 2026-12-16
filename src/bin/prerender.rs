@@ -22,10 +22,12 @@ mod native {
     use lispm_site::blog::POSTS;
     use lispm_site::blog::feed;
     use lispm_site::blog::publish::{self as blog, BlogError};
+    use lispm_site::content::DESKTOP_THEMES;
     use lispm_site::pages::{self, PAGES};
     use lispm_site::publish::{self, PublishError};
     use lispm_site::view::blog::{
-        Agent, Apps, Blog, Desktop, Missing, PostPage, PostProps, Questions, Remote,
+        Agent, Apps, Blog, Browser, Desktop, DesktopMode, DesktopModeProps, Missing, PostPage,
+        PostProps, Questions, Remote,
     };
     use lispm_site::view::page::App;
     use lispm_site::view::pages::{Standalone, StandaloneProps};
@@ -184,6 +186,25 @@ mod native {
             &blog::desktop_head(),
             &links,
             &desktop,
+        )?;
+        for theme in &DESKTOP_THEMES {
+            let mode = render(
+                LocalServerRenderer::<DesktopMode>::with_props(DesktopModeProps { theme })
+                    .hydratable(false),
+            )?;
+            write_page(
+                &directory.join("desktop").join(theme.key),
+                &blog::desktop_mode_head(theme),
+                &links,
+                &mode,
+            )?;
+        }
+        let browser = render(LocalServerRenderer::<Browser>::new().hydratable(false))?;
+        write_page(
+            &directory.join("browser"),
+            &blog::browser_head(),
+            &links,
+            &browser,
         )?;
         let apps = render(LocalServerRenderer::<Apps>::new().hydratable(false))?;
         write_page(&directory.join("apps"), &blog::apps_head(), &links, &apps)?;

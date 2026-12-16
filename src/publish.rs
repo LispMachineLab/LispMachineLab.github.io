@@ -13,7 +13,8 @@ use std::fmt::{self, Write as _};
 
 use crate::content::{
     Anchor, BACKENDS, BENCHMARK_EYEBROW, BENCHMARK_HEADLINE, BENCHMARK_LEAD, BENCHMARK_ROWS,
-    BENCHMARK_STATS, CHAPTERS, CREDITS, Chapter, Clip, DEFINITION, DESCRIPTION, DESKTOP_THEMES,
+    BENCHMARK_STATS, BROWSER, BROWSER_DESCRIPTION, BROWSER_FAQS, BROWSER_KEYWORDS, BROWSER_POINTS,
+    BROWSER_STAGES, CHAPTERS, CREDITS, Chapter, Clip, DEFINITION, DESCRIPTION, DESKTOP_THEMES,
     DOWNLOAD, DOWNLOAD_LEAD, DOWNLOAD_STEPS, EXPERIMENTAL, EXPERIMENTAL_BACK,
     EXPERIMENTAL_HEADLINE, EXPLORE_CARDS, FILM, HOME_QUESTION_COUNT, IDEA, IDEA_HEADLINE,
     IDEA_POINTS, IDEA_STAGES, INSTALL_BACK, INSTALL_EXPERIMENTAL, INSTALLATION, INSTALLER,
@@ -107,10 +108,11 @@ const EMACS: (&str, &str) = (
 const LISP_MACHINE: &str = "https://en.wikipedia.org/wiki/Lisp_machine";
 
 /// What LispM is about, as words to search it by.
-pub const KEYWORDS: &str = "Emacs AI agent harness, Emacs agent harness, GNU Emacs AI coding \
-     agent, LispM, Lisp Machine, Emacs Lisp tool use, Elisp agent, org-mode AI chat, MCP Emacs, \
-     Claude Code Emacs, Codex Emacs, Antigravity, Hermes, gptel alternative, agent-shell, \
-     FrontierHarness, Terminal-Bench, Common Lisp Emacs kernel, lispm-kernel, lock-free CSP";
+pub const KEYWORDS: &str = "Emacs Lisp AI agent harness, Emacs AI agent harness, Emacs-native \
+     agent runtime, Emacs agent harness, GNU Emacs AI coding agent, LispM, Lisp Machine, Emacs \
+     Lisp tool use, Elisp agent, org-mode AI chat, MCP Emacs, Claude Code Emacs, Codex Emacs, \
+     Antigravity, Hermes, gptel, agent-shell, macher-agent, anvil.el, FrontierHarness, \
+     Terminal-Bench, Common Lisp Emacs kernel, lispm-kernel, lock-free CSP";
 
 /// The JSON-LD nodes that every page names by id.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -224,7 +226,7 @@ fn emacs() -> String {
 }
 
 /// Formats `items` as schema.org Question objects, each with its answer.
-fn format_questions<'a>(items: impl Iterator<Item = &'a Question>) -> String {
+pub(crate) fn format_questions<'a>(items: impl Iterator<Item = &'a Question>) -> String {
     json_array(items.map(|question| {
         format!(
             "{{\"@type\":\"Question\",\"name\":{},\"acceptedAnswer\":{{\"@type\":\"Answer\",\
@@ -487,11 +489,22 @@ fn markdown_chapter(chapter: &Chapter) -> String {
         for theme in &DESKTOP_THEMES {
             let _ = writeln!(
                 out,
-                "- **{} — {}**: {} (`{}`)",
-                theme.eyebrow, theme.title, theme.description, theme.setting
+                "#### [{} — {}]({SITE}{})\n\n{}\n\nSetting: `{}`\n",
+                theme.eyebrow,
+                theme.title,
+                theme.path.trim_start_matches('/'),
+                theme.lead,
+                theme.setting
             );
+            for item in theme.highlights {
+                let _ = writeln!(out, "- {item}");
+            }
+            out.push('\n');
+            for faq in theme.faqs {
+                let _ = writeln!(out, "- **{}** {}", faq.question, faq.answer);
+            }
+            out.push('\n');
         }
-        out.push('\n');
     }
     for stage in chapter.stages {
         let _ = writeln!(out, "- **{}** {}", stage.headline, stage.text);
@@ -508,6 +521,26 @@ fn markdown_chapter(chapter: &Chapter) -> String {
     }
     out.push_str(&markdown_points(chapter.points));
     let _ = writeln!(out, "\nCode: {}\n", chapter.repository);
+    out
+}
+
+/// Returns LispM Browser's dedicated page as a Markdown section for llms.txt:
+/// its URL, summary, keywords, video walkthroughs, feature points and FAQs.
+fn markdown_browser() -> String {
+    let mut out = format!(
+        "## [LispM Browser]({SITE}{})\n\n{BROWSER_DESCRIPTION}\n\nKeywords: {BROWSER_KEYWORDS}\n\n",
+        BROWSER.trim_start_matches('/'),
+    );
+    for stage in &BROWSER_STAGES {
+        let _ = writeln!(out, "- **{}** {}", stage.headline, stage.text);
+    }
+    out.push('\n');
+    out.push_str(&markdown_points(&BROWSER_POINTS));
+    out.push('\n');
+    for faq in &BROWSER_FAQS {
+        let _ = writeln!(out, "- **{}** {}", faq.question, faq.answer);
+    }
+    out.push_str("\nCode: https://github.com/LispMachineLab/lispm-browser\n\n");
     out
 }
 
@@ -684,6 +717,7 @@ pub fn llms_txt() -> String {
     for chapter in &CHAPTERS {
         out.push_str(&markdown_chapter(chapter));
     }
+    out.push_str(&markdown_browser());
     out.push_str(&markdown_own_emacs());
     out.push_str(&markdown_projects());
     out.push_str(&markdown_screenshots());
@@ -692,6 +726,10 @@ pub fn llms_txt() -> String {
         "## Links\n\n\
          - [LispM Agent]({SITE}agent/)\n\
          - [LispM Desktop]({SITE}desktop/)\n\
+         - [Symbolics Open Genera 2.0 Mode]({SITE}desktop/genera/)\n\
+         - [Mac OS 9 Platinum & Dracula Mode]({SITE}desktop/platinum/)\n\
+         - [Windows 3.2 Workstation Mode]({SITE}desktop/win3/)\n\
+         - [LispM Browser]({SITE}browser/)\n\
          - [LispM App Store]({SITE}apps/)\n\
          - [LispM Remote]({SITE}lispm-remote/)\n\
          - [Download LispM]({SITE}download/)\n\

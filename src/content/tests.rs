@@ -334,6 +334,89 @@ fn everywhere_lispm_is_told_it_is_built_on_emacs_and_the_lisp_machine() {
 }
 
 #[test]
+fn every_desktop_mode_subpage_has_valid_meta_videos_and_points() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    for theme in DESKTOP_THEMES {
+        assert_eq!(theme.path, format!("/desktop/{}/", theme.key));
+        assert!(
+            theme.meta_title.chars().count() <= 60,
+            "{}",
+            theme.meta_title
+        );
+        assert!(
+            theme.meta_description.chars().count() <= 160,
+            "{}",
+            theme.meta_description
+        );
+        assert!(
+            !theme.keywords.is_empty() && theme.keywords.contains("LispM"),
+            "{}",
+            theme.key
+        );
+        assert!(
+            !theme.lead.is_empty() && theme.lead.contains("LispM"),
+            "{}",
+            theme.key
+        );
+        assert!(!theme.stages.is_empty(), "{}", theme.key);
+        assert!(!theme.points.is_empty(), "{}", theme.key);
+        for point in theme.points {
+            assert!(point.text.contains("LispM"), "{}", point.text);
+        }
+        assert!(!theme.faqs.is_empty(), "{}", theme.key);
+        for faq in theme.faqs {
+            assert!(faq.question.ends_with('?'), "{}", faq.question);
+            assert!(faq.answer.contains("LispM"), "{}", faq.answer);
+        }
+        let mut videos = 0;
+        for stage in theme.stages {
+            if let Some(clip) = stage.media.clip() {
+                assert!(
+                    clip.video.ends_with(".mp4") && root.join(clip.video).is_file(),
+                    "{}",
+                    clip.video
+                );
+                assert!(
+                    clip.poster.ends_with(".jpg") && root.join(clip.poster).is_file(),
+                    "{}",
+                    clip.poster
+                );
+                assert!(clip.description.contains("LispM"), "{}", clip.description);
+                videos += 1;
+            }
+        }
+        assert!(videos > 0, "mode {} must include video demos", theme.key);
+    }
+}
+
+#[test]
+fn browser_page_has_valid_meta_videos_points_and_faqs() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    assert_eq!(BROWSER, "/browser/");
+    assert!(BROWSER_DESCRIPTION.chars().count() <= 160);
+    assert!(BROWSER_KEYWORDS.contains("LispM Browser"));
+    assert_eq!(BROWSER_STAGES.len(), 2);
+    for stage in BROWSER_STAGES {
+        let clip = stage.media.clip();
+        assert!(clip.is_some(), "{}", stage.headline);
+        if let Some(clip) = clip {
+            assert!(root.join(clip.video).is_file(), "{}", clip.video);
+            assert!(root.join(clip.poster).is_file(), "{}", clip.poster);
+            assert!(clip.description.contains("LispM"), "{}", clip.description);
+        }
+    }
+    assert!(!BROWSER_POINTS.is_empty());
+    for point in BROWSER_POINTS {
+        assert!(point.text.contains("LispM Browser"), "{}", point.text);
+    }
+    assert!(!BROWSER_FAQS.is_empty());
+    for faq in BROWSER_FAQS {
+        assert!(faq.question.ends_with('?'), "{}", faq.question);
+        assert!(faq.answer.contains("LispM Browser"), "{}", faq.answer);
+    }
+}
+
+#[test]
 fn the_title_and_description_fit_where_search_engines_show_them() {
     assert!(TITLE.chars().count() <= 60, "{TITLE}");
     assert!(DESCRIPTION.chars().count() <= 160, "{DESCRIPTION}");

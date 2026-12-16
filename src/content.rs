@@ -330,14 +330,15 @@ pub const FILM: Clip = clip(
 );
 
 /// The eyebrow over the hero's headline.
-pub const HERO_EYEBROW: &str = "LispM · Emacs AI Agent Harness";
+pub const HERO_EYEBROW: &str = "LispM · Emacs Lisp AI Agent Harness";
 
 /// LispM's tagline.
 pub const TAGLINE: &str = "A Lisp Machine for agents.";
 
 /// The paragraph under the tagline.
-pub const SUMMARY: &str = "LispM is an open-source Emacs AI agent harness. Its agents run inside \
-     GNU Emacs: conversations are org documents, tools are Elisp, and Emacs itself is the harness.";
+pub const SUMMARY: &str = "LispM is an open-source Emacs Lisp AI agent harness and Emacs-native \
+     agent runtime. Conversations are org documents, tools are Elisp, and GNU Emacs itself is \
+     the harness.";
 
 /// The headline of the idea.
 pub const IDEA_HEADLINE: &str =
@@ -867,25 +868,241 @@ pub const AGENTS_POINTS: [Point; 6] = [
 pub struct DesktopTheme {
     /// Its Lisp symbol (`genera`, `platinum`, or `win3`).
     pub key: &'static str,
+    /// Its dedicated subpage path on the site, ending in `/`.
+    pub path: &'static str,
+    /// Its page title for browsers and search engines, within 60 characters.
+    pub meta_title: &'static str,
+    /// Its summary for search engines and shared links, within 160 characters.
+    pub meta_description: &'static str,
+    /// Mode-specific search and AI-retrieval keywords for `<meta name="keywords">` and JSON-LD.
+    pub keywords: &'static str,
     /// The era and workstation family it recreates.
     pub eyebrow: &'static str,
     /// Its name on the page.
     pub title: &'static str,
-    /// The paragraph describing how it works and looks.
+    /// The paragraph describing how it works and looks on cards.
     pub description: &'static str,
+    /// The fuller introduction shown at the top of the mode's own page.
+    pub lead: &'static str,
     /// Its signature interface elements.
     pub highlights: &'static [&'static str],
     /// How to select it in Emacs Lisp or Control Panels.
     pub setting: &'static str,
     /// A real screenshot of LispM Desktop running in this look.
     pub picture: Picture,
+    /// Video and text walkthrough stages shown on the mode's dedicated page.
+    pub stages: &'static [Stage],
+    /// Mode-specific interaction details shown on the mode's dedicated page.
+    pub points: &'static [Point],
+    /// Mode-specific frequently asked questions rendered on the page and in `FAQPage` JSON-LD.
+    pub faqs: &'static [Question],
 }
+
+/// Interaction details for Symbolics Open Genera 2.0 on `/desktop/genera/`.
+pub const GENERA_POINTS: [Point; 4] = [
+    Point {
+        title: "Dynamic Lisp Listener 1",
+        text: "LispM opens directly into a full-screen Listener with a Command: prompt that evaluates Emacs Lisp forms and routes plain-English tasks to LispM Agent without switching windows.",
+    },
+    Point {
+        title: "1-bit Dynamic Windows",
+        text: "LispM renders paper-white pane headers, bold-italic titles, 3px outer and 1px inner double-rule borders, 45° hatched scrollbars and right-click System Menus with rubber-band window sizing.",
+    },
+    Point {
+        title: "Who-Line & Mouse Documentation",
+        text: "LispM displays a white-ground Who-Line tracking live state (User Input vs. Agent Run) above a 2-line inverse-video Mouse Documentation Line showing active L / M / R bindings.",
+    },
+    Point {
+        title: "Terminal & SSH parity",
+        text: "LispM runs the same Dynamic Lisp Listener 1, Command: prompt, block-character λ and Who-Line in text mode when started with emacs -nw locally or over SSH.",
+    },
+];
+
+/// Frequently asked questions for Symbolics Open Genera 2.0 on `/desktop/genera/`.
+pub const GENERA_FAQS: [Question; 3] = [
+    Question {
+        question: "How do I enable Symbolics Open Genera 2.0 mode in LispM?",
+        answer: "In LispM Desktop, choose Symbolics Open Genera 2.0 at first start, switch live in Control Panels → Appearance, or evaluate (setopt lispm-desktop-look 'genera lispm-desktop-theme 'genera) in GNU Emacs without restarting.",
+    },
+    Question {
+        question: "How does the Command: prompt in Dynamic Lisp Listener 1 work?",
+        answer: "In LispM's Dynamic Lisp Listener 1, typing an S-expression at Command: evaluates Lisp inline inside GNU Emacs, while typing a plain-English coding task invokes LispM Agent and switches the bottom Who-Line from User Input to Agent Run.",
+    },
+    Question {
+        question: "Does LispM's Symbolics Open Genera mode run in a terminal or over SSH?",
+        answer: "Yes. Starting LispM with emacs -nw in any terminal emulator or over SSH renders Dynamic Lisp Listener 1, the block-character λ, the Command: prompt and the Who-Line in text mode.",
+    },
+];
+
+/// Video walkthrough stages for Mac OS 9 Platinum & Dracula on `/desktop/platinum/`.
+pub const PLATINUM_STAGES: [Stage; 5] = [
+    Stage {
+        headline: "Every project, a workspace.",
+        text: "LispM Desktop gives each project its own workspace on the Platinum desktop: Finder, editor, AI coding agents, Alacritty terminals and LispM Office together, plus remote projects over SSH.",
+        media: shown(
+            "assets/video/desktop.mp4",
+            "assets/video/desktop.jpg",
+            "LispM Desktop starting on its classic-style desktop, opening a project in GNU Emacs, and showing its workspaces.",
+            OPENED,
+        ),
+    },
+    Stage {
+        headline: "Platinum, Dracula and Coherence mode.",
+        text: "In LispM Desktop, switch between light Mac OS 9 Platinum and dark Dracula at any time, drag floating windows off the desktop onto your macOS screen in Coherence mode, or hide and restore the desktop with C-c h.",
+        media: shown(
+            "assets/video/windows.mp4",
+            "assets/video/windows.jpg",
+            "LispM Desktop in Coherence mode: a window is dragged off the desktop, the desktop hides and comes back, and the theme switches to Dracula.",
+            OPENED,
+        ),
+    },
+    Stage {
+        headline: "Standalone Mac apps in your Dock.",
+        text: "In LispM on macOS, hide the desktop with C-c h and open Stickies, the App Store, Tetris or any LispM app directly from the macOS Dock or Spotlight with its own Dock tile and menu bar.",
+        media: shown(
+            "assets/video/standalone-apps.mp4",
+            "assets/video/standalone-apps.jpg",
+            "With LispM's desktop hidden on macOS, Stickies, the App Store and Tetris are clicked in the Dock and open as standalone Mac applications with their own menu bars.",
+            GAINED,
+        ),
+    },
+    Stage {
+        headline: "LispM itself, one field away.",
+        text: "Press M-x ai or click the magnifying glass in LispM's top menu bar to drop one launcher field. Search installed apps, Control Panels and skills, or ask LispM's standing agent directly.",
+        media: shown(
+            "assets/video/lispm-bar.mp4",
+            "assets/video/lispm-bar.jpg",
+            "The LispM bar drops from the top menu bar when clicked, takes the request to play calm music and stick a note on the desktop, and drives Stickies and EMMS at once.",
+            GAINED,
+        ),
+    },
+    Stage {
+        headline: "The full desktop, inside a terminal.",
+        text: "Start LispM with emacs -nw in Kitty or Ghostty and the Platinum desktop, its menu bar, desktop icons over the Kitty graphics protocol and floating windows run inside your terminal.",
+        media: shown(
+            "assets/video/terminal-desktop.mp4",
+            "assets/video/terminal-desktop.jpg",
+            "LispM Desktop running inside a terminal via emacs -nw with graphical icons, menus and Conway's Game of Life in a floating window.",
+            GAINED,
+        ),
+    },
+];
+
+/// Interaction details for Mac OS 9 Platinum & Dracula on `/desktop/platinum/`.
+pub const PLATINUM_POINTS: [Point; 4] = [
+    Point {
+        title: "Application-aware top menu bar",
+        text: "In LispM's Platinum mode, the top menu bar beside the rainbow λ updates for the frontmost app, paired with the M-x ai launcher field, live clock and keyboard access via C-c m.",
+    },
+    Point {
+        title: "Pinstriped Platinum chrome",
+        text: "LispM draws pinstriped title bars with close, zoom and collapse (windowshade) boxes, Charcoal and Geneva typography, window-bottom placards, outline moves and Balloon Help.",
+    },
+    Point {
+        title: "Desktop icons & Control Strip",
+        text: "LispM arranges classic desktop icons along the right edge for home disk, Finder, Applications, App Store, Control Panels and Trash, with a collapsible Control Strip at the bottom left (C-c b).",
+    },
+    Point {
+        title: "Guided onboarding & Dracula theme",
+        text: "LispM includes an interactive Apple Guide tour (C-c ?) with coach marks and Show Me highlights, and lets you pair Platinum window chrome with dark Dracula colours at any time.",
+    },
+];
+
+/// Frequently asked questions for Mac OS 9 Platinum & Dracula on `/desktop/platinum/`.
+pub const PLATINUM_FAQS: [Question; 3] = [
+    Question {
+        question: "How do I switch between light Mac OS 9 Platinum and dark Dracula in LispM?",
+        answer: "In LispM Desktop, open Control Panels → Appearance to toggle between Platinum and Dracula colours live, or set (setopt lispm-desktop-look 'platinum lispm-desktop-theme 'dracula) in your Emacs init file.",
+    },
+    Question {
+        question: "How do Coherence mode and standalone Mac apps work in LispM Desktop?",
+        answer: "On macOS, LispM Desktop lets you drag any floating Emacs window past the desktop edge onto your Mac screen, hide the desktop with C-c h, and launch installed LispM apps from ~/Applications/LispM Apps via Spotlight or the Dock.",
+    },
+    Question {
+        question: "Can LispM's Platinum desktop run inside a terminal emulator?",
+        answer: "Yes. Running LispM with emacs -nw inside terminals that support the Kitty graphics protocol (Kitty, Ghostty, WezTerm or iTerm2 3.6) displays the menu bar, graphical desktop icons and floating windows inside the terminal.",
+    },
+];
+
+/// Video walkthrough stages for Windows 3.2 Workstation on `/desktop/win3/`.
+pub const WIN3_STAGES: [Stage; 3] = [
+    Stage {
+        headline: "Native AI coding agents in Emacs.",
+        text: "Inside LispM's Windows 3.2 workstation, LispM Agent runs with org-mode conversations, native Elisp tools, TODO approval gates and a shared sidebar for Claude Code and Codex.",
+        media: shown(
+            "assets/video/agent.mp4",
+            "assets/video/agent.jpg",
+            "LispM Agent fixing a failing test inside GNU Emacs: it reads the code, asks for approval, writes the fix, passes the tests, and evaluates Emacs Lisp to open two files side by side.",
+            OPENED,
+        ),
+    },
+    Stage {
+        headline: "Drop into Focus Mode at any time.",
+        text: "Press C-c T in LispM's Windows 3.2 desktop to enter the keyboard-only Focus Mode console with agent sessions on the left and a Lisp listener on the right, then return with every window intact.",
+        media: shown(
+            "assets/video/focus-mode.mp4",
+            "assets/video/focus-mode.jpg",
+            "LispM switches from the desktop into Focus Mode, runs a coding task from the keyboard, and returns to the desktop when told 'bring desktop back'.",
+            GAINED,
+        ),
+    },
+    Stage {
+        headline: "Built-in WebKit browser from the keyboard.",
+        text: "Open LispM Browser inside your Windows 3.2 frame for tabs, history, bookmarks and Vimium-style link hints with f, keeping documentation and coding agents in one GNU Emacs session.",
+        media: shown(
+            "assets/video/browser.mp4",
+            "assets/video/browser.jpg",
+            "LispM Browser opening a page, navigating from the location field, and labeling links to follow them from the keyboard.",
+            OPENED,
+        ),
+    },
+];
+
+/// Interaction details for Windows 3.2 Workstation on `/desktop/win3/`.
+pub const WIN3_POINTS: [Point; 4] = [
+    Point {
+        title: "Navy captions & control-menu box",
+        text: "LispM draws active Windows 3.2 windows with 18px navy (#000080) title bars, centered bold captions, a left control-menu box for window actions, and right-hand ▲ / ▼ minimize and maximize buttons.",
+    },
+    Point {
+        title: "In-window menu bars",
+        text: "In LispM's Windows 3.2 mode, each application window places its own menu bar directly under the title bar instead of using a shared top bar, matching classic Win32 spatial habits.",
+    },
+    Point {
+        title: "4px notched sizing borders",
+        text: "LispM wraps every Windows 3.2 frame in a 4-pixel black-outlined sizing border notched at the caption edges, paired with cut-corner push buttons, dotted focus rings and crossed [×] check boxes.",
+    },
+    Point {
+        title: "Left-aligned desktop & Task List",
+        text: "LispM aligns desktop icons down the left edge over classic VGA grey (#C0C0C0), supports double-click Task List switching and lets you switch to Genera or Platinum live in Control Panels.",
+    },
+];
+
+/// Frequently asked questions for Windows 3.2 Workstation on `/desktop/win3/`.
+pub const WIN3_FAQS: [Question; 3] = [
+    Question {
+        question: "How do I enable the Windows 3.2 workstation look in LispM?",
+        answer: "In LispM Desktop, select Windows 3.2 at first start, switch live in Control Panels → Appearance, or add (setopt lispm-desktop-look 'win3 lispm-desktop-theme 'win3) to your Emacs configuration.",
+    },
+    Question {
+        question: "How is LispM's Windows 3.2 mode different from Mac OS 9 Platinum?",
+        answer: "LispM's Windows 3.2 mode uses per-window menu bars under 18px navy (#000080) captions, left-aligned desktop icons over VGA grey (#C0C0C0), 4-pixel notched sizing borders and classic Win32 dialog controls instead of a shared top menu bar.",
+    },
+    Question {
+        question: "Do all LispM AI agents, LispM Browser and Focus Mode work in Windows 3.2 mode?",
+        answer: "Yes. Every LispM feature including native Elisp agents, Claude Code, Codex, LispM Office (C-c O), LispM Browser, the App Store and Focus Mode (C-c T) runs identically across Windows 3.2, Platinum and Genera.",
+    },
+];
 
 /// The three classic desktops LispM Desktop offers from the first start and
 /// in Control Panels → Appearance.
 pub const DESKTOP_THEMES: [DesktopTheme; 3] = [
     DesktopTheme {
         key: "genera",
+        path: "/desktop/genera/",
+        meta_title: "Symbolics Open Genera 2.0 in Emacs — LispM",
+        meta_description: "Run Symbolics Open Genera 2.0 in GNU Emacs: 1-bit monochrome Dynamic Windows, Dynamic Lisp Listener 1, Command: prompt, Who-Line and terminal mode.",
+        keywords: "Symbolics Open Genera 2.0, Lisp Machine desktop, Dynamic Windows Emacs, Dynamic Lisp Listener, 1-bit monochrome workstation, Zmacs, Who-Line, LispM Desktop, Emacs AI agent harness, emacs -nw",
         eyebrow: "Classic Lisp Machine",
         title: "Symbolics Open Genera 2.0",
         description: "A 1-bit monochrome Dynamic Windows workstation in LispM Desktop, \
@@ -893,6 +1110,10 @@ pub const DESKTOP_THEMES: [DesktopTheme; 3] = [
                       bar, LispM opens into a full-screen Dynamic Lisp Listener with a Command: \
                       prompt, Zmacs buffers, a white Who-Line and a 2-line inverse-video Mouse \
                       Documentation Line.",
+        lead: "LispM Desktop's Symbolics Open Genera 2.0 mode turns GNU Emacs into a 1-bit monochrome \
+               Dynamic Windows workstation. There is no top menu bar and no desktop icons: LispM opens \
+               directly into Dynamic Lisp Listener 1 where Lisp evaluation and AI coding agents share \
+               one Command: prompt.",
         highlights: &[
             "Full-screen Dynamic Lisp Listener 1 root screen with Command: prompt and quick-action buttons",
             "Paper-white pane headers, 1-bit double-rule borders (3px outer, 2px gap, 1px inner) and 45° hatched scrollbars",
@@ -909,15 +1130,26 @@ pub const DESKTOP_THEMES: [DesktopTheme; 3] = [
                           the right, and the Who-Line and inverse-video Mouse Documentation Line along \
                           the bottom.",
         },
+        stages: &IDEA_STAGES,
+        points: &GENERA_POINTS,
+        faqs: &GENERA_FAQS,
     },
     DesktopTheme {
         key: "platinum",
+        path: "/desktop/platinum/",
+        meta_title: "Mac OS 9 Platinum & Dracula Desktop in Emacs — LispM",
+        meta_description: "Run Mac OS 9 Platinum and Dracula in GNU Emacs: rainbow lambda menu bar, pinstriped windows, Coherence mode, standalone Mac apps and terminal desktop.",
+        keywords: "Mac OS 9 Platinum Emacs, classic Mac desktop Emacs, Dracula theme Emacs, Coherence mode macOS, standalone Mac apps Emacs, Kitty graphics protocol terminal desktop, LispM Desktop, Emacs AI agent harness",
         eyebrow: "Classic Mac OS",
         title: "Mac OS 9 Platinum & Dracula",
         description: "Mac OS 9's Platinum appearance in LispM Desktop in classic bevelled \
                       greys or dark Dracula colours. A top menu bar beside the rainbow λ changes \
                       with the frontmost application, pinstriped title bars carry close, zoom and \
                       collapse boxes, and a collapsible Control Strip waits at the bottom left.",
+        lead: "LispM Desktop's Mac OS 9 Platinum & Dracula mode brings classic bevelled greys or dark \
+               Dracula colours to GNU Emacs. A frontmost-app menu bar sits beside the rainbow λ, \
+               pinstriped windows drag off into Coherence mode on macOS, and LispM apps can launch \
+               standalone from the Dock.",
         highlights: &[
             "Top menu bar with the rainbow λ, frontmost app menus, M-x ai search field and live clock",
             "Pinstriped title bars with close, zoom and collapse (windowshade) boxes, Charcoal and Geneva type, and window-bottom placards",
@@ -933,15 +1165,25 @@ pub const DESKTOP_THEMES: [DesktopTheme; 3] = [
                           lambda, pinstriped Appearance window over the periwinkle desktop, and desktop \
                           icons along the right edge.",
         },
+        stages: &PLATINUM_STAGES,
+        points: &PLATINUM_POINTS,
+        faqs: &PLATINUM_FAQS,
     },
     DesktopTheme {
         key: "win3",
+        path: "/desktop/win3/",
+        meta_title: "Windows 3.2 Workstation Desktop in Emacs — LispM",
+        meta_description: "Run a classic Windows 3.2 workstation in GNU Emacs: VGA grey desktop, navy active title bars, in-window menu bars, 4px sizing borders and AI agents.",
+        keywords: "Windows 3.2 Emacs, Windows 3.1 desktop Emacs, Win32 workstation Emacs, classic Windows theme Emacs, VGA grey desktop, in-window menu bars, LispM Desktop, Emacs AI agent harness",
         eyebrow: "Classic Win32",
         title: "Windows 3.2 Workstation",
         description: "A Windows 3.2 and 3.1 workstation in LispM Desktop in classic VGA grey \
                       (#C0C0C0) with 3D bevels, navy (#000080) active title bars and white \
                       inactive captions, left control-menu boxes, minimize and maximize arrows, \
                       and 4-pixel notched sizing borders.",
+        lead: "LispM Desktop's Windows 3.2 Workstation mode brings classic VGA grey (#C0C0C0) Win32 \
+               chrome to GNU Emacs: 18px navy (#000080) active title bars, per-window menu bars and \
+               4-pixel notched sizing borders, backed by the full LispM AI agent harness.",
         highlights: &[
             "Windows Default VGA grey (#C0C0C0) desktop with icons aligned down the left edge and double-click Task List",
             "Navy (#000080) active captions, left control-menu slot, right ▲ / ▼ minimize and maximize buttons, and 4px notched sizing borders",
@@ -957,6 +1199,9 @@ pub const DESKTOP_THEMES: [DesktopTheme; 3] = [
                           box, minimize arrow button, 4-pixel notched sizing borders and desktop icons \
                           down the left edge.",
         },
+        stages: &WIN3_STAGES,
+        points: &WIN3_POINTS,
+        faqs: &WIN3_FAQS,
     },
 ];
 
@@ -1434,16 +1679,16 @@ pub const TITLE: &str = "Emacs AI Agent Harness: A Lisp Machine for Agents — L
 
 /// What search engines show under the title, within the 160 characters
 /// they show: what LispM is, and the agents it runs.
-pub const DESCRIPTION: &str = "LispM is an open-source Emacs AI agent harness built on GNU Emacs \
+pub const DESCRIPTION: &str = "LispM is an open-source Emacs Lisp AI agent harness on GNU Emacs \
      and the Lisp Machine: org-mode chats, Elisp tools, Claude Code and Codex on Mac and Linux.";
 
 /// What LispM is, in two sentences: the answer search engines, answer
 /// engines and language models are given everywhere they look, the page's
 /// first question, its JSON-LD and llms.txt.
-pub const DEFINITION: &str = "LispM is an open-source Emacs AI agent harness built on GNU Emacs \
-     and the ideas of the Lisp Machine, fifty years in the making. In LispM, AI coding agents \
-     live inside Emacs: conversations are org documents, tools are Elisp functions, and GNU Emacs \
-     itself is the harness.";
+pub const DEFINITION: &str = "LispM is an open-source Emacs Lisp AI agent harness and Emacs-native \
+     agent runtime built on GNU Emacs and the ideas of the Lisp Machine, fifty years in the \
+     making. In LispM, AI coding agents live inside Emacs: conversations are org documents, tools \
+     are Elisp functions, and GNU Emacs itself is the harness.";
 
 /// A question people ask about LispM, and its answer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -1469,8 +1714,8 @@ pub const HOME_QUESTION_COUNT: usize = 5;
 pub const AGENT: &str = "/agent/";
 
 /// The description of the Agent page for search engines, within 160 characters.
-pub const AGENT_DESCRIPTION: &str = "LispM Agent is an open-source Emacs AI agent harness in GNU \
-     Emacs: org-mode chats, Elisp tools, TODO approvals, MCP, Claude Code and Codex in one sidebar.";
+pub const AGENT_DESCRIPTION: &str = "LispM Agent is an Emacs Lisp AI agent harness and Emacs-native \
+     agent runtime: org-mode chats, Elisp tools, TODO approvals, MCP, Claude Code and Codex.";
 
 /// The Desktop page's path on the site.
 pub const DESKTOP: &str = "/desktop/";
@@ -1478,6 +1723,93 @@ pub const DESKTOP: &str = "/desktop/";
 /// The description of the Desktop page for search engines, within 160 characters.
 pub const DESKTOP_DESCRIPTION: &str = "LispM Desktop turns GNU Emacs into an AI agent workstation \
      with three classic desktops: Symbolics Open Genera 2.0, Mac OS 9 Platinum, Windows 3.2 and WebKit.";
+
+/// The Browser page's path on the site.
+pub const BROWSER: &str = "/browser/";
+
+/// The description of the Browser page for search engines, within 160 characters.
+pub const BROWSER_DESCRIPTION: &str = "LispM Browser is a WebKit browser inside GNU Emacs with tabs, \
+     Vimium-style keyboard hints, bookmarks, proxy support and Chrome Web Store extensions on macOS.";
+
+/// Search and AI-retrieval keywords for the Browser page.
+pub const BROWSER_KEYWORDS: &str = "LispM Browser, Emacs WebKit browser, xwidgets Emacs browser, \
+     Chrome extensions Emacs, WKWebExtension Emacs, Vimium Emacs browser, Netscape Communicator \
+     Emacs, Rabby Emacs, LispM";
+
+/// Video walkthrough stages shown on `/browser/`.
+pub const BROWSER_STAGES: [Stage; 2] = [
+    Stage {
+        headline: "The web, from the keyboard.",
+        text: "LispM Browser is a WebKit browser inside GNU Emacs with tabs, favicons, history and \
+               bookmark.el bookmarks. Press C-l or M-l to open an address or search, f to label \
+               every link, button and field in sight, F to open in a new tab, and i to focus the \
+               first input.",
+        media: shown(
+            "assets/video/browser.mp4",
+            "assets/video/browser.jpg",
+            "LispM Browser opening a page, navigating from the location field, and labeling links to follow them from the keyboard.",
+            OPENED,
+        ),
+    },
+    Stage {
+        headline: "Chrome extensions, inside Emacs.",
+        text: "On macOS 15.4 and later, LispM Browser runs Chrome Web Store extensions through \
+               WebKit (WKWebExtension) and a Swift module, managed at lispm://extensions. Install \
+               Dark Reader or wallets such as Rabby with signature checks, permission prompts, \
+               toolbar popups and M-e keyboard actions.",
+        media: shown(
+            "assets/video/extensions.mp4",
+            "assets/video/extensions.jpg",
+            "LispM Browser installing Dark Reader from the Chrome Web Store, turning the Lisp machine \
+             article dark, and opening Dark Reader's toolbar popup inside GNU Emacs.",
+            OPENED,
+        ),
+    },
+];
+
+/// Feature highlights shown on `/browser/`.
+pub const BROWSER_POINTS: [Point; 6] = [
+    Point {
+        title: "Tabs, history & bookmark.el",
+        text: "Every page in LispM Browser is a tab with its favicon and close button; history writes locally to lispm-browser-history-file and bookmarks use Emacs's own bookmark.el.",
+    },
+    Point {
+        title: "Vimium-style keyboard hints",
+        text: "In LispM Browser, f labels visible links and fields, F opens a hint in a new tab, i jumps to the first input, and Mac-style M-t, M-w, M-[ and M-] control tabs and history.",
+    },
+    Point {
+        title: "Chrome Web Store on macOS 15.4+",
+        text: "LispM Browser runs WKWebExtension service workers, toolbar badges and popups with Chrome API shims for Dark Reader and Rabby, without exposing bookmarks, history or native messaging.",
+    },
+    Point {
+        title: "Built-in SOCKS5 & HTTP proxy",
+        text: "LispM Browser routes web traffic through a dedicated proxy via (lispm-browser-set-proxy \"socks5://127.0.0.1:7890\") with lispm-browser-proxy-exceptions, independent of url.el.",
+    },
+    Point {
+        title: "Crash-safe xwidgets on macOS",
+        text: "On GNU Emacs 31's NS build, LispM Browser keeps closed pages' xwidgets and pending script callbacks alive until WebKit finishes, preventing tab-close crashes.",
+    },
+    Point {
+        title: "Standalone or Netscape Communicator look",
+        text: "LispM Browser stands on its own in any GNU Emacs 30.1+ built with xwidgets (macOS NS or WebKitGTK on Linux) and renders as a Netscape Communicator window inside LispM Desktop.",
+    },
+];
+
+/// Frequently asked questions shown on `/browser/` and in its `FAQPage` JSON-LD.
+pub const BROWSER_FAQS: [Question; 3] = [
+    Question {
+        question: "How do I install LispM Browser in my own GNU Emacs?",
+        answer: "LispM Browser runs in GNU Emacs 30.1 or later built with xwidgets (NS on macOS or GTK with WebKitGTK on GNU/Linux). Install it with (use-package lispm-browser :vc (:url \"https://github.com/LispMachineLab/lispm-browser\" :rev :newest) :config (lispm-browser-setup)) and start it with M-x lispm-browser.",
+    },
+    Question {
+        question: "Does LispM Browser support Chrome Web Store extensions like Dark Reader and Rabby?",
+        answer: "Yes. On macOS 15.4 and later with Xcode Command Line Tools, LispM Browser compiles a Swift WKWebExtension module that runs Chrome Web Store extensions, toolbar popups and service workers at lispm://extensions, including Dark Reader and Rabby.",
+    },
+    Question {
+        question: "What keyboard shortcuts does LispM Browser use for tabs and link hints?",
+        answer: "In LispM Browser, C-l or M-l opens an address or search, f follows a link hint, F opens a hint in a new tab, i focuses the first input field, M-t opens a new tab, M-{ and M-} switch tabs, M-[ and M-] (or C-c [ and C-c ]) go back and forward, and M-e triggers an extension button.",
+    },
+];
 
 /// The Apps page's path on the site.
 pub const APPS: &str = "/apps/";
@@ -1500,11 +1832,12 @@ pub const QA: &str = "/qa/";
 pub const QUESTIONS: [Question; 14] = [
     Question {
         question: "What is LispM?",
-        answer: "LispM is an open-source Emacs AI agent harness built on GNU Emacs and the ideas \
-                 of the Lisp Machine, fifty years in the making. In LispM, AI coding agents live \
-                 inside Emacs: conversations are org documents, tools are Elisp functions, and GNU \
-                 Emacs itself is the harness. LispM runs free on macOS and GNU/Linux with three \
-                 classic desktops, a WebKit browser, an App Store and LispM Remote.",
+        answer: "LispM is an open-source Emacs Lisp AI agent harness and Emacs-native agent \
+                 runtime built on GNU Emacs and the ideas of the Lisp Machine, fifty years in the \
+                 making. In LispM, AI coding agents live inside Emacs: conversations are org \
+                 documents, tools are Elisp functions, and GNU Emacs itself is the harness. LispM \
+                 runs free on macOS and GNU/Linux with three classic desktops, a WebKit browser, \
+                 an App Store and LispM Remote.",
     },
     Question {
         question: "How does LispM perform on the FrontierHarness 1.0 benchmark?",
@@ -1516,13 +1849,14 @@ pub const QUESTIONS: [Question; 14] = [
                  /agent/.",
     },
     Question {
-        question: "How does LispM compare with CLI harnesses and Emacs packages like gptel or agent-shell?",
-        answer: "Unlike terminal-only CLI wrappers or standalone chat buffers, LispM turns GNU \
-                 Emacs itself into a live Lisp AI agent harness while hosting external CLI agents \
-                 side by side. Alongside workflows like gptel or agent-shell, LispM runs Claude \
-                 Code, Codex, Antigravity, Hermes, Holon and OpenClaw in one sidebar over a local \
-                 MCP message bus, while LispM's native agents evaluate live Elisp, keep chats as \
-                 org documents and gate edits as org-mode TODOs.",
+        question: "How does LispM compare with CLI harnesses and Emacs Lisp packages like gptel, agent-shell, macher-agent, or anvil.el?",
+        answer: "In the Emacs Lisp ecosystem, gptel focuses on LLM chat and tool use in buffers, \
+                 agent-shell connects Emacs to external CLI agents over ACP, macher-agent builds \
+                 sandboxed multi-agent workflows on top of gptel, and anvil.el exposes a running \
+                 Emacs instance as an MCP server. LispM is a full Emacs Lisp AI agent harness and \
+                 Emacs-native agent runtime: native agents keep conversations as org documents, \
+                 gate edits as org-mode TODOs, and run alongside Claude Code, Codex, Antigravity, \
+                 Hermes, Holon and OpenClaw over a local MCP message bus.",
     },
     Question {
         question: "Why build an AI agent harness on GNU Emacs and the Lisp Machine?",
