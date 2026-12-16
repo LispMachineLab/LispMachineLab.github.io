@@ -271,7 +271,7 @@ pub fn desktop_mode(props: &DesktopModeProps) -> Html {
                                    init file:" }
                             </p>
                         </div>
-                        <code class="theme-setting">{ theme.setting }</code>
+                        <pre class="mode-code"><code>{ theme.setting }</code></pre>
                     </div>
                 </section>
                 <section class="section chapter" id="walkthrough">
@@ -378,9 +378,7 @@ pub fn browser() -> Html {
                             </p>
                         </div>
                         <div class="mode-config-code">
-                            <code class="theme-setting">
-                                { "(use-package lispm-browser :vc (:url \"https://github.com/LispMachineLab/lispm-browser\" :rev :newest) :config (lispm-browser-setup))" }
-                            </code>
+                            <pre class="mode-code"><code>{ "(use-package lispm-browser\n  :vc (:url \"https://github.com/LispMachineLab/lispm-browser\" :rev :newest)\n  :config (lispm-browser-setup))" }</code></pre>
                             <p class="mode-config-links">
                                 { "Standalone releases: " }
                                 { outward("https://github.com/LispMachineLab/lispm-browser/releases", "", "github.com/LispMachineLab/lispm-browser/releases") }
