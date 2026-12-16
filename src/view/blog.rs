@@ -174,12 +174,6 @@ pub fn desktop() -> Html {
                                     <p class="eyebrow">{ theme.eyebrow }</p>
                                     <h3><a href={theme.path}>{ theme.title }</a></h3>
                                     <p>{ theme.description }</p>
-                                    <ul class="theme-highlights">
-                                        { for theme.highlights.iter().map(|item| html! {
-                                            <li>{ *item }</li>
-                                        }) }
-                                    </ul>
-                                    <code class="theme-setting">{ theme.setting }</code>
                                     <a class="theme-more" href={theme.path}>
                                         { "Watch demos & details →" }
                                     </a>
@@ -239,7 +233,7 @@ pub fn desktop_mode(props: &DesktopModeProps) -> Html {
     html! {
         <>
             { navigation(Place::Desktop) }
-            <main class="desktop-page mode-page">
+            <main class="desktop-page mode-page airy">
                 <header class="blog-head">
                     <a class="eyebrow" href={DESKTOP}>
                         { format!("LispM Desktop · {}", theme.eyebrow) }
@@ -264,7 +258,7 @@ pub fn desktop_mode(props: &DesktopModeProps) -> Html {
                     </div>
                     <div class="mode-config">
                         <div class="mode-config-head">
-                            <h2>{ "Enable this interaction mode" }</h2>
+                            <h3>{ "Enable this interaction mode" }</h3>
                             <p>
                                 { "Select this mode in LispM at first start, switch live in \
                                    Control Panels → Appearance, or add one line to your Emacs \
@@ -283,12 +277,12 @@ pub fn desktop_mode(props: &DesktopModeProps) -> Html {
                 <section class="section chapter" id="details">
                     <p class="eyebrow">{ "Interaction Model" }</p>
                     <h2>{ "How this workstation works." }</h2>
-                    <ul class="mode-highlights">
+                    { points(theme.points) }
+                    <ul class="spec-list">
                         { for theme.highlights.iter().map(|item| html! {
                             <li>{ *item }</li>
                         }) }
                     </ul>
-                    { points(theme.points) }
                 </section>
                 <section class="section questions" id="faq">
                     <p class="eyebrow">{ "FAQ" }</p>
@@ -354,7 +348,7 @@ pub fn browser() -> Html {
     html! {
         <>
             { navigation(Place::Browser) }
-            <main class="desktop-page">
+            <main class="desktop-page airy">
                 <header class="blog-head">
                     <p class="eyebrow">{ "LispM Browser" }</p>
                     <h1>{ "A WebKit browser inside GNU Emacs." }</h1>
@@ -364,11 +358,17 @@ pub fn browser() -> Html {
                            dedicated proxy, and Chrome Web Store extensions on macOS 15.4+." }
                     </p>
                 </header>
-                <section class="section chapter" id="browser">
+                <section class="section chapter" id="walkthrough">
+                    <p class="eyebrow">{ "Video Walkthrough" }</p>
+                    <h2>{ "See it in action." }</h2>
                     { subpage_stages(&BROWSER_STAGES) }
+                </section>
+                <section class="section chapter" id="install">
+                    <p class="eyebrow">{ "Install" }</p>
+                    <h2>{ "Standalone, in any Emacs with xwidgets." }</h2>
                     <div class="mode-config">
                         <div class="mode-config-head">
-                            <h2>{ "Install standalone in your own GNU Emacs" }</h2>
+                            <h3>{ "Zero dependencies on the rest of LispM" }</h3>
                             <p>
                                 { "LispM Browser is fully decoupled with zero dependencies on \
                                    LispM Desktop or LispM Agent. Requires GNU Emacs 30.1+ built \
@@ -385,6 +385,10 @@ pub fn browser() -> Html {
                             </p>
                         </div>
                     </div>
+                </section>
+                <section class="section chapter" id="features">
+                    <p class="eyebrow">{ "Features" }</p>
+                    <h2>{ "Everything a browser needs, from the keyboard." }</h2>
                     { points(&BROWSER_POINTS) }
                 </section>
                 <section class="section questions" id="faq">

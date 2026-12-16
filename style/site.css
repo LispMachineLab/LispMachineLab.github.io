@@ -1678,3 +1678,181 @@ code {
   color: #4ade80;
   font-weight: 700;
 }
+
+/* Airy layout for the desktop mode subpages and the Browser page: fewer
+   boxes, single-column stories, hairline-separated lists, wide margins. */
+
+.airy {
+  --hairline: rgb(255 255 255 / 0.09);
+}
+
+.airy .blog-head .lead {
+  max-width: 680px;
+}
+
+.airy .section > .lead {
+  max-width: 680px;
+}
+
+.airy .section > h2 + .lead,
+.airy .section > h2 + .story,
+.airy .section > h2 + .points,
+.airy .section > h2 + .mode-config,
+.airy .section > h2 + .answers,
+.airy .section > h2 + .theme-cards {
+  margin-top: clamp(48px, 6vw, 72px);
+}
+
+.airy .section > .lead + .story {
+  margin-top: clamp(72px, 9vw, 112px);
+}
+
+/* Stories: headline and words above, the clip full width below. */
+.airy .story,
+.airy .story:nth-of-type(even) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  margin-top: clamp(112px, 14vw, 168px);
+}
+
+.airy .story:nth-of-type(even) .words {
+  order: 0;
+}
+
+.airy .story .words {
+  max-width: 640px;
+}
+
+.airy .story h3 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  line-height: 1.12;
+}
+
+.airy .story p {
+  margin-top: 18px;
+  font-size: clamp(17px, 1.6vw, 19px);
+  line-height: 1.65;
+}
+
+/* Points: two columns at most, no boxes, a hairline over each. */
+.airy .points,
+.airy .points.thirds {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 64px;
+}
+
+@media (max-width: 680px) {
+  .airy .points,
+  .airy .points.thirds {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+.airy .points li {
+  padding: 28px 0 0;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.airy .points h3 {
+  font-size: 21px;
+}
+
+.airy .points p {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* A spec sheet: one hairline-separated row per detail. */
+.spec-list {
+  margin: clamp(72px, 9vw, 112px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+}
+
+.spec-list li {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* FAQ: a plain hairline list, not cards. */
+.airy .answers {
+  max-width: 820px;
+  gap: 0;
+  margin-left: 0;
+  margin-right: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.airy .answers li {
+  padding: 36px 0;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.airy .answers h3 {
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.airy .answers p {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* The enable or install panel. */
+.airy .mode-config {
+  gap: 32px 56px;
+  padding: clamp(32px, 5vw, 56px);
+}
+
+.airy .mode-hero .mode-config {
+  margin-top: clamp(56px, 7vw, 88px);
+}
+
+.airy .mode-config-head h3 {
+  font-size: clamp(22px, 2.4vw, 26px);
+  line-height: 1.25;
+}
+
+.airy .mode-config-head p {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.airy .other-modes-grid {
+  gap: 32px;
+}
+
+.airy .actions {
+  margin-top: clamp(64px, 8vw, 96px);
+}
+
+/* Stack the enable/install panel so the Elisp gets the full width. */
+.airy .mode-config {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+.airy .mode-config-head {
+  max-width: 640px;
+}
+
+.airy .mode-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
