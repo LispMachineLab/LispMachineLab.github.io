@@ -13,7 +13,8 @@ use std::fmt::{self, Write as _};
 
 use crate::content::{
     Anchor, BACKENDS, BENCHMARK_EYEBROW, BENCHMARK_HEADLINE, BENCHMARK_LEAD, BENCHMARK_ROWS,
-    BENCHMARK_STATS, CHAPTERS, CREDITS, Chapter, Clip, DEFINITION, DESCRIPTION, DESKTOP_THEMES,
+    BENCHMARK_STATS, BROWSER, BROWSER_DESCRIPTION, BROWSER_FAQS, BROWSER_KEYWORDS, BROWSER_POINTS,
+    BROWSER_STAGES, CHAPTERS, CREDITS, Chapter, Clip, DEFINITION, DESCRIPTION, DESKTOP_THEMES,
     DOWNLOAD, DOWNLOAD_LEAD, DOWNLOAD_STEPS, EXPERIMENTAL, EXPERIMENTAL_BACK,
     EXPERIMENTAL_HEADLINE, EXPLORE_CARDS, FILM, HOME_QUESTION_COUNT, IDEA, IDEA_HEADLINE,
     IDEA_POINTS, IDEA_STAGES, INSTALL_BACK, INSTALL_EXPERIMENTAL, INSTALLATION, INSTALLER,
@@ -522,6 +523,26 @@ fn markdown_chapter(chapter: &Chapter) -> String {
     out
 }
 
+/// Returns LispM Browser's dedicated page as a Markdown section for llms.txt:
+/// its URL, summary, keywords, video walkthroughs, feature points and FAQs.
+fn markdown_browser() -> String {
+    let mut out = format!(
+        "## [LispM Browser]({SITE}{})\n\n{BROWSER_DESCRIPTION}\n\nKeywords: {BROWSER_KEYWORDS}\n\n",
+        BROWSER.trim_start_matches('/'),
+    );
+    for stage in &BROWSER_STAGES {
+        let _ = writeln!(out, "- **{}** {}", stage.headline, stage.text);
+    }
+    out.push('\n');
+    out.push_str(&markdown_points(&BROWSER_POINTS));
+    out.push('\n');
+    for faq in &BROWSER_FAQS {
+        let _ = writeln!(out, "- **{}** {}", faq.question, faq.answer);
+    }
+    out.push_str("\nCode: https://github.com/LispMachineLab/lispm-browser\n\n");
+    out
+}
+
 /// Returns how to install the projects that stand on their own in your
 /// own Emacs, as a Markdown section.
 fn markdown_own_emacs() -> String {
@@ -695,6 +716,7 @@ pub fn llms_txt() -> String {
     for chapter in &CHAPTERS {
         out.push_str(&markdown_chapter(chapter));
     }
+    out.push_str(&markdown_browser());
     out.push_str(&markdown_own_emacs());
     out.push_str(&markdown_projects());
     out.push_str(&markdown_screenshots());
