@@ -121,33 +121,7 @@ pub(crate) fn named_paths(body: &str) -> Vec<&str> {
 }
 
 /// The posts, the latest first.
-pub static POSTS: [Post; 6] = [
-    Post {
-        slug: "emacs-lisp-ai-agent-harnesses-compared",
-        title: "Emacs Lisp AI Agent Harnesses: Five Architectures",
-        description: "Comparing five Emacs Lisp AI agent architectures: buffer LLM clients \
-             (gptel), ACP front-ends (agent-shell), virtual-context diff sandboxes \
-             (macher-agent), Emacs MCP servers (anvil.el), and Emacs-native runtimes (LispM).",
-        summary: "Comparing five Emacs Lisp AI agent architectures: gptel, agent-shell, \
-             macher-agent, anvil.el, and LispM, and where each approach fits.",
-        keywords: "Emacs Lisp AI agent harness, Emacs AI agent harness, Emacs-native agent \
-             runtime, gptel, agent-shell, macher-agent, anvil.el, LispM, ACP Emacs, MCP Emacs, \
-             Org-mode agent",
-        date: Date {
-            year: 2026,
-            month: 12,
-            day: 17,
-        },
-        author: LISPM,
-        cover: Picture {
-            src: "/assets/blog/emacs-lisp-ai-agent-harnesses-compared/cover.webp",
-            alt: "Diagram comparing five Emacs Lisp AI agent architectures: gptel, agent-shell, \
-                  macher-agent, anvil.el, and LispM.",
-        },
-        card: "/assets/blog/emacs-lisp-ai-agent-harnesses-compared/card.png",
-        on_x: None,
-        body: include_str!("../../blog/emacs-lisp-ai-agent-harnesses-compared.md"),
-    },
+pub static POSTS: [Post; 5] = [
     Post {
         slug: "why-emacs-is-faster-than-other-ai-harnesses",
         title: "Why Emacs Is Faster Than Other AI Harnesses",
