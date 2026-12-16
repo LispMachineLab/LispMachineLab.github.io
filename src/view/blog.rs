@@ -151,7 +151,7 @@ pub fn desktop() -> Html {
                 </header>
                 <section class="section desktop-themes" id="themes">
                     <p class="eyebrow">{ "Three Desktops" }</p>
-                    <h2>{ "Which system do you know?" }</h2>
+                    <h2>{ "Different systems, different interactions, all LispM." }</h2>
                     <p class="lead">
                         { "At first start, or at any time in Control Panels → Appearance, switch \
                            LispM Desktop between three classic workstation interfaces." }
