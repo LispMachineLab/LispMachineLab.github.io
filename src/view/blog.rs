@@ -91,7 +91,7 @@ pub fn agent() -> Html {
     html! {
         <>
             { navigation(Place::Agent) }
-            <main class="desktop-page">
+            <main class="desktop-page airy">
                 <header class="blog-head">
                     <p class="eyebrow">{ "LispM Agent" }</p>
                     <h1>{ "An AI agent harness inside GNU Emacs." }</h1>
@@ -137,7 +137,7 @@ pub fn desktop() -> Html {
     html! {
         <>
             { navigation(Place::Desktop) }
-            <main class="desktop-page">
+            <main class="desktop-page airy">
                 <header class="blog-head">
                     <p class="eyebrow">{ "LispM Desktop" }</p>
                     <h1>{ "Three classic desktops, one workspace for agents." }</h1>
@@ -426,7 +426,7 @@ pub fn apps() -> Html {
     html! {
         <>
             { navigation(Place::Apps) }
-            <main class="desktop-page">
+            <main class="desktop-page airy">
                 <header class="blog-head">
                     <p class="eyebrow">{ "LispM App Store" }</p>
                     <h1>{ "Apps your agents can drive." }</h1>
@@ -463,7 +463,7 @@ pub fn remote() -> Html {
     html! {
         <>
             { navigation(Place::Remote) }
-            <main class="desktop-page">
+            <main class="desktop-page airy">
                 <header class="blog-head">
                     <p class="eyebrow">{ "LispM Remote" }</p>
                     <h1>{ "Your agents, in your pocket." }</h1>
@@ -496,7 +496,7 @@ pub fn questions() -> Html {
     html! {
         <>
             { navigation(Place::Questions) }
-            <main class="blog">
+            <main class="blog airy">
                 <header class="blog-head">
                     <p class="eyebrow">{ "Q&A" }</p>
                     <h1>{ QUESTIONS_HEADLINE }</h1>

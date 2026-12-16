@@ -1856,3 +1856,122 @@ code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Vertical rhythm for every feature page: more air between a headline and
+   its words, between words and their clip, and between one story and the
+   next. */
+.airy .section > h2 {
+  line-height: 1.1;
+}
+
+.airy .section > .eyebrow {
+  margin-bottom: 18px;
+}
+
+.airy .section > h2 + .lead {
+  margin-top: 32px;
+}
+
+.airy .section > h2 + .story,
+.airy .section > h2 + .points,
+.airy .section > h2 + .mode-config,
+.airy .section > h2 + .answers,
+.airy .section > h2 + .theme-cards,
+.airy .section > .lead + .theme-cards,
+.airy .section > .lead + .points {
+  margin-top: clamp(72px, 9vw, 104px);
+}
+
+.airy .section > .lead + .story {
+  margin-top: clamp(96px, 12vw, 136px);
+}
+
+.airy .story,
+.airy .story:nth-of-type(even) {
+  gap: clamp(48px, 6vw, 72px);
+  margin-top: clamp(140px, 17vw, 208px);
+}
+
+.airy .story p {
+  margin-top: 24px;
+}
+
+.airy .points,
+.airy .points.thirds {
+  row-gap: clamp(64px, 8vw, 88px);
+}
+
+.airy .story + .points,
+.airy .spotlight + .points,
+.airy .story + .spotlight {
+  margin-top: clamp(140px, 17vw, 208px);
+}
+
+.airy .spotlight > .screen {
+  margin-top: clamp(40px, 5vw, 56px);
+}
+
+.airy .answers li {
+  padding: 44px 0;
+}
+
+.airy .spec-list li {
+  padding: 28px 0;
+}
+
+.airy > .section + .section {
+  margin-top: clamp(120px, 15vw, 184px);
+  padding-top: clamp(120px, 15vw, 184px);
+}
+
+.airy .blog-head {
+  padding-bottom: clamp(24px, 4vw, 48px);
+}
+
+.airy .blog-head h1 {
+  line-height: 1.08;
+}
+
+.airy .blog-head .lead {
+  margin-top: 32px;
+}
+
+.airy .mode-switcher {
+  margin-top: 48px;
+}
+
+/* The home page: the same airy stories, points and FAQ, but sections keep
+   their own spacing with no hairline between them. */
+.home.airy > .section + .section {
+  margin-top: 0;
+  padding-top: clamp(128px, 16vw, 192px);
+  border-top: 0;
+}
+
+.home.airy .idea .story .words {
+  text-align: left;
+}
+
+.home.airy .questions .answers {
+  margin-left: 0;
+}
+
+/* The Q&A page: the hairline list, centred under its headline. */
+.blog.airy .answers {
+  margin: clamp(72px, 9vw, 104px) auto 0;
+}
+
+.blog.airy .answers h2 {
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.blog.airy .answers p {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.blog.airy > .actions {
+  margin-top: clamp(64px, 8vw, 96px);
+}

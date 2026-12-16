@@ -57,7 +57,7 @@ pub fn app() -> Html {
     html! {
         <>
             { navigation(Place::Home) }
-            <main>
+            <main class="home airy">
                 { hero() }
                 { idea() }
                 { benchmark() }
