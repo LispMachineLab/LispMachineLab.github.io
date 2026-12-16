@@ -224,7 +224,7 @@ fn emacs() -> String {
 }
 
 /// Formats `items` as schema.org Question objects, each with its answer.
-fn format_questions<'a>(items: impl Iterator<Item = &'a Question>) -> String {
+pub(crate) fn format_questions<'a>(items: impl Iterator<Item = &'a Question>) -> String {
     json_array(items.map(|question| {
         format!(
             "{{\"@type\":\"Question\",\"name\":{},\"acceptedAnswer\":{{\"@type\":\"Answer\",\
@@ -487,11 +487,22 @@ fn markdown_chapter(chapter: &Chapter) -> String {
         for theme in &DESKTOP_THEMES {
             let _ = writeln!(
                 out,
-                "- **{} — {}**: {} (`{}`)",
-                theme.eyebrow, theme.title, theme.description, theme.setting
+                "#### [{} — {}]({SITE}{})\n\n{}\n\nSetting: `{}`\n",
+                theme.eyebrow,
+                theme.title,
+                theme.path.trim_start_matches('/'),
+                theme.lead,
+                theme.setting
             );
+            for item in theme.highlights {
+                let _ = writeln!(out, "- {item}");
+            }
+            out.push('\n');
+            for faq in theme.faqs {
+                let _ = writeln!(out, "- **{}** {}", faq.question, faq.answer);
+            }
+            out.push('\n');
         }
-        out.push('\n');
     }
     for stage in chapter.stages {
         let _ = writeln!(out, "- **{}** {}", stage.headline, stage.text);

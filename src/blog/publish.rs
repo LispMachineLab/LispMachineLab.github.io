@@ -18,9 +18,9 @@ use crate::content::{
 };
 use crate::pages::{self, PAGES, Page};
 use crate::publish::{
-    KEYWORDS, Node, application, breadcrumb, breadcrumb_id, graph, home_illustrations, home_videos,
-    json_array, json_string, organization, questions, screenshot, speakable, stage_videos, video,
-    video_id, website,
+    KEYWORDS, Node, application, breadcrumb, breadcrumb_id, format_questions, graph,
+    home_illustrations, home_videos, json_array, json_string, organization, questions, screenshot,
+    speakable, stage_videos, video, video_id, website,
 };
 
 /// Why the blog's pages could not be made.
@@ -370,6 +370,58 @@ fn feature_page(
     )
 }
 
+/// Returns a desktop interaction mode page as a schema.org `WebPage` + `FAQPage`,
+/// linking its mode-specific keywords, screenshots, videos, and visible FAQ items.
+fn desktop_mode_page(
+    theme: &'static DesktopTheme,
+    images: &[Illustration],
+    clips: &[(&str, Clip)],
+) -> String {
+    let url = absolute(theme.path);
+    let image_field = if images.is_empty() {
+        String::new()
+    } else {
+        format!(
+            ",\"image\":{}",
+            json_array(images.iter().copied().map(screenshot))
+        )
+    };
+    let video_field = if clips.is_empty() {
+        String::new()
+    } else {
+        format!(
+            ",\"video\":{}",
+            json_array(
+                clips
+                    .iter()
+                    .map(|(_, clip)| format!("{{\"@id\":{}}}", json_string(&video_id(*clip))))
+            )
+        )
+    };
+    format!(
+        "{{\"@type\":[\"WebPage\",\"FAQPage\"],\"@id\":{quoted},\"url\":{quoted},\"name\":{},\
+         \"description\":{},\"keywords\":{},\"inLanguage\":\"en\",\"isPartOf\":{},\"about\":{},\
+         \"publisher\":{},\"breadcrumb\":{{\"@id\":{}}},\"speakable\":{}{image_field}{video_field},\
+         \"mainEntity\":{}}}",
+        json_string(theme.meta_title),
+        json_string(theme.meta_description),
+        json_string(theme.keywords),
+        Node::WebSite.reference(),
+        Node::Application.reference(),
+        Node::Organization.reference(),
+        json_string(&breadcrumb_id(&url)),
+        speakable(&[
+            "h1",
+            ".lead",
+            ".mode-highlights",
+            ".points",
+            "#faq .answers"
+        ]),
+        format_questions(theme.faqs.iter()),
+        quoted = json_string(&url),
+    )
+}
+
 /// Returns the Q&A page as a schema.org WebPage and FAQPage of the site.
 fn questions_page() -> String {
     let url = absolute(QA);
@@ -523,14 +575,7 @@ pub fn json_ld(kind: Kind) -> Option<String> {
                         (theme.title, &url),
                     ],
                 ),
-                feature_page(
-                    theme.path,
-                    theme.meta_title,
-                    theme.meta_description,
-                    &["h1", ".lead", ".mode-highlights", ".points"],
-                    &images,
-                    &clips,
-                ),
+                desktop_mode_page(theme, &images, &clips),
             ];
             list.extend(clips.into_iter().map(video));
             list
@@ -669,6 +714,7 @@ pub fn document(head: &Head, links: &str, page: &str) -> String {
         | Kind::Page(_) => {
             let keywords = match head.kind {
                 Kind::Article(post) => post.keywords,
+                Kind::DesktopMode(theme) => theme.keywords,
                 _ => KEYWORDS,
             };
             let url = escape(&url);
@@ -728,7 +774,7 @@ pub fn document(head: &Head, links: &str, page: &str) -> String {
 }
 
 /// Date the site's main and feature pages were last updated.
-const SITE_UPDATED: &str = "2026-11-25";
+const SITE_UPDATED: &str = "2026-12-16";
 
 /// Returns the stills visibly rendered on the home page: the film's poster,
 /// the three classic desktop themes, each still of `IDEA_STAGES`, and the
@@ -1144,6 +1190,29 @@ mod tests {
             }
         }
         assert!(blog.starts_with(&organization));
+    }
+
+    #[test]
+    fn desktop_mode_pages_emit_mode_keywords_faq_and_videos() {
+        for theme in &DESKTOP_THEMES {
+            let html = document(&desktop_mode_head(theme), "", "");
+            assert!(html.contains(&format!(
+                "<meta name=\"keywords\" content=\"{}\" />",
+                escape(theme.keywords)
+            )));
+            let ld = json_ld(Kind::DesktopMode(theme)).unwrap_or_default();
+            assert!(ld.contains("\"@type\":[\"WebPage\",\"FAQPage\"]"));
+            assert!(ld.contains(&format!("\"keywords\":{}", json_string(theme.keywords))));
+            assert_eq!(
+                ld.matches("\"@type\":\"Question\"").count(),
+                theme.faqs.len()
+            );
+            assert!(ld.contains("\"@type\":\"VideoObject\""));
+            assert!(ld.contains("\"@type\":\"BreadcrumbList\""));
+            assert!(!ld.contains("</script"));
+            assert_eq!(ld.matches('{').count(), ld.matches('}').count());
+            assert_eq!(ld.matches('[').count(), ld.matches(']').count());
+        }
     }
 
     #[test]

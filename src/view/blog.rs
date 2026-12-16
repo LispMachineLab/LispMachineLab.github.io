@@ -263,8 +263,9 @@ pub fn desktop_mode(props: &DesktopModeProps) -> Html {
                         <div class="mode-config-head">
                             <h2>{ "Enable this interaction mode" }</h2>
                             <p>
-                                { "Choose it at first start, switch live in Control Panels → Appearance, \
-                                   or set it directly in your Emacs init file:" }
+                                { "Select this mode in LispM at first start, switch live in \
+                                   Control Panels → Appearance, or add one line to your Emacs \
+                                   init file:" }
                             </p>
                         </div>
                         <code class="theme-setting">{ theme.setting }</code>
@@ -285,6 +286,18 @@ pub fn desktop_mode(props: &DesktopModeProps) -> Html {
                         }) }
                     </ul>
                     { points(theme.points) }
+                </section>
+                <section class="section questions" id="faq">
+                    <p class="eyebrow">{ "FAQ" }</p>
+                    <h2>{ format!("{} questions, answered.", theme.title) }</h2>
+                    <ul class="answers">
+                        { for theme.faqs.iter().map(|question| html! {
+                            <li>
+                                <h3>{ question.question }</h3>
+                                <p>{ question.answer }</p>
+                            </li>
+                        }) }
+                    </ul>
                 </section>
                 <section class="section chapter" id="other-modes">
                     <p class="eyebrow">{ "Other Modes" }</p>

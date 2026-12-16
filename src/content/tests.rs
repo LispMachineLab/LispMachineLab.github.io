@@ -348,9 +348,26 @@ fn every_desktop_mode_subpage_has_valid_meta_videos_and_points() {
             "{}",
             theme.meta_description
         );
-        assert!(!theme.lead.is_empty(), "{}", theme.key);
+        assert!(
+            !theme.keywords.is_empty() && theme.keywords.contains("LispM"),
+            "{}",
+            theme.key
+        );
+        assert!(
+            !theme.lead.is_empty() && theme.lead.contains("LispM"),
+            "{}",
+            theme.key
+        );
         assert!(!theme.stages.is_empty(), "{}", theme.key);
         assert!(!theme.points.is_empty(), "{}", theme.key);
+        for point in theme.points {
+            assert!(point.text.contains("LispM"), "{}", point.text);
+        }
+        assert!(!theme.faqs.is_empty(), "{}", theme.key);
+        for faq in theme.faqs {
+            assert!(faq.question.ends_with('?'), "{}", faq.question);
+            assert!(faq.answer.contains("LispM"), "{}", faq.answer);
+        }
         let mut videos = 0;
         for stage in theme.stages {
             if let Some(clip) = stage.media.clip() {
