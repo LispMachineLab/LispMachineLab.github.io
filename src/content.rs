@@ -330,14 +330,15 @@ pub const FILM: Clip = clip(
 );
 
 /// The eyebrow over the hero's headline.
-pub const HERO_EYEBROW: &str = "LispM · Emacs AI Agent Harness";
+pub const HERO_EYEBROW: &str = "LispM · Emacs Lisp AI Agent Harness";
 
 /// LispM's tagline.
 pub const TAGLINE: &str = "A Lisp Machine for agents.";
 
 /// The paragraph under the tagline.
-pub const SUMMARY: &str = "LispM is an open-source Emacs AI agent harness. Its agents run inside \
-     GNU Emacs: conversations are org documents, tools are Elisp, and Emacs itself is the harness.";
+pub const SUMMARY: &str = "LispM is an open-source Emacs Lisp AI agent harness and Emacs-native \
+     agent runtime. Conversations are org documents, tools are Elisp, and GNU Emacs itself is \
+     the harness.";
 
 /// The headline of the idea.
 pub const IDEA_HEADLINE: &str =
@@ -1678,16 +1679,16 @@ pub const TITLE: &str = "Emacs AI Agent Harness: A Lisp Machine for Agents — L
 
 /// What search engines show under the title, within the 160 characters
 /// they show: what LispM is, and the agents it runs.
-pub const DESCRIPTION: &str = "LispM is an open-source Emacs AI agent harness built on GNU Emacs \
+pub const DESCRIPTION: &str = "LispM is an open-source Emacs Lisp AI agent harness on GNU Emacs \
      and the Lisp Machine: org-mode chats, Elisp tools, Claude Code and Codex on Mac and Linux.";
 
 /// What LispM is, in two sentences: the answer search engines, answer
 /// engines and language models are given everywhere they look, the page's
 /// first question, its JSON-LD and llms.txt.
-pub const DEFINITION: &str = "LispM is an open-source Emacs AI agent harness built on GNU Emacs \
-     and the ideas of the Lisp Machine, fifty years in the making. In LispM, AI coding agents \
-     live inside Emacs: conversations are org documents, tools are Elisp functions, and GNU Emacs \
-     itself is the harness.";
+pub const DEFINITION: &str = "LispM is an open-source Emacs Lisp AI agent harness and Emacs-native \
+     agent runtime built on GNU Emacs and the ideas of the Lisp Machine, fifty years in the \
+     making. In LispM, AI coding agents live inside Emacs: conversations are org documents, tools \
+     are Elisp functions, and GNU Emacs itself is the harness.";
 
 /// A question people ask about LispM, and its answer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -1713,8 +1714,8 @@ pub const HOME_QUESTION_COUNT: usize = 5;
 pub const AGENT: &str = "/agent/";
 
 /// The description of the Agent page for search engines, within 160 characters.
-pub const AGENT_DESCRIPTION: &str = "LispM Agent is an open-source Emacs AI agent harness in GNU \
-     Emacs: org-mode chats, Elisp tools, TODO approvals, MCP, Claude Code and Codex in one sidebar.";
+pub const AGENT_DESCRIPTION: &str = "LispM Agent is an Emacs Lisp AI agent harness and Emacs-native \
+     agent runtime: org-mode chats, Elisp tools, TODO approvals, MCP, Claude Code and Codex.";
 
 /// The Desktop page's path on the site.
 pub const DESKTOP: &str = "/desktop/";
@@ -1831,11 +1832,12 @@ pub const QA: &str = "/qa/";
 pub const QUESTIONS: [Question; 14] = [
     Question {
         question: "What is LispM?",
-        answer: "LispM is an open-source Emacs AI agent harness built on GNU Emacs and the ideas \
-                 of the Lisp Machine, fifty years in the making. In LispM, AI coding agents live \
-                 inside Emacs: conversations are org documents, tools are Elisp functions, and GNU \
-                 Emacs itself is the harness. LispM runs free on macOS and GNU/Linux with three \
-                 classic desktops, a WebKit browser, an App Store and LispM Remote.",
+        answer: "LispM is an open-source Emacs Lisp AI agent harness and Emacs-native agent \
+                 runtime built on GNU Emacs and the ideas of the Lisp Machine, fifty years in the \
+                 making. In LispM, AI coding agents live inside Emacs: conversations are org \
+                 documents, tools are Elisp functions, and GNU Emacs itself is the harness. LispM \
+                 runs free on macOS and GNU/Linux with three classic desktops, a WebKit browser, \
+                 an App Store and LispM Remote.",
     },
     Question {
         question: "How does LispM perform on the FrontierHarness 1.0 benchmark?",
@@ -1847,13 +1849,14 @@ pub const QUESTIONS: [Question; 14] = [
                  /agent/.",
     },
     Question {
-        question: "How does LispM compare with CLI harnesses and Emacs packages like gptel or agent-shell?",
-        answer: "Unlike terminal-only CLI wrappers or standalone chat buffers, LispM turns GNU \
-                 Emacs itself into a live Lisp AI agent harness while hosting external CLI agents \
-                 side by side. Alongside workflows like gptel or agent-shell, LispM runs Claude \
-                 Code, Codex, Antigravity, Hermes, Holon and OpenClaw in one sidebar over a local \
-                 MCP message bus, while LispM's native agents evaluate live Elisp, keep chats as \
-                 org documents and gate edits as org-mode TODOs.",
+        question: "How does LispM compare with CLI harnesses and Emacs Lisp packages like gptel, agent-shell, macher-agent, or anvil.el?",
+        answer: "In the Emacs Lisp ecosystem, gptel focuses on LLM chat and tool use in buffers, \
+                 agent-shell connects Emacs to external CLI agents over ACP, macher-agent builds \
+                 sandboxed multi-agent workflows on top of gptel, and anvil.el exposes a running \
+                 Emacs instance as an MCP server. LispM is a full Emacs Lisp AI agent harness and \
+                 Emacs-native agent runtime: native agents keep conversations as org documents, \
+                 gate edits as org-mode TODOs, and run alongside Claude Code, Codex, Antigravity, \
+                 Hermes, Holon and OpenClaw over a local MCP message bus.",
     },
     Question {
         question: "Why build an AI agent harness on GNU Emacs and the Lisp Machine?",
