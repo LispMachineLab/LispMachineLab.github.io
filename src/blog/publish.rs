@@ -11,9 +11,10 @@ use super::feed::FEED;
 use super::markdown::escape;
 use super::{Author, CARD, DESCRIPTION, HEADLINE, LEAD, LISPM, POSTS, Post, absolute};
 use crate::content::{
-    AGENT, AGENT_DESCRIPTION, AGENTS_SPOTLIGHTS, AGENTS_STAGES, APPS, APPS_DESCRIPTION, BLOG, Clip,
-    DESKTOP, DESKTOP_DESCRIPTION, DESKTOP_SPOTLIGHTS, DESKTOP_STAGES, DESKTOP_THEMES, DesktopTheme,
-    FILM, IDEA_STAGES, Illustration, Media, QA, QUESTIONS_HEADLINE, QUESTIONS_LEAD, REMOTE,
+    AGENT, AGENT_DESCRIPTION, AGENTS_SPOTLIGHTS, AGENTS_STAGES, APPS, APPS_DESCRIPTION, BLOG,
+    BROWSER, BROWSER_DESCRIPTION, BROWSER_FAQS, BROWSER_KEYWORDS, BROWSER_STAGES, Clip, DESKTOP,
+    DESKTOP_DESCRIPTION, DESKTOP_SPOTLIGHTS, DESKTOP_STAGES, DESKTOP_THEMES, DesktopTheme, FILM,
+    IDEA_STAGES, Illustration, Media, QA, QUESTIONS_HEADLINE, QUESTIONS_LEAD, REMOTE,
     REMOTE_DESCRIPTION, REMOTE_STAGES, SITE, STORE_STAGES, Spotlight, Stage,
 };
 use crate::pages::{self, PAGES, Page};
@@ -70,6 +71,8 @@ pub enum Kind {
     Desktop,
     /// A dedicated subpage for one of LispM Desktop's three classic interaction modes.
     DesktopMode(&'static DesktopTheme),
+    /// LispM Browser's own page: WebKit inside Emacs and Chrome extensions.
+    Browser,
     /// The LispM App Store's own page: apps, skills, classic AI and games.
     Apps,
     /// LispM Remote's own page: QR pairing and peer-to-peer phone access.
@@ -142,6 +145,19 @@ pub fn desktop_mode_head(theme: &'static DesktopTheme) -> Head {
         description: theme.meta_description,
         path: theme.path.to_owned(),
         kind: Kind::DesktopMode(theme),
+        card: (pages::CARD.src, pages::CARD.alt),
+    }
+}
+
+/// Returns the head of the Browser page.
+pub fn browser_head() -> Head {
+    let headline = "LispM Browser: WebKit & Chrome Extensions in Emacs — LispM";
+    Head {
+        title: headline.to_owned(),
+        headline,
+        description: BROWSER_DESCRIPTION,
+        path: BROWSER.to_owned(),
+        kind: Kind::Browser,
         card: (pages::CARD.src, pages::CARD.alt),
     }
 }
@@ -422,6 +438,48 @@ fn desktop_mode_page(
     )
 }
 
+/// Returns LispM Browser's page as a schema.org `WebPage` + `FAQPage`, linking
+/// its keywords, video walkthroughs, stills, and visible FAQ items.
+fn browser_page(images: &[Illustration], clips: &[(&str, Clip)]) -> String {
+    let url = absolute(BROWSER);
+    let image_field = if images.is_empty() {
+        String::new()
+    } else {
+        format!(
+            ",\"image\":{}",
+            json_array(images.iter().copied().map(screenshot))
+        )
+    };
+    let video_field = if clips.is_empty() {
+        String::new()
+    } else {
+        format!(
+            ",\"video\":{}",
+            json_array(
+                clips
+                    .iter()
+                    .map(|(_, clip)| format!("{{\"@id\":{}}}", json_string(&video_id(*clip))))
+            )
+        )
+    };
+    format!(
+        "{{\"@type\":[\"WebPage\",\"FAQPage\"],\"@id\":{quoted},\"url\":{quoted},\"name\":{},\
+         \"description\":{},\"keywords\":{},\"inLanguage\":\"en\",\"isPartOf\":{},\"about\":{},\
+         \"publisher\":{},\"breadcrumb\":{{\"@id\":{}}},\"speakable\":{}{image_field}{video_field},\
+         \"mainEntity\":{}}}",
+        json_string("LispM Browser: WebKit & Chrome Extensions in Emacs — LispM"),
+        json_string(BROWSER_DESCRIPTION),
+        json_string(BROWSER_KEYWORDS),
+        Node::WebSite.reference(),
+        Node::Application.reference(),
+        Node::Organization.reference(),
+        json_string(&breadcrumb_id(&url)),
+        speakable(&["h1", ".lead", ".points", "#faq .answers"]),
+        format_questions(BROWSER_FAQS.iter()),
+        quoted = json_string(&url),
+    )
+}
+
 /// Returns the Q&A page as a schema.org WebPage and FAQPage of the site.
 fn questions_page() -> String {
     let url = absolute(QA);
@@ -580,6 +638,20 @@ pub fn json_ld(kind: Kind) -> Option<String> {
             list.extend(clips.into_iter().map(video));
             list
         }
+        Kind::Browser => {
+            let url = absolute(BROWSER);
+            let images = page_illustrations(&[], &BROWSER_STAGES, &[]);
+            let clips = stage_videos(&BROWSER_STAGES, &[]);
+            let mut list = vec![
+                organization(),
+                website(),
+                application(),
+                breadcrumb(&url, &[("LispM", SITE), ("Browser", &url)]),
+                browser_page(&images, &clips),
+            ];
+            list.extend(clips.into_iter().map(video));
+            list
+        }
         Kind::Apps => {
             let url = absolute(APPS);
             let images = page_illustrations(&[], &STORE_STAGES, &[]);
@@ -679,6 +751,7 @@ pub fn document(head: &Head, links: &str, page: &str) -> String {
         Kind::Agent
         | Kind::Desktop
         | Kind::DesktopMode(_)
+        | Kind::Browser
         | Kind::Apps
         | Kind::Remote
         | Kind::Questions
@@ -706,6 +779,7 @@ pub fn document(head: &Head, links: &str, page: &str) -> String {
         Kind::Agent
         | Kind::Desktop
         | Kind::DesktopMode(_)
+        | Kind::Browser
         | Kind::Apps
         | Kind::Remote
         | Kind::Questions
@@ -715,6 +789,7 @@ pub fn document(head: &Head, links: &str, page: &str) -> String {
             let keywords = match head.kind {
                 Kind::Article(post) => post.keywords,
                 Kind::DesktopMode(theme) => theme.keywords,
+                Kind::Browser => BROWSER_KEYWORDS,
                 _ => KEYWORDS,
             };
             let url = escape(&url);
@@ -841,6 +916,12 @@ pub fn sitemap() -> String {
             Some(SITE_UPDATED.to_owned()),
             desktop_stills,
             desktop_videos,
+        ),
+        (
+            absolute(BROWSER),
+            Some(SITE_UPDATED.to_owned()),
+            page_stills(&[], &BROWSER_STAGES, &[]),
+            stage_videos(&BROWSER_STAGES, &[]),
         ),
         (
             absolute(APPS),
@@ -1023,6 +1104,7 @@ mod tests {
         for (head, path) in [
             (agent_head(), AGENT.to_owned()),
             (desktop_head(), DESKTOP.to_owned()),
+            (browser_head(), BROWSER.to_owned()),
             (apps_head(), APPS.to_owned()),
             (remote_head(), REMOTE.to_owned()),
             (questions_head(), QA.to_owned()),
@@ -1216,6 +1298,27 @@ mod tests {
     }
 
     #[test]
+    fn browser_page_emits_keywords_faq_and_videos() {
+        let html = document(&browser_head(), "", "");
+        assert!(html.contains(&format!(
+            "<meta name=\"keywords\" content=\"{}\" />",
+            escape(BROWSER_KEYWORDS)
+        )));
+        let ld = json_ld(Kind::Browser).unwrap_or_default();
+        assert!(ld.contains("\"@type\":[\"WebPage\",\"FAQPage\"]"));
+        assert!(ld.contains(&format!("\"keywords\":{}", json_string(BROWSER_KEYWORDS))));
+        assert_eq!(
+            ld.matches("\"@type\":\"Question\"").count(),
+            BROWSER_FAQS.len()
+        );
+        assert_eq!(ld.matches("\"@type\":\"VideoObject\"").count(), 2);
+        assert!(ld.contains("\"@type\":\"BreadcrumbList\""));
+        assert!(!ld.contains("</script"));
+        assert_eq!(ld.matches('{').count(), ld.matches('}').count());
+        assert_eq!(ld.matches('[').count(), ld.matches(']').count());
+    }
+
+    #[test]
     fn lispm_writes_as_the_organization_and_people_as_people() {
         assert_eq!(author(LISPM), Node::Organization.reference());
         let person = author(super::super::RYAN_KUNG);
@@ -1253,7 +1356,7 @@ mod tests {
                 absolute(page.path)
             )));
         }
-        for path in [AGENT, DESKTOP, APPS, REMOTE, QA] {
+        for path in [AGENT, DESKTOP, BROWSER, APPS, REMOTE, QA] {
             assert!(map.contains(&format!(
                 "<loc>{}</loc>\n    <lastmod>{SITE_UPDATED}</lastmod>",
                 absolute(path)
@@ -1267,7 +1370,7 @@ mod tests {
         }
         assert_eq!(
             map.matches("<url>").count(),
-            7 + DESKTOP_THEMES.len() + POSTS.len() + PAGES.len()
+            8 + DESKTOP_THEMES.len() + POSTS.len() + PAGES.len()
         );
     }
 

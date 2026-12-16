@@ -390,6 +390,33 @@ fn every_desktop_mode_subpage_has_valid_meta_videos_and_points() {
 }
 
 #[test]
+fn browser_page_has_valid_meta_videos_points_and_faqs() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    assert_eq!(BROWSER, "/browser/");
+    assert!(BROWSER_DESCRIPTION.chars().count() <= 160);
+    assert!(BROWSER_KEYWORDS.contains("LispM Browser"));
+    assert_eq!(BROWSER_STAGES.len(), 2);
+    for stage in BROWSER_STAGES {
+        let clip = stage.media.clip();
+        assert!(clip.is_some(), "{}", stage.headline);
+        if let Some(clip) = clip {
+            assert!(root.join(clip.video).is_file(), "{}", clip.video);
+            assert!(root.join(clip.poster).is_file(), "{}", clip.poster);
+            assert!(clip.description.contains("LispM"), "{}", clip.description);
+        }
+    }
+    assert!(!BROWSER_POINTS.is_empty());
+    for point in BROWSER_POINTS {
+        assert!(point.text.contains("LispM Browser"), "{}", point.text);
+    }
+    assert!(!BROWSER_FAQS.is_empty());
+    for faq in BROWSER_FAQS {
+        assert!(faq.question.ends_with('?'), "{}", faq.question);
+        assert!(faq.answer.contains("LispM Browser"), "{}", faq.answer);
+    }
+}
+
+#[test]
 fn the_title_and_description_fit_where_search_engines_show_them() {
     assert!(TITLE.chars().count() <= 60, "{TITLE}");
     assert!(DESCRIPTION.chars().count() <= 160, "{DESCRIPTION}");

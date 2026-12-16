@@ -26,8 +26,8 @@ mod native {
     use lispm_site::pages::{self, PAGES};
     use lispm_site::publish::{self, PublishError};
     use lispm_site::view::blog::{
-        Agent, Apps, Blog, Desktop, DesktopMode, DesktopModeProps, Missing, PostPage, PostProps,
-        Questions, Remote,
+        Agent, Apps, Blog, Browser, Desktop, DesktopMode, DesktopModeProps, Missing, PostPage,
+        PostProps, Questions, Remote,
     };
     use lispm_site::view::page::App;
     use lispm_site::view::pages::{Standalone, StandaloneProps};
@@ -199,6 +199,13 @@ mod native {
                 &mode,
             )?;
         }
+        let browser = render(LocalServerRenderer::<Browser>::new().hydratable(false))?;
+        write_page(
+            &directory.join("browser"),
+            &blog::browser_head(),
+            &links,
+            &browser,
+        )?;
         let apps = render(LocalServerRenderer::<Apps>::new().hydratable(false))?;
         write_page(&directory.join("apps"), &blog::apps_head(), &links, &apps)?;
         let remote = render(LocalServerRenderer::<Remote>::new().hydratable(false))?;

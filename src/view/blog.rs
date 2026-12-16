@@ -7,10 +7,10 @@ use yew::prelude::*;
 
 use crate::blog::{HEADLINE, LEAD, POSTS, Picture, Post, markdown, size};
 use crate::content::{
-    AGENTS_POINTS, AGENTS_SPOTLIGHTS, AGENTS_STAGES, BLOG, DESKTOP, DESKTOP_POINTS,
-    DESKTOP_SPOTLIGHTS, DESKTOP_STAGES, DESKTOP_THEMES, DOWNLOAD, DesktopTheme, IDEA_POINTS,
-    IDEA_STAGES, Media, QUESTIONS, QUESTIONS_HEADLINE, QUESTIONS_LEAD, REMOTE_POINTS,
-    REMOTE_STAGES, STORE_POINTS, STORE_STAGES, Stage,
+    AGENTS_POINTS, AGENTS_SPOTLIGHTS, AGENTS_STAGES, BLOG, BROWSER, BROWSER_FAQS, BROWSER_POINTS,
+    BROWSER_STAGES, DESKTOP, DESKTOP_POINTS, DESKTOP_SPOTLIGHTS, DESKTOP_STAGES, DESKTOP_THEMES,
+    DOWNLOAD, DesktopTheme, IDEA_POINTS, IDEA_STAGES, Media, QUESTIONS, QUESTIONS_HEADLINE,
+    QUESTIONS_LEAD, REMOTE_POINTS, REMOTE_STAGES, STORE_POINTS, STORE_STAGES, Stage,
 };
 
 use super::page::{Place, benchmark, footer, navigation, outward, points};
@@ -211,6 +211,9 @@ pub fn desktop() -> Html {
                         <a class="button primary" href={DOWNLOAD}>
                             { "Download LispM" }
                         </a>
+                        <a class="button" href={BROWSER}>
+                            { "LispM Browser" }
+                        </a>
                         { outward("https://github.com/LispMachineLab/lispm-desktop", "button", "View on GitHub") }
                     </div>
                 </section>
@@ -339,6 +342,67 @@ pub fn desktop_mode(props: &DesktopModeProps) -> Html {
                 </section>
             </main>
             { footer(Place::Desktop) }
+        </>
+    }
+}
+
+/// LispM Browser's own page: WebKit browsing inside GNU Emacs, Vimium-style
+/// keyboard hints, Chrome Web Store extensions on macOS 15.4+, proxy support,
+/// standalone installation and FAQ.
+#[function_component(Browser)]
+pub fn browser() -> Html {
+    html! {
+        <>
+            { navigation(Place::Browser) }
+            <main class="desktop-page">
+                <header class="blog-head">
+                    <p class="eyebrow">{ "LispM Browser" }</p>
+                    <h1>{ "A WebKit browser inside GNU Emacs." }</h1>
+                    <p class="lead">
+                        { "LispM Browser brings a native WebKit browser into GNU Emacs via xwidgets: \
+                           tabs, history, bookmark.el bookmarks, Vimium-style keyboard hints, a \
+                           dedicated proxy, and Chrome Web Store extensions on macOS 15.4+." }
+                    </p>
+                </header>
+                <section class="section chapter" id="browser">
+                    { subpage_stages(&BROWSER_STAGES) }
+                    <div class="mode-config">
+                        <div class="mode-config-head">
+                            <h2>{ "Install in your own GNU Emacs" }</h2>
+                            <p>
+                                { "LispM Browser runs inside LispM Desktop as a Netscape Communicator \
+                                   window, or stands alone in GNU Emacs 30.1+ built with xwidgets:" }
+                            </p>
+                        </div>
+                        <code class="theme-setting">
+                            { "(use-package lispm-browser :vc (:url \"https://github.com/LispMachineLab/lispm-browser\" :rev :newest) :config (lispm-browser-setup))" }
+                        </code>
+                    </div>
+                    { points(&BROWSER_POINTS) }
+                </section>
+                <section class="section questions" id="faq">
+                    <p class="eyebrow">{ "FAQ" }</p>
+                    <h2>{ "LispM Browser questions, answered." }</h2>
+                    <ul class="answers">
+                        { for BROWSER_FAQS.iter().map(|question| html! {
+                            <li>
+                                <h3>{ question.question }</h3>
+                                <p>{ question.answer }</p>
+                            </li>
+                        }) }
+                    </ul>
+                    <div class="actions">
+                        <a class="button primary" href={DOWNLOAD}>
+                            { "Download LispM" }
+                        </a>
+                        <a class="button" href={DESKTOP}>
+                            { "LispM Desktop" }
+                        </a>
+                        { outward("https://github.com/LispMachineLab/lispm-browser", "button", "View on GitHub") }
+                    </div>
+                </section>
+            </main>
+            { footer(Place::Browser) }
         </>
     }
 }

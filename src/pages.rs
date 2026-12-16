@@ -186,6 +186,7 @@ mod tests {
                 || path == BLOG
                 || path == crate::content::AGENT
                 || path == crate::content::DESKTOP
+                || path == crate::content::BROWSER
                 || path == crate::content::APPS
                 || path == crate::content::REMOTE
                 || path == crate::content::QA

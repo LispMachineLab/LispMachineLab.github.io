@@ -1723,6 +1723,93 @@ pub const DESKTOP: &str = "/desktop/";
 pub const DESKTOP_DESCRIPTION: &str = "LispM Desktop turns GNU Emacs into an AI agent workstation \
      with three classic desktops: Symbolics Open Genera 2.0, Mac OS 9 Platinum, Windows 3.2 and WebKit.";
 
+/// The Browser page's path on the site.
+pub const BROWSER: &str = "/browser/";
+
+/// The description of the Browser page for search engines, within 160 characters.
+pub const BROWSER_DESCRIPTION: &str = "LispM Browser is a WebKit browser inside GNU Emacs with tabs, \
+     Vimium-style keyboard hints, bookmarks, proxy support and Chrome Web Store extensions on macOS.";
+
+/// Search and AI-retrieval keywords for the Browser page.
+pub const BROWSER_KEYWORDS: &str = "LispM Browser, Emacs WebKit browser, xwidgets Emacs browser, \
+     Chrome extensions Emacs, WKWebExtension Emacs, Vimium Emacs browser, Netscape Communicator \
+     Emacs, Rabby Emacs, LispM";
+
+/// Video walkthrough stages shown on `/browser/`.
+pub const BROWSER_STAGES: [Stage; 2] = [
+    Stage {
+        headline: "The web, from the keyboard.",
+        text: "LispM Browser is a WebKit browser inside GNU Emacs with tabs, favicons, history and \
+               bookmark.el bookmarks. Press C-l or M-l to open an address or search, f to label \
+               every link, button and field in sight, F to open in a new tab, and i to focus the \
+               first input.",
+        media: shown(
+            "assets/video/browser.mp4",
+            "assets/video/browser.jpg",
+            "LispM Browser opening a page, navigating from the location field, and labeling links to follow them from the keyboard.",
+            OPENED,
+        ),
+    },
+    Stage {
+        headline: "Chrome extensions, inside Emacs.",
+        text: "On macOS 15.4 and later, LispM Browser runs Chrome Web Store extensions through \
+               WebKit (WKWebExtension) and a Swift module, managed at lispm://extensions. Install \
+               Dark Reader or wallets such as Rabby with signature checks, permission prompts, \
+               toolbar popups and M-e keyboard actions.",
+        media: shown(
+            "assets/video/extensions.mp4",
+            "assets/video/extensions.jpg",
+            "LispM Browser installing Dark Reader from the Chrome Web Store, turning the Lisp machine \
+             article dark, and opening Dark Reader's toolbar popup inside GNU Emacs.",
+            OPENED,
+        ),
+    },
+];
+
+/// Feature highlights shown on `/browser/`.
+pub const BROWSER_POINTS: [Point; 6] = [
+    Point {
+        title: "Tabs, history & bookmark.el",
+        text: "Every page in LispM Browser is a tab with its favicon and close button; history writes locally to lispm-browser-history-file and bookmarks use Emacs's own bookmark.el.",
+    },
+    Point {
+        title: "Vimium-style keyboard hints",
+        text: "In LispM Browser, f labels visible links and fields, F opens a hint in a new tab, i jumps to the first input, and Mac-style M-t, M-w, M-[ and M-] control tabs and history.",
+    },
+    Point {
+        title: "Chrome Web Store on macOS 15.4+",
+        text: "LispM Browser runs WKWebExtension service workers, toolbar badges and popups with Chrome API shims for Dark Reader and Rabby, without exposing bookmarks, history or native messaging.",
+    },
+    Point {
+        title: "Built-in SOCKS5 & HTTP proxy",
+        text: "LispM Browser routes web traffic through a dedicated proxy via (lispm-browser-set-proxy \"socks5://127.0.0.1:7890\") with lispm-browser-proxy-exceptions, independent of url.el.",
+    },
+    Point {
+        title: "Crash-safe xwidgets on macOS",
+        text: "On GNU Emacs 31's NS build, LispM Browser keeps closed pages' xwidgets and pending script callbacks alive until WebKit finishes, preventing tab-close crashes.",
+    },
+    Point {
+        title: "Standalone or Netscape Communicator look",
+        text: "LispM Browser stands on its own in any GNU Emacs 30.1+ built with xwidgets (macOS NS or WebKitGTK on Linux) and renders as a Netscape Communicator window inside LispM Desktop.",
+    },
+];
+
+/// Frequently asked questions shown on `/browser/` and in its `FAQPage` JSON-LD.
+pub const BROWSER_FAQS: [Question; 3] = [
+    Question {
+        question: "How do I install LispM Browser in my own GNU Emacs?",
+        answer: "LispM Browser runs in GNU Emacs 30.1 or later built with xwidgets (NS on macOS or GTK with WebKitGTK on GNU/Linux). Install it with (use-package lispm-browser :vc (:url \"https://github.com/LispMachineLab/lispm-browser\" :rev :newest) :config (lispm-browser-setup)) and start it with M-x lispm-browser.",
+    },
+    Question {
+        question: "Does LispM Browser support Chrome Web Store extensions like Dark Reader and Rabby?",
+        answer: "Yes. On macOS 15.4 and later with Xcode Command Line Tools, LispM Browser compiles a Swift WKWebExtension module that runs Chrome Web Store extensions, toolbar popups and service workers at lispm://extensions, including Dark Reader and Rabby.",
+    },
+    Question {
+        question: "What keyboard shortcuts does LispM Browser use for tabs and link hints?",
+        answer: "In LispM Browser, C-l or M-l opens an address or search, f follows a link hint, F opens a hint in a new tab, i focuses the first input field, M-t opens a new tab, M-{ and M-} switch tabs, M-[ and M-] (or C-c [ and C-c ]) go back and forward, and M-e triggers an extension button.",
+    },
+];
+
 /// The Apps page's path on the site.
 pub const APPS: &str = "/apps/";
 
