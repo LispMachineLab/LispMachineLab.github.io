@@ -189,6 +189,9 @@ mod tests {
                 || path == crate::content::APPS
                 || path == crate::content::REMOTE
                 || path == crate::content::QA
+                || crate::content::DESKTOP_THEMES
+                    .iter()
+                    .any(|theme| theme.path == path)
                 || PAGES.iter().any(|page| page.path == path)
                 || POSTS.iter().any(|post| post.path() == path)
         };

@@ -68,6 +68,8 @@ pub enum Kind {
     Agent,
     /// LispM Desktop's own page: the three classic desktops and workspaces.
     Desktop,
+    /// A dedicated subpage for one of LispM Desktop's three classic interaction modes.
+    DesktopMode(&'static DesktopTheme),
     /// The LispM App Store's own page: apps, skills, classic AI and games.
     Apps,
     /// LispM Remote's own page: QR pairing and peer-to-peer phone access.
@@ -127,6 +129,19 @@ pub fn desktop_head() -> Head {
         description: DESKTOP_DESCRIPTION,
         path: DESKTOP.to_owned(),
         kind: Kind::Desktop,
+        card: (pages::CARD.src, pages::CARD.alt),
+    }
+}
+
+/// Returns the head of a dedicated desktop interaction mode page
+/// (`/desktop/genera/`, `/desktop/platinum/`, `/desktop/win3/`).
+pub fn desktop_mode_head(theme: &'static DesktopTheme) -> Head {
+    Head {
+        title: theme.meta_title.to_owned(),
+        headline: theme.meta_title,
+        description: theme.meta_description,
+        path: theme.path.to_owned(),
+        kind: Kind::DesktopMode(theme),
         card: (pages::CARD.src, pages::CARD.alt),
     }
 }
@@ -491,6 +506,35 @@ pub fn json_ld(kind: Kind) -> Option<String> {
             list.extend(clips.into_iter().map(video));
             list
         }
+        Kind::DesktopMode(theme) => {
+            let url = absolute(theme.path);
+            let desktop_url = absolute(DESKTOP);
+            let images = page_illustrations(std::slice::from_ref(theme), theme.stages, &[]);
+            let clips = stage_videos(theme.stages, &[]);
+            let mut list = vec![
+                organization(),
+                website(),
+                application(),
+                breadcrumb(
+                    &url,
+                    &[
+                        ("LispM", SITE),
+                        ("Desktop", &desktop_url),
+                        (theme.title, &url),
+                    ],
+                ),
+                feature_page(
+                    theme.path,
+                    theme.meta_title,
+                    theme.meta_description,
+                    &["h1", ".lead", ".mode-highlights", ".points"],
+                    &images,
+                    &clips,
+                ),
+            ];
+            list.extend(clips.into_iter().map(video));
+            list
+        }
         Kind::Apps => {
             let url = absolute(APPS);
             let images = page_illustrations(&[], &STORE_STAGES, &[]);
@@ -589,6 +633,7 @@ pub fn document(head: &Head, links: &str, page: &str) -> String {
     let (kind, article) = match head.kind {
         Kind::Agent
         | Kind::Desktop
+        | Kind::DesktopMode(_)
         | Kind::Apps
         | Kind::Remote
         | Kind::Questions
@@ -615,6 +660,7 @@ pub fn document(head: &Head, links: &str, page: &str) -> String {
         Kind::Missing => ("noindex", String::new()),
         Kind::Agent
         | Kind::Desktop
+        | Kind::DesktopMode(_)
         | Kind::Apps
         | Kind::Remote
         | Kind::Questions
@@ -776,6 +822,14 @@ pub fn sitemap() -> String {
         ),
     ]
     .into_iter()
+    .chain(DESKTOP_THEMES.iter().map(|theme| {
+        (
+            absolute(theme.path),
+            Some(SITE_UPDATED.to_owned()),
+            page_stills(std::slice::from_ref(theme), theme.stages, &[]),
+            stage_videos(theme.stages, &[]),
+        )
+    }))
     .chain(POSTS.iter().map(|post| {
         let images = std::iter::once(post.cover.src)
             .chain(
@@ -929,6 +983,11 @@ mod tests {
             (blog_head(), "/blog/".to_owned()),
         ]
         .into_iter()
+        .chain(
+            DESKTOP_THEMES
+                .iter()
+                .map(|theme| (desktop_mode_head(theme), theme.path.to_owned())),
+        )
         .chain(
             POSTS
                 .iter()
@@ -1131,7 +1190,16 @@ mod tests {
                 absolute(path)
             )));
         }
-        assert_eq!(map.matches("<url>").count(), 7 + POSTS.len() + PAGES.len());
+        for theme in &DESKTOP_THEMES {
+            assert!(map.contains(&format!(
+                "<loc>{}</loc>\n    <lastmod>{SITE_UPDATED}</lastmod>",
+                absolute(theme.path)
+            )));
+        }
+        assert_eq!(
+            map.matches("<url>").count(),
+            7 + DESKTOP_THEMES.len() + POSTS.len() + PAGES.len()
+        );
     }
 
     #[test]

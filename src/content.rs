@@ -867,25 +867,188 @@ pub const AGENTS_POINTS: [Point; 6] = [
 pub struct DesktopTheme {
     /// Its Lisp symbol (`genera`, `platinum`, or `win3`).
     pub key: &'static str,
+    /// Its dedicated subpage path on the site, ending in `/`.
+    pub path: &'static str,
+    /// Its page title for browsers and search engines, within 60 characters.
+    pub meta_title: &'static str,
+    /// Its summary for search engines and shared links, within 160 characters.
+    pub meta_description: &'static str,
     /// The era and workstation family it recreates.
     pub eyebrow: &'static str,
     /// Its name on the page.
     pub title: &'static str,
-    /// The paragraph describing how it works and looks.
+    /// The paragraph describing how it works and looks on cards.
     pub description: &'static str,
+    /// The fuller introduction shown at the top of the mode's own page.
+    pub lead: &'static str,
     /// Its signature interface elements.
     pub highlights: &'static [&'static str],
     /// How to select it in Emacs Lisp or Control Panels.
     pub setting: &'static str,
     /// A real screenshot of LispM Desktop running in this look.
     pub picture: Picture,
+    /// Video and text walkthrough stages shown on the mode's dedicated page.
+    pub stages: &'static [Stage],
+    /// Mode-specific interaction details shown on the mode's dedicated page.
+    pub points: &'static [Point],
 }
+
+/// Interaction details for Symbolics Open Genera 2.0 on `/desktop/genera/`.
+pub const GENERA_POINTS: [Point; 4] = [
+    Point {
+        title: "Dynamic Lisp Listener 1",
+        text: "Opens directly into a full-screen Listener with a Command: prompt that evaluates Lisp forms and routes plain-English tasks to LispM Agent without switching windows.",
+    },
+    Point {
+        title: "1-bit Dynamic Windows",
+        text: "Paper-white pane headers, bold-italic titles, 3px outer and 1px inner double-rule borders, 45° hatched scrollbars and right-click System Menus with rubber-band window sizing.",
+    },
+    Point {
+        title: "Who-Line & Mouse Documentation",
+        text: "A white-ground Who-Line tracks live state (User Input vs. Agent Run) above a 2-line inverse-video Mouse Documentation Line showing active L / M / R bindings.",
+    },
+    Point {
+        title: "Terminal & SSH parity",
+        text: "Start Emacs with emacs -nw locally or over SSH and the same Dynamic Lisp Listener 1, Command: prompt, block-character λ and Who-Line run in text mode.",
+    },
+];
+
+/// Video walkthrough stages for Mac OS 9 Platinum & Dracula on `/desktop/platinum/`.
+pub const PLATINUM_STAGES: [Stage; 5] = [
+    Stage {
+        headline: "Every project, a workspace.",
+        text: "LispM Desktop gives each project its own workspace on the Platinum desktop: Finder, editor, AI coding agents, Alacritty terminals and LispM Office together, plus remote projects over SSH.",
+        media: shown(
+            "assets/video/desktop.mp4",
+            "assets/video/desktop.jpg",
+            "LispM Desktop starting on its classic-style desktop, opening a project in GNU Emacs, and showing its workspaces.",
+            OPENED,
+        ),
+    },
+    Stage {
+        headline: "Platinum, Dracula and Coherence mode.",
+        text: "Switch between light Mac OS 9 Platinum and dark Dracula at any time, drag floating windows off the desktop onto your macOS screen in Coherence mode, or hide and restore the desktop with C-c h.",
+        media: shown(
+            "assets/video/windows.mp4",
+            "assets/video/windows.jpg",
+            "LispM Desktop in Coherence mode: a window is dragged off the desktop, the desktop hides and comes back, and the theme switches to Dracula.",
+            OPENED,
+        ),
+    },
+    Stage {
+        headline: "Standalone Mac apps in your Dock.",
+        text: "Hide LispM's desktop (C-c h) and open Stickies, the App Store, Tetris or any LispM app directly from the macOS Dock or Spotlight with its own Dock tile and menu bar.",
+        media: shown(
+            "assets/video/standalone-apps.mp4",
+            "assets/video/standalone-apps.jpg",
+            "With LispM's desktop hidden on macOS, Stickies, the App Store and Tetris are clicked in the Dock and open as standalone Mac applications with their own menu bars.",
+            GAINED,
+        ),
+    },
+    Stage {
+        headline: "LispM itself, one field away.",
+        text: "Press M-x ai or click the magnifying glass in the top menu bar to drop one launcher field. Search installed apps, Control Panels and skills, or ask LispM's standing agent directly.",
+        media: shown(
+            "assets/video/lispm-bar.mp4",
+            "assets/video/lispm-bar.jpg",
+            "The LispM bar drops from the top menu bar when clicked, takes the request to play calm music and stick a note on the desktop, and drives Stickies and EMMS at once.",
+            GAINED,
+        ),
+    },
+    Stage {
+        headline: "The full desktop, inside a terminal.",
+        text: "Start Emacs with emacs -nw in Kitty or Ghostty and the Platinum desktop, its menu bar, desktop icons over the Kitty graphics protocol and floating windows run inside your terminal.",
+        media: shown(
+            "assets/video/terminal-desktop.mp4",
+            "assets/video/terminal-desktop.jpg",
+            "LispM Desktop running inside a terminal via emacs -nw with graphical icons, menus and Conway's Game of Life in a floating window.",
+            GAINED,
+        ),
+    },
+];
+
+/// Interaction details for Mac OS 9 Platinum & Dracula on `/desktop/platinum/`.
+pub const PLATINUM_POINTS: [Point; 4] = [
+    Point {
+        title: "Application-aware top menu bar",
+        text: "Beside the rainbow λ, the menu bar updates for the frontmost app, paired with the M-x ai launcher field, live clock and keyboard navigation via C-c m.",
+    },
+    Point {
+        title: "Pinstriped Platinum chrome",
+        text: "Window title bars carry close, zoom and collapse (windowshade) boxes, Charcoal and Geneva typography, window-bottom placards, outline moves and Balloon Help.",
+    },
+    Point {
+        title: "Desktop icons & Control Strip",
+        text: "Classic icons line the right edge for home disk, Finder, Applications, App Store, Control Panels and Trash, with a collapsible Control Strip at the bottom left (C-c b).",
+    },
+    Point {
+        title: "Guided onboarding & Dracula theme",
+        text: "An interactive Apple Guide tour (C-c ?) walks through the desktop with coach marks and Show Me highlights, and you can pair Platinum chrome with dark Dracula colours.",
+    },
+];
+
+/// Video walkthrough stages for Windows 3.2 Workstation on `/desktop/win3/`.
+pub const WIN3_STAGES: [Stage; 3] = [
+    Stage {
+        headline: "Native AI coding agents in Emacs.",
+        text: "Inside the Windows 3.2 workstation, LispM Agent runs with the same org-mode conversations, native Elisp tools, TODO approval gates and side-by-side Claude Code and Codex sidebar.",
+        media: shown(
+            "assets/video/agent.mp4",
+            "assets/video/agent.jpg",
+            "LispM Agent fixing a failing test inside GNU Emacs: it reads the code, asks for approval, writes the fix, passes the tests, and evaluates Emacs Lisp to open two files side by side.",
+            OPENED,
+        ),
+    },
+    Stage {
+        headline: "Drop into Focus Mode at any time.",
+        text: "Press C-c T from the Windows 3.2 desktop to enter LispM's keyboard-only Focus Mode console with agent sessions on the left and a Lisp listener on the right, then return with your windows intact.",
+        media: shown(
+            "assets/video/focus-mode.mp4",
+            "assets/video/focus-mode.jpg",
+            "LispM switches from the desktop into Focus Mode, runs a coding task from the keyboard, and returns to the desktop when told 'bring desktop back'.",
+            GAINED,
+        ),
+    },
+    Stage {
+        headline: "Built-in WebKit browser from the keyboard.",
+        text: "Open LispM Browser inside your Windows 3.2 frame for tabs, history, bookmarks and Vimium-style link hints with f, keeping documentation and coding agents in one Emacs session.",
+        media: shown(
+            "assets/video/browser.mp4",
+            "assets/video/browser.jpg",
+            "LispM Browser opening a page, navigating from the location field, and labeling links to follow them from the keyboard.",
+            OPENED,
+        ),
+    },
+];
+
+/// Interaction details for Windows 3.2 Workstation on `/desktop/win3/`.
+pub const WIN3_POINTS: [Point; 4] = [
+    Point {
+        title: "Navy captions & control-menu box",
+        text: "Active windows use 18px navy (#000080) title bars with centered bold captions, a left control-menu box for window actions, and right-hand ▲ / ▼ minimize and maximize buttons.",
+    },
+    Point {
+        title: "In-window menu bars",
+        text: "Instead of a shared Mac-style top bar, each application window places its own menu bar directly under the caption, matching classic Win32 spatial habits.",
+    },
+    Point {
+        title: "4px notched sizing borders",
+        text: "Every window frame is wrapped in a 4-pixel black-outlined sizing border notched at the caption edges, paired with cut-corner push buttons, dotted focus rings and crossed [×] check boxes.",
+    },
+    Point {
+        title: "Left-aligned desktop & Task List",
+        text: "Desktop icons align down the left edge over classic VGA grey (#C0C0C0), with double-click Task List switching and instant switching to Genera or Platinum in Control Panels.",
+    },
+];
 
 /// The three classic desktops LispM Desktop offers from the first start and
 /// in Control Panels → Appearance.
 pub const DESKTOP_THEMES: [DesktopTheme; 3] = [
     DesktopTheme {
         key: "genera",
+        path: "/desktop/genera/",
+        meta_title: "Symbolics Open Genera 2.0 in Emacs — LispM",
+        meta_description: "Run Symbolics Open Genera 2.0 in GNU Emacs: 1-bit monochrome Dynamic Windows, Dynamic Lisp Listener 1, Command: prompt, Who-Line and terminal mode.",
         eyebrow: "Classic Lisp Machine",
         title: "Symbolics Open Genera 2.0",
         description: "A 1-bit monochrome Dynamic Windows workstation in LispM Desktop, \
@@ -893,6 +1056,9 @@ pub const DESKTOP_THEMES: [DesktopTheme; 3] = [
                       bar, LispM opens into a full-screen Dynamic Lisp Listener with a Command: \
                       prompt, Zmacs buffers, a white Who-Line and a 2-line inverse-video Mouse \
                       Documentation Line.",
+        lead: "A 1-bit monochrome Dynamic Windows workstation inspired by Symbolics Open Genera 2.0. \
+               There is no top menu bar and no desktop icons: LispM opens directly into Dynamic Lisp \
+               Listener 1 where Lisp evaluation and AI coding agents share one Command: prompt.",
         highlights: &[
             "Full-screen Dynamic Lisp Listener 1 root screen with Command: prompt and quick-action buttons",
             "Paper-white pane headers, 1-bit double-rule borders (3px outer, 2px gap, 1px inner) and 45° hatched scrollbars",
@@ -909,15 +1075,23 @@ pub const DESKTOP_THEMES: [DesktopTheme; 3] = [
                           the right, and the Who-Line and inverse-video Mouse Documentation Line along \
                           the bottom.",
         },
+        stages: &IDEA_STAGES,
+        points: &GENERA_POINTS,
     },
     DesktopTheme {
         key: "platinum",
+        path: "/desktop/platinum/",
+        meta_title: "Mac OS 9 Platinum & Dracula Desktop in Emacs — LispM",
+        meta_description: "Run Mac OS 9 Platinum and Dracula in GNU Emacs: rainbow lambda menu bar, pinstriped windows, Coherence mode, standalone Mac apps and terminal desktop.",
         eyebrow: "Classic Mac OS",
         title: "Mac OS 9 Platinum & Dracula",
         description: "Mac OS 9's Platinum appearance in LispM Desktop in classic bevelled \
                       greys or dark Dracula colours. A top menu bar beside the rainbow λ changes \
                       with the frontmost application, pinstriped title bars carry close, zoom and \
                       collapse boxes, and a collapsible Control Strip waits at the bottom left.",
+        lead: "Mac OS 9 Platinum appearance inside GNU Emacs, available in classic bevelled greys or \
+               dark Dracula colours. A frontmost-app menu bar sits beside the rainbow λ, pinstriped \
+               windows drag off into Coherence mode on macOS, and apps can launch standalone from the Dock.",
         highlights: &[
             "Top menu bar with the rainbow λ, frontmost app menus, M-x ai search field and live clock",
             "Pinstriped title bars with close, zoom and collapse (windowshade) boxes, Charcoal and Geneva type, and window-bottom placards",
@@ -933,15 +1107,23 @@ pub const DESKTOP_THEMES: [DesktopTheme; 3] = [
                           lambda, pinstriped Appearance window over the periwinkle desktop, and desktop \
                           icons along the right edge.",
         },
+        stages: &PLATINUM_STAGES,
+        points: &PLATINUM_POINTS,
     },
     DesktopTheme {
         key: "win3",
+        path: "/desktop/win3/",
+        meta_title: "Windows 3.2 Workstation Desktop in Emacs — LispM",
+        meta_description: "Run a classic Windows 3.2 workstation in GNU Emacs: VGA grey desktop, navy active title bars, in-window menu bars, 4px sizing borders and AI agents.",
         eyebrow: "Classic Win32",
         title: "Windows 3.2 Workstation",
         description: "A Windows 3.2 and 3.1 workstation in LispM Desktop in classic VGA grey \
                       (#C0C0C0) with 3D bevels, navy (#000080) active title bars and white \
                       inactive captions, left control-menu boxes, minimize and maximize arrows, \
                       and 4-pixel notched sizing borders.",
+        lead: "Classic Windows 3.2 and 3.1 workstation chrome inside GNU Emacs: VGA grey (#C0C0C0) \
+               surfaces with 3D bevels, navy (#000080) active title bars, per-window menu bars and \
+               4-pixel notched sizing borders, backed by the full LispM AI agent harness.",
         highlights: &[
             "Windows Default VGA grey (#C0C0C0) desktop with icons aligned down the left edge and double-click Task List",
             "Navy (#000080) active captions, left control-menu slot, right ▲ / ▼ minimize and maximize buttons, and 4px notched sizing borders",
@@ -957,6 +1139,8 @@ pub const DESKTOP_THEMES: [DesktopTheme; 3] = [
                           box, minimize arrow button, 4-pixel notched sizing borders and desktop icons \
                           down the left edge.",
         },
+        stages: &WIN3_STAGES,
+        points: &WIN3_POINTS,
     },
 ];
 

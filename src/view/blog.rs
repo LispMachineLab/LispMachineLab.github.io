@@ -7,10 +7,10 @@ use yew::prelude::*;
 
 use crate::blog::{HEADLINE, LEAD, POSTS, Picture, Post, markdown, size};
 use crate::content::{
-    AGENTS_POINTS, AGENTS_SPOTLIGHTS, AGENTS_STAGES, BLOG, DESKTOP_POINTS, DESKTOP_SPOTLIGHTS,
-    DESKTOP_STAGES, DESKTOP_THEMES, DOWNLOAD, IDEA_POINTS, IDEA_STAGES, Media, QUESTIONS,
-    QUESTIONS_HEADLINE, QUESTIONS_LEAD, REMOTE_POINTS, REMOTE_STAGES, STORE_POINTS, STORE_STAGES,
-    Stage,
+    AGENTS_POINTS, AGENTS_SPOTLIGHTS, AGENTS_STAGES, BLOG, DESKTOP, DESKTOP_POINTS,
+    DESKTOP_SPOTLIGHTS, DESKTOP_STAGES, DESKTOP_THEMES, DOWNLOAD, DesktopTheme, IDEA_POINTS,
+    IDEA_STAGES, Media, QUESTIONS, QUESTIONS_HEADLINE, QUESTIONS_LEAD, REMOTE_POINTS,
+    REMOTE_STAGES, STORE_POINTS, STORE_STAGES, Stage,
 };
 
 use super::page::{Place, benchmark, footer, navigation, outward, points};
@@ -159,18 +159,20 @@ pub fn desktop() -> Html {
                     <ul class="theme-cards">
                         { for DESKTOP_THEMES.iter().map(|theme| html! {
                             <li class="theme-card" id={theme.key}>
-                                <img
-                                    class="theme-preview"
-                                    src={format!("/{}", theme.picture.image)}
-                                    alt={theme.picture.description}
-                                    width={theme.picture.width.to_string()}
-                                    height={theme.picture.height.to_string()}
-                                    loading="lazy"
-                                    decoding="async"
-                                />
+                                <a class="theme-media" href={theme.path}>
+                                    <img
+                                        class="theme-preview"
+                                        src={format!("/{}", theme.picture.image)}
+                                        alt={theme.picture.description}
+                                        width={theme.picture.width.to_string()}
+                                        height={theme.picture.height.to_string()}
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                </a>
                                 <div class="theme-body">
                                     <p class="eyebrow">{ theme.eyebrow }</p>
-                                    <h3>{ theme.title }</h3>
+                                    <h3><a href={theme.path}>{ theme.title }</a></h3>
                                     <p>{ theme.description }</p>
                                     <ul class="theme-highlights">
                                         { for theme.highlights.iter().map(|item| html! {
@@ -178,6 +180,9 @@ pub fn desktop() -> Html {
                                         }) }
                                     </ul>
                                     <code class="theme-setting">{ theme.setting }</code>
+                                    <a class="theme-more" href={theme.path}>
+                                        { "Watch demos & details →" }
+                                    </a>
                                 </div>
                             </li>
                         }) }
@@ -205,6 +210,116 @@ pub fn desktop() -> Html {
                     <div class="actions">
                         <a class="button primary" href={DOWNLOAD}>
                             { "Download LispM" }
+                        </a>
+                        { outward("https://github.com/LispMachineLab/lispm-desktop", "button", "View on GitHub") }
+                    </div>
+                </section>
+            </main>
+            { footer(Place::Desktop) }
+        </>
+    }
+}
+
+/// The properties of a [`DesktopMode`] subpage.
+#[derive(Properties, PartialEq)]
+pub struct DesktopModeProps {
+    /// The classic workstation desktop mode to present.
+    pub theme: &'static DesktopTheme,
+}
+
+/// A dedicated subpage for one of LispM Desktop's three classic interaction modes
+/// (`/desktop/genera/`, `/desktop/platinum/`, `/desktop/win3/`), with video
+/// walkthroughs, text introduction, interface highlights, and Elisp configuration.
+#[function_component(DesktopMode)]
+pub fn desktop_mode(props: &DesktopModeProps) -> Html {
+    let theme = props.theme;
+    html! {
+        <>
+            { navigation(Place::Desktop) }
+            <main class="desktop-page mode-page">
+                <header class="blog-head">
+                    <a class="eyebrow" href={DESKTOP}>
+                        { format!("LispM Desktop · {}", theme.eyebrow) }
+                    </a>
+                    <h1>{ theme.title }</h1>
+                    <p class="lead">{ theme.lead }</p>
+                    <nav class="mode-switcher" aria-label="LispM Desktop interaction modes">
+                        { for DESKTOP_THEMES.iter().map(|item| html! {
+                            <a
+                                class="mode-pill"
+                                href={item.path}
+                                aria-current={(item.key == theme.key).then_some("page")}
+                            >
+                                { item.title }
+                            </a>
+                        }) }
+                    </nav>
+                </header>
+                <section class="section mode-hero" id="overview">
+                    <div class="screen">
+                        { desktop_media(Media::Picture(theme.picture)) }
+                    </div>
+                    <div class="mode-config">
+                        <div class="mode-config-head">
+                            <h2>{ "Enable this interaction mode" }</h2>
+                            <p>
+                                { "Choose it at first start, switch live in Control Panels → Appearance, \
+                                   or set it directly in your Emacs init file:" }
+                            </p>
+                        </div>
+                        <code class="theme-setting">{ theme.setting }</code>
+                    </div>
+                </section>
+                <section class="section chapter" id="walkthrough">
+                    <p class="eyebrow">{ "Video Walkthrough" }</p>
+                    <h2>{ "See it in action." }</h2>
+                    <p class="lead">{ theme.description }</p>
+                    { subpage_stages(theme.stages) }
+                </section>
+                <section class="section chapter" id="details">
+                    <p class="eyebrow">{ "Interaction Model" }</p>
+                    <h2>{ "How this workstation works." }</h2>
+                    <ul class="mode-highlights">
+                        { for theme.highlights.iter().map(|item| html! {
+                            <li>{ *item }</li>
+                        }) }
+                    </ul>
+                    { points(theme.points) }
+                </section>
+                <section class="section chapter" id="other-modes">
+                    <p class="eyebrow">{ "Other Modes" }</p>
+                    <h2>{ "Switch desktops at any time." }</h2>
+                    <ul class="theme-cards other-modes-grid">
+                        { for DESKTOP_THEMES.iter().filter(|item| item.key != theme.key).map(|item| html! {
+                            <li class="theme-card">
+                                <a class="theme-media" href={item.path}>
+                                    <img
+                                        class="theme-preview"
+                                        src={format!("/{}", item.picture.image)}
+                                        alt={item.picture.description}
+                                        width={item.picture.width.to_string()}
+                                        height={item.picture.height.to_string()}
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                </a>
+                                <div class="theme-body">
+                                    <span class="eyebrow">{ item.eyebrow }</span>
+                                    <h3><a href={item.path}>{ item.title }</a></h3>
+                                    <p>{ item.description }</p>
+                                    <a class="theme-more" href={item.path}>
+                                        { "Watch demos & details →" }
+                                    </a>
+                                </div>
+                            </li>
+                        }) }
+                    </ul>
+                    <div class="actions">
+                        <a class="button primary" href={DOWNLOAD}>
+                            { "Download LispM" }
+                        </a>
+                        <a class="button" href={DESKTOP}>
+                            { "All LispM Desktop features" }
                         </a>
                         { outward("https://github.com/LispMachineLab/lispm-desktop", "button", "View on GitHub") }
                     </div>

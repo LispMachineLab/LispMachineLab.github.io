@@ -692,6 +692,9 @@ pub fn llms_txt() -> String {
         "## Links\n\n\
          - [LispM Agent]({SITE}agent/)\n\
          - [LispM Desktop]({SITE}desktop/)\n\
+         - [Symbolics Open Genera 2.0 Mode]({SITE}desktop/genera/)\n\
+         - [Mac OS 9 Platinum & Dracula Mode]({SITE}desktop/platinum/)\n\
+         - [Windows 3.2 Workstation Mode]({SITE}desktop/win3/)\n\
          - [LispM App Store]({SITE}apps/)\n\
          - [LispM Remote]({SITE}lispm-remote/)\n\
          - [Download LispM]({SITE}download/)\n\

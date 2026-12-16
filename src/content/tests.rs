@@ -334,6 +334,45 @@ fn everywhere_lispm_is_told_it_is_built_on_emacs_and_the_lisp_machine() {
 }
 
 #[test]
+fn every_desktop_mode_subpage_has_valid_meta_videos_and_points() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+    for theme in DESKTOP_THEMES {
+        assert_eq!(theme.path, format!("/desktop/{}/", theme.key));
+        assert!(
+            theme.meta_title.chars().count() <= 60,
+            "{}",
+            theme.meta_title
+        );
+        assert!(
+            theme.meta_description.chars().count() <= 160,
+            "{}",
+            theme.meta_description
+        );
+        assert!(!theme.lead.is_empty(), "{}", theme.key);
+        assert!(!theme.stages.is_empty(), "{}", theme.key);
+        assert!(!theme.points.is_empty(), "{}", theme.key);
+        let mut videos = 0;
+        for stage in theme.stages {
+            if let Some(clip) = stage.media.clip() {
+                assert!(
+                    clip.video.ends_with(".mp4") && root.join(clip.video).is_file(),
+                    "{}",
+                    clip.video
+                );
+                assert!(
+                    clip.poster.ends_with(".jpg") && root.join(clip.poster).is_file(),
+                    "{}",
+                    clip.poster
+                );
+                assert!(clip.description.contains("LispM"), "{}", clip.description);
+                videos += 1;
+            }
+        }
+        assert!(videos > 0, "mode {} must include video demos", theme.key);
+    }
+}
+
+#[test]
 fn the_title_and_description_fit_where_search_engines_show_them() {
     assert!(TITLE.chars().count() <= 60, "{TITLE}");
     assert!(DESCRIPTION.chars().count() <= 160, "{DESCRIPTION}");

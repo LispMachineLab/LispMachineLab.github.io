@@ -194,19 +194,24 @@ fn idea() -> Html {
             <ul class="theme-cards">
                 { for DESKTOP_THEMES.iter().map(|theme| html! {
                     <li class="theme-card" id={theme.key}>
-                        <img
-                            class="theme-preview"
-                            src={format!("/{}", theme.picture.image)}
-                            alt={theme.picture.description}
-                            width={theme.picture.width.to_string()}
-                            height={theme.picture.height.to_string()}
-                            loading="lazy"
-                            decoding="async"
-                        />
+                        <a class="theme-media" href={theme.path}>
+                            <img
+                                class="theme-preview"
+                                src={format!("/{}", theme.picture.image)}
+                                alt={theme.picture.description}
+                                width={theme.picture.width.to_string()}
+                                height={theme.picture.height.to_string()}
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </a>
                         <div class="theme-body">
                             <span class="eyebrow">{ theme.eyebrow }</span>
-                            <h3>{ theme.title }</h3>
+                            <h3><a href={theme.path}>{ theme.title }</a></h3>
                             <p>{ theme.description }</p>
+                            <a class="theme-more" href={theme.path}>
+                                { "Watch demos & details →" }
+                            </a>
                         </div>
                     </li>
                 }) }
