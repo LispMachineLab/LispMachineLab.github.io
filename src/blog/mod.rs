@@ -121,7 +121,34 @@ pub(crate) fn named_paths(body: &str) -> Vec<&str> {
 }
 
 /// The posts, the latest first.
-pub static POSTS: [Post; 5] = [
+pub static POSTS: [Post; 6] = [
+    Post {
+        slug: "turning-emacs-into-a-lisp-machine-for-ai-agents",
+        title: "Turning Emacs into a Lisp Machine for AI Agents",
+        description: "Why modern AI harnesses keep re-implementing the Lisp Machine, and how \
+             LispM builds native buffer tools, a lock-free SBCL CSP kernel, a WebKit browser with \
+             extensions, and three classic desktop UIs on top of GNU Emacs.",
+        summary: "Building LispM on Emacs: native buffer tools, a lock-free SBCL CSP kernel, a \
+             WebKit browser with extensions, and Open Genera, OS 9, and Win 3.2 desktop UIs.",
+        keywords: "LispM, Emacs AI agent harness, Lisp Machine, LispM-agent, LispM-kernel, \
+             SBCL CSP, LispM-browser, Emacs WebKit, LispM-Desktop, Symbolics Open Genera, \
+             GNU Emacs",
+        date: Date {
+            year: 2026,
+            month: 12,
+            day: 18,
+        },
+        author: RYAN_KUNG,
+        cover: Picture {
+            src: "/assets/blog/turning-emacs-into-a-lisp-machine-for-ai-agents/cover.webp",
+            alt: "LispM Architecture Notes: Turning Emacs into a Lisp Machine for AI Agents, \
+                  beside layered screenshots of LispM Desktop in Symbolics Open Genera, Mac OS 9 \
+                  Platinum, and Windows 3.2 themes.",
+        },
+        card: "/assets/blog/turning-emacs-into-a-lisp-machine-for-ai-agents/card.png",
+        on_x: None,
+        body: include_str!("../../blog/turning-emacs-into-a-lisp-machine-for-ai-agents.md"),
+    },
     Post {
         slug: "why-emacs-is-faster-than-other-ai-harnesses",
         title: "Why Emacs Is Faster Than Other AI Harnesses",
