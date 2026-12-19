@@ -176,6 +176,8 @@ pub enum Language {
     Shell,
     /// Emacs Lisp, for an init file.
     EmacsLisp,
+    /// A natural-language prompt for an AI coding agent.
+    Prompt,
 }
 
 impl Language {
@@ -185,6 +187,7 @@ impl Language {
             Language::Terminal => "Terminal",
             Language::Shell => "Shell",
             Language::EmacsLisp => "Emacs Lisp",
+            Language::Prompt => "Prompt",
         }
     }
 
@@ -193,6 +196,7 @@ impl Language {
         match self {
             Language::Terminal | Language::Shell => "sh",
             Language::EmacsLisp => "elisp",
+            Language::Prompt => "text",
         }
     }
 }
@@ -323,10 +327,15 @@ const GAINED: Date = Date {
 pub const FILM: Clip = clip(
     "assets/video/lispm-film.mp4",
     "assets/video/lispm-film.jpg",
-    "LispM 57-second keynote film: from 1970s Lisp Machines to LispM Desktop, a LispM Agent fixing \
-     a failing test inside GNU Emacs, Claude Code, Codex and Hermes side by side, and windows \
-     dragged off the desktop.",
-    OPENED,
+    "LispM keynote film: from 1970s Lisp Machines to LispM Desktop, live Org-mode coding agents \
+     with inline diff approval, LispM Security and OS Sandbox, Emacs buffer and SBCL kernel \
+     benchmarks, three classic OS styles (Open Genera, Mac OS 9 Platinum, Windows 3.2), built-in \
+     WebKit browser with Chrome extensions, App Store, and LispM Remote.",
+    Date {
+        year: 2026,
+        month: 12,
+        day: 19,
+    },
 );
 
 /// The eyebrow over the hero's headline.
@@ -341,8 +350,7 @@ pub const SUMMARY: &str = "LispM is an open-source Emacs Lisp AI agent harness a
      the harness.";
 
 /// The headline of the idea.
-pub const IDEA_HEADLINE: &str =
-    "The editor, the operating system and your Emacs AI agent harness, one world.";
+pub const IDEA_HEADLINE: &str = "Editor, OS, and agent harness, one world.";
 
 /// The paragraph under it.
 pub const IDEA: &str = "On a 1970s Lisp Machine, the editor and the operating system lived together \
@@ -1615,13 +1623,13 @@ pub const PROJECTS: [Project; 5] = [
         name: "LispM Agent",
         description: "AI agents that run inside Emacs: the chat is an org document, the tools are \
                       Elisp, and an agent can evaluate Lisp in the Emacs you are using.",
-        repository: "https://github.com/LispMachineLab/lispm-agent",
+        repository: "https://github.com/LispMachineLab/lispm",
         languages: &["Emacs Lisp"],
         install: Some(Install {
-            audience: "The agents, in your own Emacs 30.1 or later. Then M-x lispm in any project.",
+            audience: "Clone the monorepo and load sdk, runtime/auth, and agent/lisp in your own ~/.emacs.d/init.el (Emacs 30.1+). Then run M-x lispm.",
             snippet: Snippet {
                 language: Language::EmacsLisp,
-                code: "(use-package lispm\n  :vc (:url \"https://github.com/LispMachineLab/lispm-agent\" :rev :newest)\n  :config (lispm-mode-line-mode 1))",
+                code: ";; git clone https://github.com/LispMachineLab/lispm ~/.lispm/lispm\n(dolist (dir '(\"~/.lispm/lispm/sdk\"\n               \"~/.lispm/lispm/runtime/auth\"\n               \"~/.lispm/lispm/agent/lisp\"))\n  (add-to-list 'load-path (expand-file-name dir)))\n\n(require 'lispm-sdk)\n(require 'lispm)\n(lispm-mode-line-mode 1)",
             },
         }),
     },
@@ -1629,13 +1637,13 @@ pub const PROJECTS: [Project; 5] = [
         name: "LispM Desktop",
         description: "An Emacs distribution built around LispM Agent, laid out as a classic-style \
                       desktop and ready from the first start.",
-        repository: "https://github.com/LispMachineLab/lispm-desktop",
-        languages: &["Emacs Lisp", "Rust"],
+        repository: "https://github.com/LispMachineLab/lispm",
+        languages: &["Emacs Lisp", "Common Lisp", "Rust"],
         install: Some(Install {
-            audience: "What LispM.app runs, in your own Emacs 30.1 or later with SVG, git and curl, on macOS or GNU/Linux.",
+            audience: "Try LispM Desktop cleanly in your own Emacs 30.1+ without touching ~/.emacs.d.",
             snippet: Snippet {
                 language: Language::Shell,
-                code: "git clone https://github.com/LispMachineLab/lispm-desktop ~/lispm-desktop\nemacs --init-directory ~/lispm-desktop",
+                code: "git clone https://github.com/LispMachineLab/lispm ~/.lispm/lispm\nemacs --init-directory ~/.lispm/lispm/desktop",
             },
         }),
     },
@@ -2097,7 +2105,41 @@ pub const EXPERIMENTAL_BACK: &str = "Run it again to update. Back to LispM on Em
 pub const INSTALL_BACK: &str = "curl -fsSL https://lispm.ai/install.sh | LISPM_EMACS=31 sh";
 
 /// What the line does on every system, after the link to the installer.
-pub const INSTALLER_DOES: &str = " keeps LispM's files locally in ~/.lispm.";
+pub const INSTALLER_DOES: &str = " stores all LispM files locally in ~/.lispm and never touches your ~/.emacs.d or existing Emacs.";
+
+/// Manual option 1 headline: try LispM Desktop cleanly with --init-directory.
+pub const MANUAL_TRY_HEADLINE: &str = "Try cleanly without touching ~/.emacs.d";
+/// Manual option 1 description.
+pub const MANUAL_TRY_TEXT: &str = "Clone the monorepo into ~/.lispm/lispm and launch LispM Desktop isolated with --init-directory:";
+/// Manual option 1 command snippet.
+pub const MANUAL_TRY_SNIPPET: Snippet = Snippet {
+    language: Language::Shell,
+    code: "git clone https://github.com/LispMachineLab/lispm ~/.lispm/lispm\nemacs --init-directory ~/.lispm/lispm/desktop",
+};
+
+/// Manual option 2 headline: load LispM as a regular package in ~/.emacs.d/init.el.
+pub const MANUAL_PACKAGE_HEADLINE: &str = "Use in your own ~/.emacs.d/init.el (Emacs 30.1+)";
+/// Manual option 2 description.
+pub const MANUAL_PACKAGE_TEXT: &str = "Prefer keeping your existing config, theme, and keybindings? Load sdk, runtime/auth, and agent/lisp as regular packages, then run M-x lispm:";
+/// Manual option 2 Emacs Lisp snippet.
+pub const MANUAL_PACKAGE_SNIPPET: Snippet = Snippet {
+    language: Language::EmacsLisp,
+    code: "(dolist (dir '(\"~/.lispm/lispm/sdk\"\n               \"~/.lispm/lispm/runtime/auth\"\n               \"~/.lispm/lispm/agent/lisp\"))\n  (add-to-list 'load-path (expand-file-name dir)))\n\n(require 'lispm-sdk)\n(require 'lispm)\n(lispm-mode-line-mode 1)",
+};
+
+/// Agent install option headline.
+pub const AGENT_INSTALL_HEADLINE: &str = "Paste this into your coding agent";
+/// Agent install option description.
+pub const AGENT_INSTALL_TEXT: &str = "Give this prompt to Claude Code, Codex, Antigravity, or any coding agent. It checks your OS and Emacs setup, picks the safest install path, and never touches ~/.emacs.d unless you ask:";
+/// Short prompt for an AI coding agent to install LispM appropriately.
+pub const AGENT_INSTALL_SNIPPET: Snippet = Snippet {
+    language: Language::Prompt,
+    code: "Install LispM (https://github.com/LispMachineLab/lispm) on this machine.\n\
+           Check my OS and whether I already have Emacs 30.1+ and ~/.emacs.d:\n\
+           - If I don't use Emacs yet, run: curl -fsSL https://lispm.ai/install.sh | sh (keeps everything in ~/.lispm, never touches ~/.emacs.d).\n\
+           - If I already have Emacs 30.1+, ask me whether to try LispM Desktop isolated (`emacs --init-directory ~/.lispm/lispm/desktop`) or load `sdk`, `runtime/auth`, and `agent/lisp` via `load-path` in my ~/.emacs.d/init.el.\n\
+           Do not overwrite my existing ~/.emacs.d without asking.",
+};
 
 /// How LispM stays up to date, after what the line does on each system.
 pub const INSTALLER_UPDATES: &str = "From then on Software Update brings each release by itself, \

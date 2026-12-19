@@ -6,14 +6,16 @@
 use yew::prelude::*;
 
 use crate::content::{
-    AGENT, APP_ICON, APPS, Anchor, BENCHMARK_EYEBROW, BENCHMARK_HEADLINE, BENCHMARK_LEAD,
-    BENCHMARK_ROWS, BENCHMARK_STATS, BLOG, BROWSER, CHAPTERS, CREDITS, Chapter, DESKTOP,
-    DESKTOP_THEMES, DOWNLOAD, DOWNLOAD_HEADLINE, DOWNLOAD_LEAD, DOWNLOAD_STEPS, EXPLORE_CARDS,
-    EXPLORE_EYEBROW, EXPLORE_HEADLINE, EXPLORE_LEAD, FILM, HERO_EYEBROW, HOME_QUESTION_COUNT, IDEA,
-    IDEA_HEADLINE, IDEA_POINTS, IDEA_STAGES, INSTALLATION, INSTALLER_DOES, INSTALLER_SOURCE,
-    INSTALLER_UPDATES, Media, ORGANIZATION, PLATFORMS, PRIVACY, PROJECTS, Platform, Point, QA,
-    QUESTIONS, QUESTIONS_HEADLINE, QUESTIONS_LEAD, REMOTE, REQUIREMENTS, RIST_INSTITUTE, SUMMARY,
-    Spotlight, Step, TAGLINE, X,
+    AGENT, AGENT_INSTALL_HEADLINE, AGENT_INSTALL_SNIPPET, AGENT_INSTALL_TEXT, APP_ICON, APPS,
+    Anchor, BENCHMARK_EYEBROW, BENCHMARK_HEADLINE, BENCHMARK_LEAD, BENCHMARK_ROWS, BENCHMARK_STATS,
+    BLOG, BROWSER, CHAPTERS, CREDITS, Chapter, DESKTOP, DESKTOP_THEMES, DOWNLOAD,
+    DOWNLOAD_HEADLINE, DOWNLOAD_LEAD, DOWNLOAD_STEPS, EXPLORE_CARDS, EXPLORE_EYEBROW,
+    EXPLORE_HEADLINE, EXPLORE_LEAD, FILM, HERO_EYEBROW, HOME_QUESTION_COUNT, IDEA, IDEA_HEADLINE,
+    IDEA_POINTS, IDEA_STAGES, INSTALLATION, INSTALLER_DOES, INSTALLER_SOURCE, INSTALLER_UPDATES,
+    MANUAL_PACKAGE_HEADLINE, MANUAL_PACKAGE_SNIPPET, MANUAL_PACKAGE_TEXT, MANUAL_TRY_HEADLINE,
+    MANUAL_TRY_SNIPPET, MANUAL_TRY_TEXT, Media, ORGANIZATION, PLATFORMS, PRIVACY, PROJECTS,
+    Platform, Point, QA, QUESTIONS, QUESTIONS_HEADLINE, QUESTIONS_LEAD, REMOTE, REQUIREMENTS,
+    RIST_INSTITUTE, SUMMARY, Spotlight, Step, TAGLINE, X,
 };
 
 use crate::effects;
@@ -422,15 +424,107 @@ fn download() -> Html {
     }
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum InstallTab {
+    OneLine,
+    Manual,
+    Agent,
+}
+
+#[function_component(InstallTabs)]
+fn install_tabs() -> Html {
+    let tab = use_state(|| InstallTab::OneLine);
+    let current = *tab;
+    let select = |next: InstallTab| {
+        let tab = tab.clone();
+        Callback::from(move |_| tab.set(next))
+    };
+
+    html! {
+        <div class="install-switcher">
+            <div class="install-tabs" role="tablist" aria-label="Install methods">
+                <button
+                    type="button"
+                    role="tab"
+                    class={classes!("install-tab", (current == InstallTab::OneLine).then_some("is-active"))}
+                    aria-selected={(current == InstallTab::OneLine).to_string()}
+                    onclick={select(InstallTab::OneLine)}
+                >
+                    { "One-line install" }
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    class={classes!("install-tab", (current == InstallTab::Manual).then_some("is-active"))}
+                    aria-selected={(current == InstallTab::Manual).to_string()}
+                    onclick={select(InstallTab::Manual)}
+                >
+                    { "Manual install" }
+                </button>
+                <button
+                    type="button"
+                    role="tab"
+                    class={classes!("install-tab", (current == InstallTab::Agent).then_some("is-active"))}
+                    aria-selected={(current == InstallTab::Agent).to_string()}
+                    onclick={select(InstallTab::Agent)}
+                >
+                    { "Ask an agent" }
+                </button>
+            </div>
+
+            <div role="tabpanel" hidden={current != InstallTab::OneLine}>
+                { download() }
+            </div>
+
+            <div role="tabpanel" hidden={current != InstallTab::Manual}>
+                <div class="download">
+                    <div class="app">
+                        <h3>{ "Manual install" }</h3>
+                        <p>{ "Keep your own Emacs 30.1+ and never touch ~/.emacs.d." }</p>
+                    </div>
+                    <ol class="steps">
+                        <li>
+                            <h4>{ MANUAL_TRY_HEADLINE }</h4>
+                            <p>{ MANUAL_TRY_TEXT }</p>
+                            <Code snippet={MANUAL_TRY_SNIPPET} />
+                        </li>
+                        <li>
+                            <h4>{ MANUAL_PACKAGE_HEADLINE }</h4>
+                            <p>{ MANUAL_PACKAGE_TEXT }</p>
+                            <Code snippet={MANUAL_PACKAGE_SNIPPET} />
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div role="tabpanel" hidden={current != InstallTab::Agent}>
+                <div class="download">
+                    <div class="app">
+                        <h3>{ "Ask an agent" }</h3>
+                        <p>{ "Let your coding agent pick the safest install path for your machine." }</p>
+                    </div>
+                    <ol class="steps">
+                        <li>
+                            <h4>{ AGENT_INSTALL_HEADLINE }</h4>
+                            <p>{ AGENT_INSTALL_TEXT }</p>
+                            <Code snippet={AGENT_INSTALL_SNIPPET} />
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    }
+}
+
 fn start() -> Html {
     html! {
         <section class="section start" id={Anchor::Start.id()}>
             <h2>{ DOWNLOAD_HEADLINE }</h2>
             <p class="lead">{ DOWNLOAD_LEAD }</p>
-            { download() }
+            <InstallTabs />
             <div class="actions">
                 <a class="button" href={DOWNLOAD}>
-                    { "LispM Experimental, your own Emacs & model setup" }
+                    { "LispM Experimental, uninstall & model setup" }
                 </a>
             </div>
         </section>

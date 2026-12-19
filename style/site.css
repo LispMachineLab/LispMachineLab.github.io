@@ -440,6 +440,48 @@ h3 {
 
 /* Get started: LispM.app first, for everyone. */
 
+.install-switcher {
+  margin-top: 40px;
+}
+
+.install-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 980px;
+  background: var(--raised);
+}
+
+.install-tab {
+  appearance: none;
+  border: 0;
+  border-radius: 980px;
+  padding: 10px 20px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.install-tab:hover {
+  color: var(--text);
+}
+
+.install-tab.is-active,
+.install-tab.is-active:hover {
+  background: var(--text);
+  color: var(--ground);
+}
+
+.install-switcher .download {
+  margin-top: 24px;
+}
+
 .download {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
