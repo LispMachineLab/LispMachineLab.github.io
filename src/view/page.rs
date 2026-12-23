@@ -86,16 +86,11 @@ pub(crate) fn navigation(place: Place) -> Html {
     html! {
         <header class="navigation">
             <nav aria-label="LispM">
-                <a class="brand" href="/">
+                <a class="brand" href="/" aria-current={(place == Place::Home).then_some("true")}>
                     <img src={LOGO} alt="" width="22" height="22" />
                     <span>{ "LispM" }</span>
                 </a>
                 <ul>
-                    <li>
-                        <a href="/" aria-current={(place == Place::Home).then_some("true")}>
-                            { "Home" }
-                        </a>
-                    </li>
                     <li>
                         <a href={AGENT} aria-current={(place == Place::Agent).then_some("true")}>
                             { "Agent" }
