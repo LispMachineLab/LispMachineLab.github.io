@@ -1579,7 +1579,7 @@ pub const CHAPTERS: [Chapter; 5] = [
         stages: &[],
         spotlights: &[],
         points: &TRUST_POINTS,
-        repository: "https://github.com/LispMachineLab/lispm-security",
+        repository: "https://github.com/LispMachineLab/lispm-kernel/tree/main/runtime/security",
     },
 ];
 
@@ -1623,13 +1623,13 @@ pub const PROJECTS: [Project; 5] = [
         name: "LispM Agent",
         description: "AI agents that run inside Emacs: the chat is an org document, the tools are \
                       Elisp, and an agent can evaluate Lisp in the Emacs you are using.",
-        repository: "https://github.com/LispMachineLab/lispm",
+        repository: "https://github.com/LispMachineLab/lispm-agent",
         languages: &["Emacs Lisp"],
         install: Some(Install {
-            audience: "Clone the monorepo and load sdk, runtime/auth, and agent/lisp in your own ~/.emacs.d/init.el (Emacs 30.1+). Then run M-x lispm.",
+            audience: "Install LispM Agent and its runtime/UI dependencies in your own ~/.emacs.d/init.el (Emacs 30.1+). Then run M-x lispm.",
             snippet: Snippet {
                 language: Language::EmacsLisp,
-                code: ";; git clone https://github.com/LispMachineLab/lispm ~/.lispm/lispm\n(dolist (dir '(\"~/.lispm/lispm/sdk\"\n               \"~/.lispm/lispm/runtime/auth\"\n               \"~/.lispm/lispm/agent/lisp\"))\n  (add-to-list 'load-path (expand-file-name dir)))\n\n(require 'lispm-sdk)\n(require 'lispm)\n(lispm-mode-line-mode 1)",
+                code: "(use-package lispm-ui\n  :vc (:url \"https://github.com/LispMachineLab/lispm-ui\" :rev :newest))\n(use-package lispm-kernel\n  :vc (:url \"https://github.com/LispMachineLab/lispm-kernel\" :lisp-dir \"lisp\" :rev :newest))\n(use-package lispm-auth\n  :vc (:url \"https://github.com/LispMachineLab/lispm-kernel\" :lisp-dir \"runtime/auth\" :rev :newest))\n(use-package lispm-agent\n  :vc (:url \"https://github.com/LispMachineLab/lispm-agent\" :lisp-dir \"lisp\" :rev :newest)\n  :config (lispm-mode-line-mode 1))",
             },
         }),
     },
@@ -1637,13 +1637,13 @@ pub const PROJECTS: [Project; 5] = [
         name: "LispM Desktop",
         description: "An Emacs distribution built around LispM Agent, laid out as a classic-style \
                       desktop and ready from the first start.",
-        repository: "https://github.com/LispMachineLab/lispm",
+        repository: "https://github.com/LispMachineLab/lispm-desktop",
         languages: &["Emacs Lisp", "Common Lisp", "Rust"],
         install: Some(Install {
             audience: "Try LispM Desktop cleanly in your own Emacs 30.1+ without touching ~/.emacs.d.",
             snippet: Snippet {
                 language: Language::Shell,
-                code: "git clone https://github.com/LispMachineLab/lispm ~/.lispm/lispm\nemacs --init-directory ~/.lispm/lispm/desktop",
+                code: "git clone https://github.com/LispMachineLab/lispm-desktop ~/.lispm/lispm-desktop\nemacs --init-directory ~/.lispm/lispm-desktop",
             },
         }),
     },
@@ -2110,21 +2110,21 @@ pub const INSTALLER_DOES: &str = " stores all LispM files locally in ~/.lispm an
 /// Manual option 1 headline: try LispM Desktop cleanly with --init-directory.
 pub const MANUAL_TRY_HEADLINE: &str = "Try cleanly without touching ~/.emacs.d";
 /// Manual option 1 description.
-pub const MANUAL_TRY_TEXT: &str = "Clone the monorepo into ~/.lispm/lispm and launch LispM Desktop isolated with --init-directory:";
+pub const MANUAL_TRY_TEXT: &str = "Clone LispM Desktop into ~/.lispm/lispm-desktop and launch it isolated with --init-directory (it installs lispm-agent, lispm-kernel, lispm-ui, and lispm-browser on first start):";
 /// Manual option 1 command snippet.
 pub const MANUAL_TRY_SNIPPET: Snippet = Snippet {
     language: Language::Shell,
-    code: "git clone https://github.com/LispMachineLab/lispm ~/.lispm/lispm\nemacs --init-directory ~/.lispm/lispm/desktop",
+    code: "git clone https://github.com/LispMachineLab/lispm-desktop ~/.lispm/lispm-desktop\nemacs --init-directory ~/.lispm/lispm-desktop",
 };
 
 /// Manual option 2 headline: load LispM as a regular package in ~/.emacs.d/init.el.
 pub const MANUAL_PACKAGE_HEADLINE: &str = "Use in your own ~/.emacs.d/init.el (Emacs 30.1+)";
 /// Manual option 2 description.
-pub const MANUAL_PACKAGE_TEXT: &str = "Prefer keeping your existing config, theme, and keybindings? Load sdk, runtime/auth, and agent/lisp as regular packages, then run M-x lispm:";
+pub const MANUAL_PACKAGE_TEXT: &str = "Prefer keeping your existing config, theme, and keybindings? Install lispm-agent and its runtime/UI dependencies via use-package :vc, then run M-x lispm:";
 /// Manual option 2 Emacs Lisp snippet.
 pub const MANUAL_PACKAGE_SNIPPET: Snippet = Snippet {
     language: Language::EmacsLisp,
-    code: "(dolist (dir '(\"~/.lispm/lispm/sdk\"\n               \"~/.lispm/lispm/runtime/auth\"\n               \"~/.lispm/lispm/agent/lisp\"))\n  (add-to-list 'load-path (expand-file-name dir)))\n\n(require 'lispm-sdk)\n(require 'lispm)\n(lispm-mode-line-mode 1)",
+    code: "(use-package lispm-ui\n  :vc (:url \"https://github.com/LispMachineLab/lispm-ui\" :rev :newest))\n(use-package lispm-kernel\n  :vc (:url \"https://github.com/LispMachineLab/lispm-kernel\" :lisp-dir \"lisp\" :rev :newest))\n(use-package lispm-auth\n  :vc (:url \"https://github.com/LispMachineLab/lispm-kernel\" :lisp-dir \"runtime/auth\" :rev :newest))\n(use-package lispm-agent\n  :vc (:url \"https://github.com/LispMachineLab/lispm-agent\" :lisp-dir \"lisp\" :rev :newest)\n  :config (lispm-mode-line-mode 1))",
 };
 
 /// Agent install option headline.
@@ -2137,7 +2137,7 @@ pub const AGENT_INSTALL_SNIPPET: Snippet = Snippet {
     code: "Install LispM (https://github.com/LispMachineLab/lispm) on this machine.\n\
            Check my OS and whether I already have Emacs 30.1+ and ~/.emacs.d:\n\
            - If I don't use Emacs yet, run: curl -fsSL https://lispm.ai/install.sh | sh (keeps everything in ~/.lispm, never touches ~/.emacs.d).\n\
-           - If I already have Emacs 30.1+, ask me whether to try LispM Desktop isolated (`emacs --init-directory ~/.lispm/lispm/desktop`) or load `sdk`, `runtime/auth`, and `agent/lisp` via `load-path` in my ~/.emacs.d/init.el.\n\
+           - If I already have Emacs 30.1+, ask me whether to try LispM Desktop isolated (`git clone https://github.com/LispMachineLab/lispm-desktop ~/.lispm/lispm-desktop && emacs --init-directory ~/.lispm/lispm-desktop`) or install `lispm-ui`, `lispm-kernel`, `lispm-auth`, and `lispm-agent` via `use-package :vc` in my ~/.emacs.d/init.el.\n\
            Do not overwrite my existing ~/.emacs.d without asking.",
 };
 

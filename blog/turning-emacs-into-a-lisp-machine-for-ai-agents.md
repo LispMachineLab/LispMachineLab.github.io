@@ -4,7 +4,7 @@ So I decided to build a set of things on Emacs that work for both beginners and 
 
 ## Emacs for Agent
 
-How does LispM work? The smallest part is [LispM-agent](https://github.com/LispMachineLab/lispm). It does not depend on external tools like `rg`, `grep`, or `sed`. Instead it only uses what Emacs buffers already have (`search-forward`, `re-search-forward`, `buffer-substring`, etc.). Every file operation can go through `run_elisp`, and the interaction uses S-expressions whenever possible.
+How does LispM work? The smallest part is [LispM-agent](https://github.com/LispMachineLab/lispm-agent). It does not depend on external tools like `rg`, `grep`, or `sed`. Instead it only uses what Emacs buffers already have (`search-forward`, `re-search-forward`, `buffer-substring`, etc.). Every file operation can go through `run_elisp`, and the interaction uses S-expressions whenever possible.
 
 In my tests, this is much faster than `rg`, `grep`, and `sed` on both Linux and macOS (multi-core `rg` is still faster on full-repo regex search; in the table below, Buffer means the files are already open in Emacs, and Disk means reading from disk):
 
@@ -16,7 +16,7 @@ File search is only one part of it. When you want to check a symbol's signature,
 
 LispM-agent also lets different agents talk to each other through shared buffers, like Claude, Codex, Antigravity, and LispM-agent talking to each other, plus visualizing subagents.
 
-Second, Emacs is single-threaded (its threads are cooperative behind one global lock), so async code hangs easily. Because of that I wrote [LispM-kernel](https://github.com/LispMachineLab/lispm/tree/main/runtime/kernel). I started with a Rust version, then rewrote it in SBCL with a lock-free CSP design so everything stays async. Under heavy async events it runs 157x faster than plain Emacs ([more details in this post](https://lispm.ai/blog/zero-lock-how-lispm-kernel-made-emacs-157x-faster/)).
+Second, Emacs is single-threaded (its threads are cooperative behind one global lock), so async code hangs easily. Because of that I wrote [LispM-kernel](https://github.com/LispMachineLab/lispm-kernel). I started with a Rust version, then rewrote it in SBCL with a lock-free CSP design so everything stays async. Under heavy async events it runs 157x faster than plain Emacs ([more details in this post](https://lispm.ai/blog/zero-lock-how-lispm-kernel-made-emacs-157x-faster/)).
 
 For general computer use, I used Emacs's built-in WebKit (you need to enable it at compile time, though Homebrew seems to include it by default now) to build [LispM-browser](https://github.com/LispMachineLab/lispm-browser). I did not just call raw WebKit directly because a lot of the time you still need browser extensions.
 
