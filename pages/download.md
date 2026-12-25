@@ -55,7 +55,7 @@ Keep your existing Emacs config, theme, and keybindings. Install `lispm-agent` a
 (use-package lispm-kernel
   :vc (:url "https://github.com/LispMachineLab/lispm-kernel" :lisp-dir "lisp" :rev :newest))
 (use-package lispm-auth
-  :vc (:url "https://github.com/LispMachineLab/lispm-kernel" :lisp-dir "runtime/auth" :rev :newest))
+  :vc (:url "https://github.com/LispMachineLab/lispm-auth" :rev :newest))
 (use-package lispm-agent
   :vc (:url "https://github.com/LispMachineLab/lispm-agent" :lisp-dir "lisp" :rev :newest)
   :config (lispm-mode-line-mode 1))
