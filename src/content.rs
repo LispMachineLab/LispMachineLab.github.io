@@ -1579,7 +1579,7 @@ pub const CHAPTERS: [Chapter; 5] = [
         stages: &[],
         spotlights: &[],
         points: &TRUST_POINTS,
-        repository: "https://github.com/LispMachineLab/lispm-kernel/tree/main/runtime/security",
+        repository: "https://github.com/LispMachineLab/lispm-security",
     },
 ];
 
@@ -1629,7 +1629,7 @@ pub const PROJECTS: [Project; 5] = [
             audience: "Install LispM Agent and its runtime/UI dependencies in your own ~/.emacs.d/init.el (Emacs 30.1+). Then run M-x lispm.",
             snippet: Snippet {
                 language: Language::EmacsLisp,
-                code: "(use-package lispm-ui\n  :vc (:url \"https://github.com/LispMachineLab/lispm-ui\" :rev :newest))\n(use-package lispm-kernel\n  :vc (:url \"https://github.com/LispMachineLab/lispm-kernel\" :lisp-dir \"lisp\" :rev :newest))\n(use-package lispm-auth\n  :vc (:url \"https://github.com/LispMachineLab/lispm-kernel\" :lisp-dir \"runtime/auth\" :rev :newest))\n(use-package lispm-agent\n  :vc (:url \"https://github.com/LispMachineLab/lispm-agent\" :lisp-dir \"lisp\" :rev :newest)\n  :config (lispm-mode-line-mode 1))",
+                code: "(use-package lispm-ui\n  :vc (:url \"https://github.com/LispMachineLab/lispm-ui\" :rev :newest))\n(use-package lispm-kernel\n  :vc (:url \"https://github.com/LispMachineLab/lispm-kernel\" :lisp-dir \"lisp\" :rev :newest))\n(use-package lispm-auth\n  :vc (:url \"https://github.com/LispMachineLab/lispm-auth\" :rev :newest))\n(use-package lispm-agent\n  :vc (:url \"https://github.com/LispMachineLab/lispm-agent\" :lisp-dir \"lisp\" :rev :newest)\n  :config (lispm-mode-line-mode 1))",
             },
         }),
     },
@@ -2124,7 +2124,7 @@ pub const MANUAL_PACKAGE_TEXT: &str = "Prefer keeping your existing config, them
 /// Manual option 2 Emacs Lisp snippet.
 pub const MANUAL_PACKAGE_SNIPPET: Snippet = Snippet {
     language: Language::EmacsLisp,
-    code: "(use-package lispm-ui\n  :vc (:url \"https://github.com/LispMachineLab/lispm-ui\" :rev :newest))\n(use-package lispm-kernel\n  :vc (:url \"https://github.com/LispMachineLab/lispm-kernel\" :lisp-dir \"lisp\" :rev :newest))\n(use-package lispm-auth\n  :vc (:url \"https://github.com/LispMachineLab/lispm-kernel\" :lisp-dir \"runtime/auth\" :rev :newest))\n(use-package lispm-agent\n  :vc (:url \"https://github.com/LispMachineLab/lispm-agent\" :lisp-dir \"lisp\" :rev :newest)\n  :config (lispm-mode-line-mode 1))",
+    code: "(use-package lispm-ui\n  :vc (:url \"https://github.com/LispMachineLab/lispm-ui\" :rev :newest))\n(use-package lispm-kernel\n  :vc (:url \"https://github.com/LispMachineLab/lispm-kernel\" :lisp-dir \"lisp\" :rev :newest))\n(use-package lispm-auth\n  :vc (:url \"https://github.com/LispMachineLab/lispm-auth\" :rev :newest))\n(use-package lispm-agent\n  :vc (:url \"https://github.com/LispMachineLab/lispm-agent\" :lisp-dir \"lisp\" :rev :newest)\n  :config (lispm-mode-line-mode 1))",
 };
 
 /// Agent install option headline.
