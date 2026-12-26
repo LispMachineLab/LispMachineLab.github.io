@@ -344,10 +344,12 @@ pub const HERO_EYEBROW: &str = "LispM · Emacs Lisp AI Agent Harness";
 /// LispM's tagline.
 pub const TAGLINE: &str = "A Lisp Machine for agents.";
 
-/// The paragraph under the tagline.
-pub const SUMMARY: &str = "LispM is an open-source Emacs Lisp AI agent harness and Emacs-native \
-     agent runtime. Conversations are org documents, tools are Elisp, and GNU Emacs itself is \
-     the harness.";
+/// The subtitle directly under the hero's headline.
+pub const HERO_SUBTITLE: &str = "The native AI agent harness and runtime for GNU Emacs.";
+
+/// The paragraph under the subtitle.
+pub const SUMMARY: &str = "Open-source on macOS and GNU/Linux: conversations are org documents, \
+     tools are Elisp, and GNU Emacs itself is the agent harness.";
 
 /// The headline of the idea.
 pub const IDEA_HEADLINE: &str = "Editor, OS, and agent harness, one world.";

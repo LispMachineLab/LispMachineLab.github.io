@@ -305,6 +305,7 @@ fn home_page() -> String {
         json_array(home_illustrations().into_iter().map(screenshot)),
         speakable(&[
             "h1",
+            ".hero .subtitle",
             ".hero .summary",
             "#idea .lead",
             "#benchmark .lead",

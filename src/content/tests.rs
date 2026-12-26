@@ -320,7 +320,14 @@ fn everywhere_lispm_is_told_it_is_built_on_emacs_and_the_lisp_machine() {
             "{text}"
         );
     }
-    for text in [TITLE, DESCRIPTION, DEFINITION, SUMMARY, AGENT_DESCRIPTION] {
+    for text in [
+        TITLE,
+        DESCRIPTION,
+        DEFINITION,
+        HERO_SUBTITLE,
+        SUMMARY,
+        AGENT_DESCRIPTION,
+    ] {
         let lower = text.to_ascii_lowercase();
         assert!(
             lower.contains("emacs") && lower.contains("agent") && lower.contains("harness"),
