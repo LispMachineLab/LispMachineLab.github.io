@@ -1,6 +1,6 @@
-One benefit of a Lisp Machine is that, because of the power of Lisp, we can control every detail of how an agent-called program works by analyzing and controlling its AST.
-
 ![LispM Kernel: Introducing Algebraic Agent](/assets/blog/introduction-to-algebraic-agent/plan-ir-film.mp4 "LispM Kernel: Introducing Algebraic Agent (43 seconds, with sound).")
+
+One benefit of a Lisp Machine is that, because of the power of Lisp, we can control every detail of how an agent-called program works by analyzing and controlling its AST.
 
 In most harness implementations, tool calling is basically a black box. The model sends back JSON or a cmd, and the harness just executes it, so they implement a sandbox or run the agent in a VM to control the dangerous effects.
 
