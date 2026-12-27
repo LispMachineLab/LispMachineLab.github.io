@@ -121,7 +121,32 @@ pub(crate) fn named_paths(body: &str) -> Vec<&str> {
 }
 
 /// The posts, the latest first.
-pub static POSTS: [Post; 6] = [
+pub static POSTS: [Post; 7] = [
+    Post {
+        slug: "introduction-to-algebraic-agent",
+        title: "Introduction to Algebraic Agent",
+        description: "Why isolated VM sandboxes avoid the real control problem, and how \
+             lispm-kernel uses Lisp's homoiconicity, a typed Plan IR, and Algebraic Sandbox to \
+             check, parallelize, and isolate agent actions at the AST level.",
+        summary: "How LispM uses Lisp's homoiconicity, Plan IR, and Algebraic Sandbox to \
+             analyze, parallelize, and isolate AI agent actions at the AST level.",
+        keywords: "Algebraic Agent, Plan IR, Algebraic Sandbox, lispm-kernel, Lisp Machine, \
+             homoiconicity, Emacs AI agent harness, algebraic effects, LispM",
+        date: Date {
+            year: 2026,
+            month: 12,
+            day: 27,
+        },
+        author: RYAN_KUNG,
+        cover: Picture {
+            src: "/assets/blog/introduction-to-algebraic-agent/cover.webp",
+            alt: "LispM Kernel: Introducing Algebraic Agent, with the rainbow lambda logo on \
+                  a black background.",
+        },
+        card: "/assets/blog/introduction-to-algebraic-agent/card.png",
+        on_x: None,
+        body: include_str!("../../blog/introduction-to-algebraic-agent.md"),
+    },
     Post {
         slug: "turning-emacs-into-a-lisp-machine-for-ai-agents",
         title: "Turning Emacs into a Lisp Machine for AI Agents",
