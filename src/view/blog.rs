@@ -579,6 +579,12 @@ pub fn post_page(props: &PostProps) -> Html {
     let post = props.post;
     let author = post.author;
     let body = Html::from_html_unchecked(markdown::to_html(post.body, size::of).into());
+    let has_lead_video = post
+        .body
+        .trim_start()
+        .lines()
+        .next()
+        .is_some_and(|line| line.starts_with("![") && line.contains(".mp4"));
     let (width, height) = dimensions(post.cover);
     html! {
         <>
@@ -594,7 +600,9 @@ pub fn post_page(props: &PostProps) -> Html {
                             { " · " }{ date(post) }
                         </p>
                     </header>
-                    <img class="cover" src={post.cover.src} alt={post.cover.alt} {width} {height} />
+                    if !has_lead_video {
+                        <img class="cover" src={post.cover.src} alt={post.cover.alt} {width} {height} />
+                    }
                     <div class="prose">{ body }</div>
                     <footer class="post-end">
                         if let Some(on_x) = post.on_x {
