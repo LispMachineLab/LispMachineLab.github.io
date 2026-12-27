@@ -28,7 +28,11 @@ For example:
 
 Here you can see pure calls and side effects are separated. `lispm-kernel` knows each operator's own types; whether it runs in the LispM, what kind of side effect it has (I/O, eval, etc.), and what algebraic laws it follows (idempotent, commutative, cacheable, batchable) are marked clearly in the kernel. So before we run this, the kernel computes the effect row for the whole AST.
 
+![Four explicit effect tiers and compile-time algebraic laws in Plan IR](/assets/blog/introduction-to-algebraic-agent/effect-rows.webp "Effect rows and compile-time algebraic laws in Plan IR.")
+
 With this system, we can make func calls more efficient, because we can compose different operators efficiently, run them in parallel or reorder them, and effectively isolate side effects. And this pulls out a more valuable topic: Algebraic Sandbox.
+
+![Side-by-side live trace comparing sequential tool calls against Plan IR parallel waves, stamp cache, deduplication, and staged write barrier](/assets/blog/introduction-to-algebraic-agent/live-race.webp "Sequential tool calls vs. Plan IR parallel waves, stamp cache, and compile-time deduplication.")
 
 ## Algebraic Sandbox
 
@@ -36,6 +40,10 @@ As we mentioned before, with Lisp and with Plan IR, we can determine which ops c
 
 Instead of locking the whole agent inside a VM, an algebraic sandbox puts rules directly on the AST before anything runs. In `lispm-kernel`, you can choose a preset like `:read-only`, `:staged`, or `:workspace`, or just pass your own whitelist and blacklist. With `:staged`, `lispm-kernel` catches `:write-fs` calls and returns them as patches instead, so the agent can still work out all its edits without writing anything to disk.
 
+![Algebraic Sandbox policy primitives, built-in presets, and static plus runtime kernel enforcement](/assets/blog/introduction-to-algebraic-agent/algebraic-sandbox.webp "Algebraic Sandbox: policy primitives, presets, and static + runtime enforcement.")
+
 BTW, in the Lisp Machine world, static checking is good enough, but for external effects, such as a tool calling Python, Node, or something else, we still need to fall back to a classic sandbox. LispM uses Anthropic's sandbox for handling non-Lisp side effects. It actually sends them to an external OS sandbox, and refuses to run if no router/policy is registered.
 
 Now Algebraic Agent acts as an experimental part under testing in `lispm-kernel`. You can enable it in the Control Panel, then enjoy the speed and safety powered by Emacs and the Lisp Machine.
+
+![LispM Control Panels Kernel settings with Experimental Algebraic Plan IR enabled](/assets/blog/introduction-to-algebraic-agent/control-panel.webp "Enabling Experimental: Algebraic Plan IR in LispM Control Panels > Kernel.")
