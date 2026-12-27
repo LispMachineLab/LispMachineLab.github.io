@@ -47,3 +47,5 @@ BTW, in the Lisp Machine world, static checking is good enough, but for external
 Now Algebraic Agent acts as an experimental part under testing in `lispm-kernel`. You can enable it in the Control Panel, then enjoy the speed and safety powered by Emacs and the Lisp Machine.
 
 ![LispM Control Panels Kernel settings with Experimental Algebraic Plan IR enabled](/assets/blog/introduction-to-algebraic-agent/control-panel.webp "Enabling Experimental: Algebraic Plan IR in LispM Control Panels > Kernel.")
+
+Feel free to open an issue or PR on our implementation at [LispMachineLab/lispm](https://github.com/LispMachineLab/lispm) and the kernel repo at [LispMachineLab/lispm-kernel](https://github.com/LispMachineLab/lispm-kernel).
