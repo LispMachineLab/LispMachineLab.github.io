@@ -124,7 +124,7 @@ pub(crate) fn named_paths(body: &str) -> Vec<&str> {
 pub static POSTS: [Post; 7] = [
     Post {
         slug: "introduction-to-algebraic-agent",
-        title: "Introduction to Algebraic Agent",
+        title: "Algebraic Agent: Lisp Plan IR and AST Sandboxing",
         description: "Why isolated VM sandboxes avoid the real control problem, and how \
              lispm-kernel uses Lisp's homoiconicity, a typed Plan IR, and Algebraic Sandbox to \
              check, parallelize, and isolate agent actions at the AST level.",
