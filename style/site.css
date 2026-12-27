@@ -1384,7 +1384,12 @@ code {
 }
 
 .prose figure {
-  margin: 2.4em 0;
+  margin: 2em auto;
+  max-width: 100%;
+}
+
+.prose figure:has(img) {
+  max-width: 560px;
 }
 
 .prose figure img,
@@ -1402,21 +1407,10 @@ code {
 }
 
 .prose figcaption {
-  margin-top: 12px;
+  margin-top: 10px;
   color: var(--faint);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
-}
-
-@media (min-width: 1000px) {
-  .prose figure {
-    margin-left: -120px;
-    margin-right: -120px;
-  }
-
-  .prose figcaption {
-    padding: 0 120px;
-  }
 }
 
 .post-end {
