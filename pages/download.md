@@ -1,15 +1,23 @@
-One line installs LispM, the open-source Emacs AI agent harness, on macOS or GNU/Linux. GNU Emacs 31.1, the live Lisp editor LispM is built on, comes bundled, so you need not know Emacs to begin:
+One line installs LispM, the open-source Emacs AI agent harness, on macOS, GNU/Linux, Windows, or FreeBSD. GNU Emacs, the live Lisp editor LispM is built on, comes bundled or installed automatically, so you need not know Emacs to begin.
+
+### macOS, GNU/Linux, and FreeBSD
 
 ```sh
 curl -fsSL https://lispm.ai/install.sh | sh
 ```
 
-The installer script at [install.sh](https://github.com/LispMachineLab/lispm-desktop/blob/main/install.sh)
-stores all LispM files locally in `~/.lispm` and **never touches your `~/.emacs.d`, `~/.config/emacs`, or existing Emacs binary**. On a Mac (`macOS 11` or later, on Apple silicon or Intel) LispM
-installs Apple's command line tools if they are missing and puts a standalone `LispM.app` in `Applications` (uninstall: `rm -rf /Applications/LispM.app ~/.lispm`). On
-GNU/Linux (`Debian 12` or `13`, or `Ubuntu 22.04` or `24.04`, on `amd64` or `arm64`) LispM installs
-its own GNU Emacs 31.1 with xwidgets in `/opt/lispm/emacs` via `apt`, beside any Emacs of the
-system, and adds `~/.local/bin/lispm` to the applications menu (uninstall: `sudo apt remove lispm-emacs` and remove `~/.lispm` and `~/.local/bin/lispm`).
+### Windows 10 / 11 (PowerShell)
+
+```powershell
+irm https://lispm.ai/install.ps1 | iex
+```
+
+The installer scripts at [install.sh](https://github.com/LispMachineLab/lispm-desktop/blob/main/install.sh) and [install.ps1](https://github.com/LispMachineLab/lispm-desktop/blob/main/install.ps1) store all LispM files locally in `~/.lispm` and **never touch your `~/.emacs.d`, `~/.config/emacs`, or existing Emacs binary**:
+
+- **macOS (`macOS 11` or later, Apple silicon or Intel)**: installs Apple's command line tools if missing and puts a standalone `LispM.app` in `Applications` (uninstall: `rm -rf /Applications/LispM.app ~/.lispm`).
+- **GNU/Linux (`Debian 12` or `13`, `Ubuntu 22.04` or `24.04`, `amd64` or `arm64`)**: installs LispM's own GNU Emacs 31.1 with xwidgets in `/opt/lispm/emacs` via `apt`, beside any Emacs of the system, and adds `~/.local/bin/lispm` to the applications menu (uninstall: `sudo apt remove lispm-emacs` and remove `~/.lispm` and `~/.local/bin/lispm`).
+- **Windows (`Windows 10` or `11`, `x86_64` or `arm64`)**: uses an installed GNU Emacs 30.1+ or installs GNU Emacs and Git via `winget`, adds `lispm` (`%LOCALAPPDATA%\Programs\LispM\lispm.cmd`) to your user `PATH`, and adds a `LispM` shortcut to the Start Menu (pass `LISPM_EMACS_BIN` to target a specific `emacs.exe`; uninstall: remove `~/.lispm`, `%LOCALAPPDATA%\Programs\LispM`, and the Start Menu shortcut).
+- **FreeBSD (`amd64` or `arm64`)**: install `curl` first if missing (`pkg install curl`), then run the `install.sh` line above. It uses an installed GNU Emacs 30.1+ (or installs `emacs` and `git` via `pkg`) and adds `~/.local/bin/lispm` and a desktop entry. Pass `LISPM_EMACS_BIN=/path/to/emacs` to target a specific build, install `sbcl` (`pkg install sbcl`) for `lispm-kernel`, and build `editors/emacs` from ports with `XWIDGETS=on` if you need `lispm-browser`.
 
 From then on, Software Update in LispM brings new releases automatically, and running the install line
 again updates LispM too. To uninstall LispM, see
@@ -80,7 +88,7 @@ If you already use Claude Code, Codex, Antigravity, or another coding agent, pas
 ```text
 Install LispM (https://github.com/LispMachineLab/lispm) on this machine.
 Check my OS and whether I already have Emacs 30.1+ and ~/.emacs.d:
-- If I don't use Emacs yet, run: curl -fsSL https://lispm.ai/install.sh | sh (keeps everything in ~/.lispm, never touches ~/.emacs.d).
+- If I don't use Emacs yet, run `curl -fsSL https://lispm.ai/install.sh | sh` on macOS, GNU/Linux, or FreeBSD (install curl first on FreeBSD if missing), or `irm https://lispm.ai/install.ps1 | iex` in PowerShell on Windows (keeps everything in ~/.lispm, never touches ~/.emacs.d).
 - If I already have Emacs 30.1+, ask me whether to try LispM Desktop isolated (`git clone https://github.com/LispMachineLab/lispm-desktop ~/.lispm/lispm-desktop && emacs --init-directory ~/.lispm/lispm-desktop`) or install `lispm-ui`, `lispm-kernel`, `lispm-auth`, and `lispm-agent` via `use-package :vc` in my ~/.emacs.d/init.el.
 Do not overwrite my existing ~/.emacs.d without asking.
 ```

@@ -18,10 +18,10 @@ use crate::content::{
     DOWNLOAD, DOWNLOAD_LEAD, DOWNLOAD_STEPS, EXPERIMENTAL, EXPERIMENTAL_BACK,
     EXPERIMENTAL_HEADLINE, EXPLORE_CARDS, FILM, HOME_QUESTION_COUNT, IDEA, IDEA_HEADLINE,
     IDEA_POINTS, IDEA_STAGES, INSTALL_BACK, INSTALL_EXPERIMENTAL, INSTALLATION, INSTALLER,
-    INSTALLER_DOES, INSTALLER_SOURCE, INSTALLER_UPDATES, Illustration, LICENSE, Media,
-    ORGANIZATION, OWN_EMACS, OWN_EMACS_HEADLINE, PROJECTS, Platform, Point, Project, QUESTIONS,
-    QUESTIONS_HEADLINE, Question, REQUIREMENTS, RIST_INSTITUTE, SITE, TAGLINE, TITLE, X,
-    illustrations,
+    INSTALLER_DOES, INSTALLER_SOURCE, INSTALLER_UPDATES, INSTALLER_WINDOWS_SOURCE, Illustration,
+    LICENSE, Media, ORGANIZATION, OWN_EMACS, OWN_EMACS_HEADLINE, PROJECTS, Platform, Point,
+    Project, QUESTIONS, QUESTIONS_HEADLINE, Question, REQUIREMENTS, RIST_INSTITUTE, SITE, TAGLINE,
+    TITLE, X, illustrations,
 };
 #[cfg(not(target_arch = "wasm32"))]
 use crate::content::{Spotlight, Stage};
@@ -605,10 +605,18 @@ fn markdown_download() -> String {
                 snippet.code
             );
         }
+        if let Some((label, snippet)) = step.alt {
+            let _ = writeln!(
+                out,
+                "   {label}\n\n   ```{}\n   {}\n   ```\n",
+                snippet.language.fence(),
+                snippet.code
+            );
+        }
     }
     let _ = write!(
         out,
-        "\nThe line runs [install.sh]({INSTALLER_SOURCE}), which{INSTALLER_DOES}"
+        "\nThe line runs [install.sh]({INSTALLER_SOURCE}) (or [install.ps1]({INSTALLER_WINDOWS_SOURCE}) on Windows), which{INSTALLER_DOES}"
     );
     for platform in Platform::ALL {
         let _ = write!(out, " {}", platform.installer());

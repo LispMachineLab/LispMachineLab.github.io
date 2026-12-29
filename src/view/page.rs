@@ -12,10 +12,10 @@ use crate::content::{
     DOWNLOAD_HEADLINE, DOWNLOAD_LEAD, DOWNLOAD_STEPS, EXPLORE_CARDS, EXPLORE_EYEBROW,
     EXPLORE_HEADLINE, EXPLORE_LEAD, FILM, HERO_EYEBROW, HERO_SUBTITLE, HOME_QUESTION_COUNT, IDEA,
     IDEA_HEADLINE, IDEA_POINTS, IDEA_STAGES, INSTALLATION, INSTALLER_DOES, INSTALLER_SOURCE,
-    INSTALLER_UPDATES, MANUAL_PACKAGE_HEADLINE, MANUAL_PACKAGE_SNIPPET, MANUAL_PACKAGE_TEXT,
-    MANUAL_TRY_HEADLINE, MANUAL_TRY_SNIPPET, MANUAL_TRY_TEXT, Media, ORGANIZATION, PLATFORMS,
-    PRIVACY, PROJECTS, Platform, Point, QA, QUESTIONS, QUESTIONS_HEADLINE, QUESTIONS_LEAD, REMOTE,
-    REQUIREMENTS, RIST_INSTITUTE, SUMMARY, Spotlight, Step, TAGLINE, X,
+    INSTALLER_UPDATES, INSTALLER_WINDOWS_SOURCE, MANUAL_PACKAGE_HEADLINE, MANUAL_PACKAGE_SNIPPET,
+    MANUAL_PACKAGE_TEXT, MANUAL_TRY_HEADLINE, MANUAL_TRY_SNIPPET, MANUAL_TRY_TEXT, Media,
+    ORGANIZATION, PLATFORMS, PRIVACY, PROJECTS, Platform, Point, QA, QUESTIONS, QUESTIONS_HEADLINE,
+    QUESTIONS_LEAD, REMOTE, REQUIREMENTS, RIST_INSTITUTE, SUMMARY, Spotlight, Step, TAGLINE, X,
 };
 
 use crate::effects;
@@ -384,12 +384,18 @@ fn step(step: &Step) -> Html {
                 <p>{ step.text }</p>
             }
             { for step.snippet.map(|snippet| html! { <Code {snippet} /> }) }
+            { for step.alt.map(|(label, snippet)| html! {
+                <>
+                    <p>{ label }</p>
+                    <Code {snippet} />
+                </>
+            }) }
         </li>
     }
 }
 
 /// LispM, for everyone: its icon and the systems it runs on beside the
-/// steps that install it, the same on each.
+/// steps that install it.
 fn download() -> Html {
     html! {
         <div class="download">
@@ -410,7 +416,8 @@ fn download() -> Html {
                 { for DOWNLOAD_STEPS.iter().map(step) }
             </ol>
             <p class="installer">
-                { "The line runs " }{ outward(INSTALLER_SOURCE, "", "install.sh") }{ ", which" }
+                { "The line runs " }{ outward(INSTALLER_SOURCE, "", "install.sh") }
+                { " (or " }{ outward(INSTALLER_WINDOWS_SOURCE, "", "install.ps1") }{ " on Windows), which" }
                 { INSTALLER_DOES }
                 { for Platform::ALL.iter().map(|platform| html! { <>{ " " }{ platform.installer() }</> }) }
                 { " " }{ INSTALLER_UPDATES }{ " To uninstall, see " }

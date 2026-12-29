@@ -234,6 +234,25 @@ fn the_install_line_runs_the_installer_served_here() {
     let index = std::fs::read_to_string(root.join("index.html")).unwrap_or_default();
     assert!(index.contains(&format!("rel=\"copy-file\" href=\"static/{INSTALLER}\"")));
     assert!(INSTALLER_SOURCE.starts_with(ORGANIZATION));
+
+    assert_eq!(
+        INSTALL_WINDOWS.code,
+        format!("irm {SITE}{INSTALLER_WINDOWS} | iex")
+    );
+    let served_win =
+        std::fs::read_to_string(root.join("static").join(INSTALLER_WINDOWS)).unwrap_or_default();
+    let source_win = INSTALLER_WINDOWS_SOURCE
+        .replace("github.com", "raw.githubusercontent.com")
+        .replace("/blob/main/", "/$ref/");
+    assert!(served_win.contains(&source_win), "{source_win}");
+    assert!(
+        served_win
+            .contains("https://api.github.com/repos/LispMachineLab/lispm-desktop/releases/latest")
+    );
+    assert!(index.contains(&format!(
+        "rel=\"copy-file\" href=\"static/{INSTALLER_WINDOWS}\""
+    )));
+    assert!(INSTALLER_WINDOWS_SOURCE.starts_with(ORGANIZATION));
 }
 
 #[test]
@@ -243,6 +262,11 @@ fn the_steps_hold_the_install_line_once() {
         .filter_map(|step| step.snippet)
         .collect::<Vec<_>>();
     assert_eq!(lines, [INSTALL]);
+    let alts = DOWNLOAD_STEPS
+        .iter()
+        .filter_map(|step| step.alt.map(|(_, snippet)| snippet))
+        .collect::<Vec<_>>();
+    assert_eq!(alts, [INSTALL_WINDOWS]);
     assert!(
         Path::new(env!("CARGO_MANIFEST_DIR"))
             .join(APP_ICON)
@@ -433,7 +457,7 @@ fn the_title_and_description_fit_where_search_engines_show_them() {
 }
 
 #[test]
-fn a_desktop_on_gnu_linux_is_offered_linux_and_every_other_browser_the_mac() {
+fn a_desktop_is_offered_its_platform_and_other_browsers_the_mac() {
     for (agent, platform) in [
         (
             "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) \
@@ -452,7 +476,11 @@ fn a_desktop_on_gnu_linux_is_offered_linux_and_every_other_browser_the_mac() {
         (
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 \
              (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
-            Platform::Mac,
+            Platform::Windows,
+        ),
+        (
+            "Mozilla/5.0 (X11; FreeBSD amd64; rv:144.0) Gecko/20100101 Firefox/144.0",
+            Platform::FreeBsd,
         ),
         (
             "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) \
@@ -495,8 +523,12 @@ fn every_platform_is_told_what_it_needs_and_what_the_line_does_there() {
         );
     }
     assert!(Platform::Linux.installer().contains("/opt/lispm/emacs"));
+    assert!(Platform::Windows.installer().contains("winget"));
+    assert!(Platform::FreeBsd.installer().contains("pkg"));
     assert!(DOWNLOAD_LEAD.contains(Platform::Linux.name()));
-    assert!(DESCRIPTION.contains("Mac and Linux"));
+    assert!(DOWNLOAD_LEAD.contains(Platform::Windows.name()));
+    assert!(DOWNLOAD_LEAD.contains(Platform::FreeBsd.name()));
+    assert!(DESCRIPTION.contains("macOS, Linux, Windows and FreeBSD"));
     assert!(
         QUESTIONS
             .iter()

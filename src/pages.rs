@@ -45,8 +45,8 @@ pub static PAGES: [Page; 3] = [
         eyebrow: "Download",
         title: "Get LispM, or put it in your own Emacs.",
         meta_title: "Download LispM: Emacs AI Agent Harness — LispM",
-        description: "Install LispM, the Emacs AI agent harness, on macOS or GNU/Linux with one line, \
-             try Emacs 32, or run LispM Agent, Desktop and Browser in your own Emacs.",
+        description: "Install LispM, the Emacs AI agent harness, on macOS, GNU/Linux, Windows or \
+             FreeBSD with one line, try Emacs 32, or run LispM in your own Emacs.",
         body: include_str!("../pages/download.md"),
     },
     Page {
