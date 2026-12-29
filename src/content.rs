@@ -174,6 +174,8 @@ pub enum Language {
     Terminal,
     /// A shell's.
     Shell,
+    /// Windows PowerShell.
+    PowerShell,
     /// Emacs Lisp, for an init file.
     EmacsLisp,
     /// A natural-language prompt for an AI coding agent.
@@ -186,6 +188,7 @@ impl Language {
         match self {
             Language::Terminal => "Terminal",
             Language::Shell => "Shell",
+            Language::PowerShell => "PowerShell",
             Language::EmacsLisp => "Emacs Lisp",
             Language::Prompt => "Prompt",
         }
@@ -195,6 +198,7 @@ impl Language {
     pub const fn fence(self) -> &'static str {
         match self {
             Language::Terminal | Language::Shell => "sh",
+            Language::PowerShell => "powershell",
             Language::EmacsLisp => "elisp",
             Language::Prompt => "text",
         }
@@ -219,6 +223,8 @@ pub struct Step {
     pub text: &'static str,
     /// The line to paste.
     pub snippet: Option<Snippet>,
+    /// An alternate line for another shell (such as PowerShell on Windows).
+    pub alt: Option<(&'static str, Snippet)>,
 }
 
 /// A feature told at length, after a chapter's story: a headline, a
@@ -348,8 +354,8 @@ pub const TAGLINE: &str = "A Lisp Machine for agents.";
 pub const HERO_SUBTITLE: &str = "The native AI agent harness and runtime for GNU Emacs.";
 
 /// The paragraph under the subtitle.
-pub const SUMMARY: &str = "Open-source on macOS and GNU/Linux: conversations are org documents, \
-     tools are Elisp, and GNU Emacs itself is the agent harness.";
+pub const SUMMARY: &str = "Open-source on macOS, GNU/Linux, Windows and FreeBSD: conversations \
+     are org documents, tools are Elisp, and GNU Emacs itself is the agent harness.";
 
 /// The headline of the idea.
 pub const IDEA_HEADLINE: &str = "Editor, OS, and agent harness, one world.";
@@ -1689,8 +1695,8 @@ pub const TITLE: &str = "Emacs AI Agent Harness: A Lisp Machine for Agents — L
 
 /// What search engines show under the title, within the 160 characters
 /// they show: what LispM is, and the agents it runs.
-pub const DESCRIPTION: &str = "LispM is an open-source Emacs Lisp AI agent harness on GNU Emacs \
-     and the Lisp Machine: org-mode chats, Elisp tools, Claude Code and Codex on Mac and Linux.";
+pub const DESCRIPTION: &str = "LispM is an open-source Emacs AI agent harness on the Lisp \
+     Machine: org chats, Elisp tools, Claude Code and Codex on macOS, Linux, Windows and FreeBSD.";
 
 /// What LispM is, in two sentences: the answer search engines, answer
 /// engines and language models are given everywhere they look, the page's
@@ -1801,7 +1807,7 @@ pub const BROWSER_POINTS: [Point; 6] = [
     },
     Point {
         title: "Standalone or Netscape Communicator look",
-        text: "LispM Browser stands on its own in any GNU Emacs 30.1+ built with xwidgets (macOS NS or WebKitGTK on Linux) and renders as a Netscape Communicator window inside LispM Desktop.",
+        text: "LispM Browser stands on its own in any GNU Emacs 30.1+ built with xwidgets (macOS NS, or WebKitGTK on GNU/Linux and FreeBSD) and renders as a Netscape Communicator window inside LispM Desktop.",
     },
 ];
 
@@ -1809,7 +1815,7 @@ pub const BROWSER_POINTS: [Point; 6] = [
 pub const BROWSER_FAQS: [Question; 3] = [
     Question {
         question: "How do I install LispM Browser in my own GNU Emacs?",
-        answer: "LispM Browser runs in GNU Emacs 30.1 or later built with xwidgets (NS on macOS or GTK with WebKitGTK on GNU/Linux). Install it with (use-package lispm-browser :vc (:url \"https://github.com/LispMachineLab/lispm-browser\" :rev :newest) :config (lispm-browser-setup)) and start it with M-x lispm-browser.",
+        answer: "LispM Browser runs in GNU Emacs 30.1 or later built with xwidgets (NS on macOS, or GTK with WebKitGTK on GNU/Linux and FreeBSD). Install it with (use-package lispm-browser :vc (:url \"https://github.com/LispMachineLab/lispm-browser\" :rev :newest) :config (lispm-browser-setup)) and start it with M-x lispm-browser.",
     },
     Question {
         question: "Does LispM Browser support Chrome Web Store extensions like Dark Reader and Rabby?",
@@ -1846,8 +1852,8 @@ pub const QUESTIONS: [Question; 14] = [
                  runtime built on GNU Emacs and the ideas of the Lisp Machine, fifty years in the \
                  making. In LispM, AI coding agents live inside Emacs: conversations are org \
                  documents, tools are Elisp functions, and GNU Emacs itself is the harness. LispM \
-                 runs free on macOS and GNU/Linux with three classic desktops, a WebKit browser, \
-                 an App Store and LispM Remote.",
+                 runs free on macOS, GNU/Linux, Windows and FreeBSD with three classic desktops, a \
+                 WebKit browser, an App Store and LispM Remote.",
     },
     Question {
         question: "How does LispM perform on the FrontierHarness 1.0 benchmark?",
@@ -1941,17 +1947,19 @@ pub const QUESTIONS: [Question; 14] = [
     },
     Question {
         question: "What is the difference between LispM on Emacs 31 and LispM Experimental on Emacs 32?",
-        answer: "Standard LispM runs on GNU Emacs 31.1 on macOS and GNU/Linux with automatic \
-                 Software Update. LispM Experimental runs on development builds of GNU Emacs 32 on \
-                 macOS for capabilities like OpenGL buffers for Doom, and you can switch live \
-                 between Emacs 31 and Emacs 32 in Control Panels → System → Kernel.",
+        answer: "Standard LispM runs on GNU Emacs 31.1 on macOS and GNU/Linux and GNU Emacs 30.1+ \
+                 on Windows and FreeBSD with automatic Software Update. LispM Experimental runs on \
+                 development builds of GNU Emacs 32 on macOS for capabilities like OpenGL buffers \
+                 for Doom, and you can switch live between Emacs 31 and Emacs 32 in Control Panels \
+                 → System → Kernel.",
     },
     Question {
         question: "Is LispM free, and can it run in my own Emacs?",
         answer: "Yes. LispM and its subprojects are free software under the GNU Affero General \
-                 Public License v3+ for macOS 11+ and Debian or Ubuntu GNU/Linux. GNU Emacs 31.1 \
-                 comes bundled, or you can install LispM Agent, LispM Desktop and LispM Browser \
-                 directly inside your own Emacs 30.1 or later.",
+                 Public License v3+ for macOS 11+, Debian or Ubuntu GNU/Linux, Windows 10/11, and \
+                 FreeBSD. GNU Emacs comes bundled or installed automatically, or you can install \
+                 LispM Agent, LispM Desktop and LispM Browser directly inside your own Emacs 30.1 \
+                 or later.",
     },
 ];
 
@@ -1968,30 +1976,42 @@ pub const PRIVACY: &str = "/privacy/";
 pub const DOWNLOAD_HEADLINE: &str = "Get LispM.";
 
 /// The paragraph under it, for those who have never heard of Emacs.
-pub const DOWNLOAD_LEAD: &str = "One line installs LispM on a Mac or on GNU/Linux. GNU Emacs, the \
-     live Lisp editor LispM is built on, comes bundled: you need not know Emacs to begin.";
+pub const DOWNLOAD_LEAD: &str = "One line installs LispM on macOS, GNU/Linux, Windows or FreeBSD. \
+     GNU Emacs, the live Lisp editor LispM is built on, comes bundled or installed automatically: \
+     you need not know Emacs to begin.";
 
 /// LispM's icon.
 pub const APP_ICON: &str = "assets/lispm-app.png";
 
-/// A system LispM installs on, by the same line.
+/// A system LispM installs on.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Platform {
     /// macOS, where LispM is LispM.app.
     Mac,
     /// Debian and Ubuntu, and the systems made from them.
     Linux,
+    /// Native Windows 10 and 11, installed via PowerShell.
+    Windows,
+    /// FreeBSD, using pkg or an existing GNU Emacs 30.1+.
+    FreeBsd,
 }
 
 impl Platform {
     /// Every system LispM installs on, the Mac first.
-    pub const ALL: [Platform; 2] = [Platform::Mac, Platform::Linux];
+    pub const ALL: [Platform; 4] = [
+        Platform::Mac,
+        Platform::Linux,
+        Platform::Windows,
+        Platform::FreeBsd,
+    ];
 
     /// Returns its name.
     pub const fn name(self) -> &'static str {
         match self {
             Platform::Mac => "Mac",
             Platform::Linux => "GNU/Linux",
+            Platform::Windows => "Windows",
+            Platform::FreeBsd => "FreeBSD",
         }
     }
 
@@ -2000,6 +2020,8 @@ impl Platform {
         match self {
             Platform::Mac => "Download for Mac",
             Platform::Linux => "Download for Linux",
+            Platform::Windows => "Download for Windows",
+            Platform::FreeBsd => "Download for FreeBSD",
         }
     }
 
@@ -2008,6 +2030,8 @@ impl Platform {
         match self {
             Platform::Mac => "macOS 11 or later, on Apple silicon or Intel.",
             Platform::Linux => "Debian 12 or 13, or Ubuntu 22.04 or 24.04, on amd64 or arm64.",
+            Platform::Windows => "Windows 10 or 11, on x86_64 or arm64.",
+            Platform::FreeBsd => "FreeBSD, on amd64 or arm64.",
         }
     }
 
@@ -2023,18 +2047,32 @@ impl Platform {
                  xwidgets, in /opt/lispm/emacs with apt, beside any Emacs of the system, and adds \
                  the lispm command and LispM to the applications menu."
             }
+            Platform::Windows => {
+                "On Windows it uses an installed GNU Emacs 30.1+ or installs GNU Emacs and Git \
+                 via winget, adds lispm to your PATH, and puts a LispM shortcut in the Start Menu."
+            }
+            Platform::FreeBsd => {
+                "On FreeBSD it uses an installed GNU Emacs 30.1+ or installs emacs and git via \
+                 pkg, and adds ~/.local/bin/lispm and a desktop entry (install curl first with \
+                 pkg install curl if missing; build editors/emacs with XWIDGETS=on for LispM \
+                 Browser)."
+            }
         }
     }
 
-    /// Returns the system a browser runs on, as its user agent tells: GNU/Linux
-    /// on a desktop running it, else the Mac, whose download is offered
-    /// wherever LispM does not run too. Android and ChromeOS are made from
-    /// Linux but are no GNU/Linux the installer knows.
+    /// Returns the system a browser runs on, as its user agent tells: FreeBSD,
+    /// Windows, or GNU/Linux on a desktop running one of them, else the Mac,
+    /// whose download is offered wherever LispM does not run too. Android and
+    /// ChromeOS are made from Linux but are no GNU/Linux the installer knows.
     pub fn of_user_agent(user_agent: &str) -> Platform {
-        let linux = user_agent.contains("X11")
+        if user_agent.contains("FreeBSD") {
+            Platform::FreeBsd
+        } else if user_agent.contains("Windows NT") {
+            Platform::Windows
+        } else if user_agent.contains("X11")
             && user_agent.contains("Linux")
-            && !user_agent.contains("Android");
-        if linux {
+            && !user_agent.contains("Android")
+        {
             Platform::Linux
         } else {
             Platform::Mac
@@ -2043,10 +2081,10 @@ impl Platform {
 }
 
 /// The systems LispM runs on, under the hero's buttons.
-pub const PLATFORMS: &str = "Free, for macOS and GNU/Linux.";
+pub const PLATFORMS: &str = "Free, for macOS, GNU/Linux, Windows and FreeBSD.";
 
 /// What LispM runs on everywhere, and what it costs.
-pub const REQUIREMENTS: &str = "On GNU Emacs 31.1. Free.";
+pub const REQUIREMENTS: &str = "On GNU Emacs 30.1+ (31.1 bundled on macOS and Linux). Free.";
 
 /// The installer, served beside the page; it runs lispm-desktop's install.sh.
 pub const INSTALLER: &str = "install.sh";
@@ -2057,32 +2095,51 @@ pub const INSTALLER: &str = "install.sh";
 pub const INSTALLER_SOURCE: &str =
     "https://github.com/LispMachineLab/lispm-desktop/blob/main/install.sh";
 
+/// The Windows installer, served beside the page; it runs lispm-desktop's install.ps1.
+pub const INSTALLER_WINDOWS: &str = "install.ps1";
+
+/// The Windows installer the served one runs, to read before running it.
+pub const INSTALLER_WINDOWS_SOURCE: &str =
+    "https://github.com/LispMachineLab/lispm-desktop/blob/main/install.ps1";
+
 /// LispM Desktop's guide to installing LispM, uninstalling it too.
 pub const INSTALLATION: &str = "https://github.com/LispMachineLab/lispm-desktop#installation";
 
-/// The line that installs LispM, or updates it, on every system.
+/// The line that installs LispM, or updates it, on macOS, GNU/Linux, and FreeBSD.
 pub const INSTALL: Snippet = Snippet {
     language: Language::Terminal,
     code: "curl -fsSL https://lispm.ai/install.sh | sh",
+};
+
+/// The line that installs LispM, or updates it, on Windows 10/11 in PowerShell.
+pub const INSTALL_WINDOWS: Snippet = Snippet {
+    language: Language::PowerShell,
+    code: "irm https://lispm.ai/install.ps1 | iex",
 };
 
 /// Installing LispM, step by step.
 pub const DOWNLOAD_STEPS: [Step; 3] = [
     Step {
         title: "Open a terminal.",
-        text: "On a Mac, Terminal is in Applications → Utilities (or press Command-Space and type Terminal).",
+        text: "On a Mac, open Terminal (Command-Space, Terminal). On GNU/Linux or FreeBSD, open \
+               your shell. On Windows, open PowerShell.",
         snippet: None,
+        alt: None,
     },
     Step {
         title: "Paste this line, and press Return.",
-        text: "The same line installs LispM on a Mac and on GNU/Linux, where apt asks for your password.",
+        text: "On macOS, GNU/Linux (apt asks for your password), or FreeBSD (install curl first \
+               if missing):",
         snippet: Some(INSTALL),
+        alt: Some(("On Windows 10 or 11 (PowerShell):", INSTALL_WINDOWS)),
     },
     Step {
         title: "LispM opens.",
         text: "A few minutes later, once Emacs and LispM are in, LispM sits with your apps: in \
-               Applications on a Mac and in the menu on GNU/Linux, where the lispm command opens it.",
+               Applications on a Mac, in the Start Menu and as lispm on Windows, and in the \
+               applications menu and as lispm on GNU/Linux and FreeBSD.",
         snippet: None,
+        alt: None,
     },
 ];
 
@@ -2138,7 +2195,7 @@ pub const AGENT_INSTALL_SNIPPET: Snippet = Snippet {
     language: Language::Prompt,
     code: "Install LispM (https://github.com/LispMachineLab/lispm) on this machine.\n\
            Check my OS and whether I already have Emacs 30.1+ and ~/.emacs.d:\n\
-           - If I don't use Emacs yet, run: curl -fsSL https://lispm.ai/install.sh | sh (keeps everything in ~/.lispm, never touches ~/.emacs.d).\n\
+           - If I don't use Emacs yet, run `curl -fsSL https://lispm.ai/install.sh | sh` on macOS, GNU/Linux, or FreeBSD (install curl first on FreeBSD if missing), or `irm https://lispm.ai/install.ps1 | iex` in PowerShell on Windows (keeps everything in ~/.lispm, never touches ~/.emacs.d).\n\
            - If I already have Emacs 30.1+, ask me whether to try LispM Desktop isolated (`git clone https://github.com/LispMachineLab/lispm-desktop ~/.lispm/lispm-desktop && emacs --init-directory ~/.lispm/lispm-desktop`) or install `lispm-ui`, `lispm-kernel`, `lispm-auth`, and `lispm-agent` via `use-package :vc` in my ~/.emacs.d/init.el.\n\
            Do not overwrite my existing ~/.emacs.d without asking.",
 };

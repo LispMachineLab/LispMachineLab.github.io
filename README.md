@@ -76,7 +76,7 @@ The crate is a library and two binaries: `src/main.rs`, the page in the browser,
   and assets there and add it at the top of `POSTS` in `src/blog/mod.rs`; the tests check that
   everything it names is there and every card is 1200 by 630.
 - `style/site.css` is the films' keynote look.
-- `static/` holds what is copied to the site's root: `robots.txt`, `install.sh`, the icons at
+- `static/` holds what is copied to the site's root: `robots.txt`, `install.sh`, `install.ps1`, the icons at
   addresses that stay put (`favicon.ico`, 16 to 48 pixels, and `apple-touch-icon.png`, 180), and
   `<key>.txt`, the IndexNow key, its own name.
 - `scripts/remote-page.sh` puts [LispM Remote](https://github.com/LispMachineLab/lispm-remote)'s
