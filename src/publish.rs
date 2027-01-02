@@ -113,9 +113,9 @@ pub const KEYWORDS: &str = "Emacs Lisp AI agent harness, Emacs AI agent harness,
      Lisp tool use, Elisp agent, org-mode AI chat, MCP Emacs, Agent Client Protocol Emacs, \
      lispm-acp, Claude Code Emacs, Codex Emacs, Antigravity, Hermes, gptel, agent-shell, \
      macher-agent, anvil.el, FrontierHarness, Terminal-Bench, Common Lisp Emacs kernel, \
-     lispm-kernel, lock-free CSP, Algebraic Agent, Typed Plan IR, Algebraic Sandbox, \
-     Wave-Boundary Continuations, SBCL Prolog Emacs, lispm-prolog, lispm-ui, lispm-characters, \
-     AI browser automation Emacs";
+     lispm-kernel, lock-free CSP, Algebraic Agent, algebraic effects, effect handlers, effect \
+     rows, Typed Plan IR, Algebraic Sandbox, Wave-Boundary Continuations, SBCL Prolog Emacs, \
+     lispm-prolog, lispm-ui, lispm-characters, AI browser automation Emacs";
 
 /// The JSON-LD nodes that every page names by id.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
