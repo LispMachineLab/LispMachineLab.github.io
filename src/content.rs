@@ -854,8 +854,8 @@ pub const AGENTS_SPOTLIGHTS: [Spotlight; 1] = [Spotlight {
 /// What LispM Agent brings, point by point.
 pub const AGENTS_POINTS: [Point; 9] = [
     Point {
-        title: "Algebraic Plan IR & Sandbox",
-        text: "LispM compiles multi-step agent actions into a typed Lisp Plan IR inside lispm-kernel, enforcing AST-level Algebraic Sandbox rules (allowed-ops, disallow-handlers, canonical-digest), wave scheduling and Wave-Boundary Continuations.",
+        title: "Algebraic Effects, Plan IR & Sandbox",
+        text: "LispM compiles multi-step agent actions into a typed Lisp Plan IR with algebraic effects, compile-time effect rows, and effect handlers (perform, allow, handle) inside lispm-kernel, enforcing AST-level Algebraic Sandbox rules (allowed-ops, disallow-handlers, canonical-digest), wave scheduling and Wave-Boundary Continuations.",
     },
     Point {
         title: "Embedded SBCL Prolog (lispm-prolog)",
@@ -1715,8 +1715,9 @@ pub const PROJECTS: [Project; 12] = [
     Project {
         name: "LispM Kernel",
         description: "Lock-free Common Lisp (SBCL) sidecar runtime beside GNU Emacs: CSP workers, \
-                      Typed Plan IR, Algebraic Sandbox, Wave-Boundary Continuations, pure SBCL \
-                      Merkle DAGs, embedded Prolog engine, and bidirectional acp-proxy.",
+                      algebraic effects and effect handlers, Typed Plan IR, Algebraic Sandbox, \
+                      Wave-Boundary Continuations, pure SBCL Merkle DAGs, embedded Prolog engine, \
+                      and bidirectional acp-proxy.",
         repository: "https://github.com/LispMachineLab/lispm-kernel",
         languages: &["Common Lisp", "Emacs Lisp"],
         install: None,
@@ -1821,9 +1822,10 @@ pub const AGENT_DESCRIPTION: &str = "LispM Agent is an Emacs Lisp AI agent harne
 
 /// Search and AI-retrieval keywords for the Agent page.
 pub const AGENT_KEYWORDS: &str = "LispM Agent, Emacs Lisp AI agent harness, Emacs-native agent \
-     runtime, Algebraic Agent, Typed Plan IR, Algebraic Sandbox, Wave-Boundary Continuations, \
-     SBCL Prolog Emacs, lispm-prolog, lispm-acp, Agent Client Protocol Emacs, lispm-characters, \
-     LispM Office, org-mode AI chat, Elisp tools, MCP Emacs, Claude Code Emacs, Codex Emacs, LispM";
+     runtime, Algebraic Agent, algebraic effects, effect handlers, effect rows, Typed Plan IR, \
+     Algebraic Sandbox, Wave-Boundary Continuations, SBCL Prolog Emacs, lispm-prolog, lispm-acp, \
+     Agent Client Protocol Emacs, lispm-characters, LispM Office, org-mode AI chat, Elisp tools, \
+     MCP Emacs, Claude Code Emacs, Codex Emacs, LispM";
 
 /// The Desktop page's path on the site.
 pub const DESKTOP: &str = "/desktop/";
@@ -2066,12 +2068,14 @@ pub const QUESTIONS: [Question; 17] = [
                  your own Emacs 30.1 or later (29.1+ for lispm-acp).",
     },
     Question {
-        question: "What is LispM's Algebraic Agent, Typed Plan IR, and Algebraic Sandbox?",
-        answer: "LispM Kernel includes a typed Lisp Plan IR and AST-level Algebraic Sandbox that \
-                 check, parallelize, and isolate agent actions before execution. Plans support \
-                 selective branching, suspendable :llm and :human effects, Wave-Boundary \
-                 Continuations, pure SBCL content-addressed Merkle DAG merges, canonical AST \
-                 digests, and sandbox allowed-ops and disallow-handlers policies.",
+        question: "What is LispM's Algebraic Agent, algebraic effects, Typed Plan IR, and Algebraic Sandbox?",
+        answer: "LispM Kernel models agent actions with algebraic effects, compile-time effect \
+                 rows, and effect handlers (perform, allow, handle, such as staging :write-fs \
+                 edits as patches with :stage-patch) inside a typed Lisp Plan IR and AST-level \
+                 Algebraic Sandbox. Plans support selective branching, suspendable :llm and \
+                 :human effects, Wave-Boundary Continuations, pure SBCL content-addressed Merkle \
+                 DAG merges, canonical AST digests, and sandbox allowed-ops and disallow-handlers \
+                 policies.",
     },
     Question {
         question: "How does LispM's embedded SBCL Prolog engine work?",
