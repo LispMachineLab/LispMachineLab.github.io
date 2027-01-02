@@ -11,11 +11,12 @@ use super::feed::FEED;
 use super::markdown::escape;
 use super::{Author, CARD, DESCRIPTION, HEADLINE, LEAD, LISPM, POSTS, Post, absolute};
 use crate::content::{
-    AGENT, AGENT_DESCRIPTION, AGENTS_SPOTLIGHTS, AGENTS_STAGES, APPS, APPS_DESCRIPTION, BLOG,
-    BROWSER, BROWSER_DESCRIPTION, BROWSER_FAQS, BROWSER_KEYWORDS, BROWSER_STAGES, Clip, DESKTOP,
-    DESKTOP_DESCRIPTION, DESKTOP_SPOTLIGHTS, DESKTOP_STAGES, DESKTOP_THEMES, DesktopTheme, FILM,
-    IDEA_STAGES, Illustration, Media, QA, QUESTIONS_HEADLINE, QUESTIONS_LEAD, REMOTE,
-    REMOTE_DESCRIPTION, REMOTE_STAGES, SITE, STORE_STAGES, Spotlight, Stage,
+    AGENT, AGENT_DESCRIPTION, AGENT_KEYWORDS, AGENTS_SPOTLIGHTS, AGENTS_STAGES, APPS,
+    APPS_DESCRIPTION, BLOG, BROWSER, BROWSER_DESCRIPTION, BROWSER_FAQS, BROWSER_KEYWORDS,
+    BROWSER_STAGES, Clip, DESKTOP, DESKTOP_DESCRIPTION, DESKTOP_SPOTLIGHTS, DESKTOP_STAGES,
+    DESKTOP_THEMES, DesktopTheme, FILM, IDEA_STAGES, Illustration, Media, QA, QUESTIONS_HEADLINE,
+    QUESTIONS_LEAD, REMOTE, REMOTE_DESCRIPTION, REMOTE_STAGES, SITE, STORE_STAGES, Spotlight,
+    Stage,
 };
 use crate::pages::{self, PAGES, Page};
 use crate::publish::{
@@ -343,6 +344,7 @@ fn feature_page(
     path: &str,
     name: &str,
     description: &str,
+    keywords: &str,
     selectors: &[&str],
     images: &[Illustration],
     clips: &[(&str, Clip)],
@@ -375,7 +377,7 @@ fn feature_page(
          \"mainEntity\":[{}]}}",
         json_string(name),
         json_string(description),
-        json_string(KEYWORDS),
+        json_string(keywords),
         Node::WebSite.reference(),
         Node::Application.reference(),
         Node::Organization.reference(),
@@ -581,6 +583,7 @@ pub fn json_ld(kind: Kind) -> Option<String> {
                     AGENT,
                     "LispM Agent: Native GNU Emacs AI Agent Harness",
                     AGENT_DESCRIPTION,
+                    AGENT_KEYWORDS,
                     &["h1", ".lead", "#benchmark .lead", ".points"],
                     &images,
                     &clips,
@@ -608,6 +611,7 @@ pub fn json_ld(kind: Kind) -> Option<String> {
                     DESKTOP,
                     "LispM Desktop: Three classic desktops, one workspace for agents.",
                     DESKTOP_DESCRIPTION,
+                    KEYWORDS,
                     &["h1", ".lead", ".theme-cards"],
                     &images,
                     &clips,
@@ -665,6 +669,7 @@ pub fn json_ld(kind: Kind) -> Option<String> {
                     APPS,
                     "LispM App Store: Emacs Apps & AI Agent Harnesses",
                     APPS_DESCRIPTION,
+                    KEYWORDS,
                     &["h1", ".lead", ".points"],
                     &images,
                     &clips,
@@ -686,6 +691,7 @@ pub fn json_ld(kind: Kind) -> Option<String> {
                     REMOTE,
                     "LispM Remote: Your agents, in your pocket.",
                     REMOTE_DESCRIPTION,
+                    KEYWORDS,
                     &["h1", ".lead", ".points"],
                     &images,
                     &clips,
@@ -787,6 +793,7 @@ pub fn document(head: &Head, links: &str, page: &str) -> String {
         | Kind::Article(_)
         | Kind::Page(_) => {
             let keywords = match head.kind {
+                Kind::Agent => AGENT_KEYWORDS,
                 Kind::Article(post) => post.keywords,
                 Kind::DesktopMode(theme) => theme.keywords,
                 Kind::Browser => BROWSER_KEYWORDS,
@@ -849,7 +856,7 @@ pub fn document(head: &Head, links: &str, page: &str) -> String {
 }
 
 /// Date the site's main and feature pages were last updated.
-const SITE_UPDATED: &str = "2026-12-16";
+const SITE_UPDATED: &str = "2027-01-02";
 
 /// Returns the stills visibly rendered on the home page: the film's poster,
 /// the three classic desktop themes, each still of `IDEA_STAGES`, and the
@@ -1295,6 +1302,20 @@ mod tests {
             assert_eq!(ld.matches('{').count(), ld.matches('}').count());
             assert_eq!(ld.matches('[').count(), ld.matches(']').count());
         }
+    }
+
+    #[test]
+    fn agent_page_emits_agent_keywords() {
+        let html = document(&agent_head(), "", "");
+        assert!(html.contains(&format!(
+            "<meta name=\"keywords\" content=\"{}\" />",
+            escape(AGENT_KEYWORDS)
+        )));
+        let ld = json_ld(Kind::Agent).unwrap_or_default();
+        assert!(ld.contains(&format!("\"keywords\":{}", json_string(AGENT_KEYWORDS))));
+        assert!(!ld.contains("</script"));
+        assert_eq!(ld.matches('{').count(), ld.matches('}').count());
+        assert_eq!(ld.matches('[').count(), ld.matches(']').count());
     }
 
     #[test]

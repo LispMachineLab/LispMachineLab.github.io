@@ -71,15 +71,21 @@ Keep your existing Emacs config, theme, and keybindings. Install `lispm-agent` a
 
 ### Optional: LispM Browser
 
-Run LispM Browser, the WebKit browser with Vimium keys and Chrome extensions, in an Emacs 30.1 or
-later built with xwidgets
-([github.com/LispMachineLab/lispm-browser](https://github.com/LispMachineLab/lispm-browser)):
+Run LispM Browser, the WebKit browser with Vimium keys, Chrome extensions on macOS, and 11 AI-native S-expression automation tools, in an Emacs 30.1 or later built with xwidgets ([github.com/LispMachineLab/lispm-browser](https://github.com/LispMachineLab/lispm-browser)):
 
 ```elisp
-(package-vc-install "https://github.com/LispMachineLab/lispm-browser")
-(require 'lispm-browser)
-(lispm-browser-setup)
+(use-package lispm-browser
+  :vc (:url "https://github.com/LispMachineLab/lispm-browser" :lisp-dir "lisp" :rev :newest)
+  :config (lispm-browser-setup))
 ```
+
+### Optional standalone plugins
+
+LispM's modular plugins can also be added independently to your Emacs:
+
+- [lispm-acp](https://github.com/LispMachineLab/lispm-acp): standalone Emacs 29.1+ Agent Client Protocol (ACP) client with 8 built-in harness presets (Codex, Claude, Gemini, OpenCode, Copilot, Goose, Qwen, Cursor).
+- [lispm-prolog](https://github.com/LispMachineLab/lispm-prolog): Org-mode Prolog query tools (`prolog_query`, `prolog_explain`) backed by `lispm-kernel`'s embedded SBCL Prolog engine.
+- [lispm-characters](https://github.com/LispMachineLab/lispm-characters): persistent character personas (`@Ada`), hybrid BM25 and embedding RAG knowledge bases, and ComfyUI portrait generation.
 
 ## Ask an agent to install LispM
 

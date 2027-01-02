@@ -852,14 +852,26 @@ pub const AGENTS_SPOTLIGHTS: [Spotlight; 1] = [Spotlight {
 }];
 
 /// What LispM Agent brings, point by point.
-pub const AGENTS_POINTS: [Point; 6] = [
+pub const AGENTS_POINTS: [Point; 9] = [
+    Point {
+        title: "Algebraic Plan IR & Sandbox",
+        text: "LispM compiles multi-step agent actions into a typed Lisp Plan IR inside lispm-kernel, enforcing AST-level Algebraic Sandbox rules (allowed-ops, disallow-handlers, canonical-digest), wave scheduling and Wave-Boundary Continuations.",
+    },
+    Point {
+        title: "Embedded SBCL Prolog (lispm-prolog)",
+        text: "LispM Kernel embeds an SBCL Prolog engine with an Org and Merkle projector, exposing async parallel prolog_query and prolog_explain tools for relational queries across Org-mode workspaces.",
+    },
+    Point {
+        title: "Standalone ACP client (lispm-acp)",
+        text: "LispM ships lispm-acp, a standalone Emacs 29.1+ Agent Client Protocol client with 8 built-in harness presets (codex-acp, claude-acp, gemini-acp, opencode-acp, copilot-acp, goose-acp, qwen-acp, cursor-acp) and a bidirectional kernel acp-proxy.",
+    },
     Point {
         title: "LispM Office",
         text: "Press C-c O for LispM Office, an 8-room pixel office where every agent session has a desk: working agents type, idle agents hold coffee, waiting agents raise a hand, and clicking a desk inspects its work or approves a call.",
     },
     Point {
         title: "Characters (@Ada)",
-        text: "Create persistent agents in LispM's Characters app with a name, portrait, soul and model; each becomes its own desktop app that you, Claude Code and Codex can message by name (@Ada).",
+        text: "Create persistent agents in lispm-characters with a name, portrait, soul, hybrid BM25 and embedding RAG knowledge base, ComfyUI visuals and model; each becomes its own desktop app that you, Claude Code and Codex can message by name (@Ada).",
     },
     Point {
         title: "Skills on demand",
@@ -1274,9 +1286,10 @@ pub const DESKTOP_STAGES: [Stage; 7] = [
     },
     Stage {
         headline: "Common Lisp beside Emacs, and GNU Emacs 31 & 32.",
-        text: "In Control Panels → System → Kernel, turn on the LispM Kernel—a Common Lisp runtime \
-               running beside Emacs that keeps your sessions—and switch live between GNU Emacs \
-               31.1 and experimental GNU Emacs 32.",
+        text: "In Control Panels → System → Kernel, turn on LispM Kernel (a Common Lisp SBCL runtime \
+               with lock-free CSP, Algebraic Plan IR, content-addressed Merkle DAGs, embedded \
+               Prolog and bidirectional acp-proxy) and switch live between GNU Emacs 31.1 and \
+               experimental GNU Emacs 32.",
         media: Media::Picture(Picture {
             image: "assets/screenshots/kernel-panel.webp",
             width: 2000,
@@ -1520,7 +1533,7 @@ const TRUST_POINTS: [Point; 4] = [
     },
     Point {
         title: "Sandboxed and checked",
-        text: "LispM isolates shell commands and MCP servers inside an OS sandbox, checks what Claude Code, Codex and its own agents run, and scans packages against OSV.",
+        text: "LispM isolates shell commands and MCP servers inside an OS sandbox, enforces AST-level Algebraic Sandbox rules (allowed-ops, disallow-handlers, canonical-digest) in lispm-kernel, checks what Claude Code, Codex and its own agents run, and scans packages against OSV.",
     },
     Point {
         title: "Free software",
@@ -1626,7 +1639,7 @@ pub fn illustrations() -> impl Iterator<Item = Illustration> {
 
 /// The projects LispM is made of, those that stand on their own in your
 /// own Emacs first.
-pub const PROJECTS: [Project; 5] = [
+pub const PROJECTS: [Project; 12] = [
     Project {
         name: "LispM Agent",
         description: "AI agents that run inside Emacs: the chat is an org document, the tools are \
@@ -1657,17 +1670,90 @@ pub const PROJECTS: [Project; 5] = [
     },
     Project {
         name: "LispM Browser",
-        description: "A WebKit browser in Emacs: tabs, history and bookmarks, the keyboard as Vimium \
-                      uses pages, and Chrome extensions.",
+        description: "A WebKit browser in Emacs with tabs, Vimium keyboard hints, Chrome \
+                      extensions on macOS, and 11 AI-native S-expression browser automation tools.",
         repository: "https://github.com/LispMachineLab/lispm-browser",
         languages: &["Swift", "Emacs Lisp"],
         install: Some(Install {
             audience: "LispM Browser, in an Emacs 30.1 or later built with xwidgets.",
             snippet: Snippet {
                 language: Language::EmacsLisp,
-                code: "(package-vc-install \"https://github.com/LispMachineLab/lispm-browser\")\n(require 'lispm-browser)\n(lispm-browser-setup)",
+                code: "(use-package lispm-browser\n  :vc (:url \"https://github.com/LispMachineLab/lispm-browser\" :lisp-dir \"lisp\" :rev :newest)\n  :config (lispm-browser-setup))",
             },
         }),
+    },
+    Project {
+        name: "LispM UI",
+        description: "Classic-style SVG UI controls, forms, interactive figures, retro OS looks \
+                      (Mac OS 9, Genera, Windows 3.2, Dracula) and standalone macOS .app packaging \
+                      for any GNU Emacs 30.1+.",
+        repository: "https://github.com/LispMachineLab/lispm-ui",
+        languages: &["Emacs Lisp"],
+        install: Some(Install {
+            audience: "Install LispM UI in any GNU Emacs 30.1+ (graphical, terminal, Windows, or Android) to build classic-look Emacs applications.",
+            snippet: Snippet {
+                language: Language::EmacsLisp,
+                code: "(package-vc-install \"https://github.com/LispMachineLab/lispm-ui\")\n(require 'lispm-ui)",
+            },
+        }),
+    },
+    Project {
+        name: "LispM ACP",
+        description: "Standalone Emacs 29.1+ Agent Client Protocol (ACP) JSON-RPC 2.0 client, \
+                      scoped terminal host, chat UI, and 8 built-in harness presets (Codex, \
+                      Claude, Gemini, OpenCode, Copilot, Goose, Qwen, Cursor).",
+        repository: "https://github.com/LispMachineLab/lispm-acp",
+        languages: &["Emacs Lisp"],
+        install: Some(Install {
+            audience: "Connect GNU Emacs 29.1+ directly to any ACP coding agent, with or without LispM Desktop.",
+            snippet: Snippet {
+                language: Language::EmacsLisp,
+                code: "(use-package lispm-acp\n  :vc (:url \"https://github.com/LispMachineLab/lispm-acp\" :rev :newest))",
+            },
+        }),
+    },
+    Project {
+        name: "LispM Kernel",
+        description: "Lock-free Common Lisp (SBCL) sidecar runtime beside GNU Emacs: CSP workers, \
+                      Typed Plan IR, Algebraic Sandbox, Wave-Boundary Continuations, pure SBCL \
+                      Merkle DAGs, embedded Prolog engine, and bidirectional acp-proxy.",
+        repository: "https://github.com/LispMachineLab/lispm-kernel",
+        languages: &["Common Lisp", "Emacs Lisp"],
+        install: None,
+    },
+    Project {
+        name: "LispM Prolog",
+        description: "Optional Org-mode Prolog query plugin for LispM Agent, backed by \
+                      lispm-kernel's embedded SBCL Prolog engine with async parallel prolog_query \
+                      and prolog_explain tools.",
+        repository: "https://github.com/LispMachineLab/lispm-prolog",
+        languages: &["Emacs Lisp", "Common Lisp"],
+        install: None,
+    },
+    Project {
+        name: "LispM Characters",
+        description: "Optional character personas (@Ada, @Milo, @Juno), per-character hybrid BM25 \
+                      and embedding RAG knowledge bases, Lorebook triggers, and ComfyUI portrait \
+                      generation for LispM Agent.",
+        repository: "https://github.com/LispMachineLab/lispm-characters",
+        languages: &["Emacs Lisp"],
+        install: None,
+    },
+    Project {
+        name: "LispM Auth",
+        description: "Local encrypted credential vault for LispM using Argon2id and \
+                      XChaCha20-Poly1305 inside a standalone Common Lisp daemon.",
+        repository: "https://github.com/LispMachineLab/lispm-auth",
+        languages: &["Common Lisp", "Emacs Lisp"],
+        install: None,
+    },
+    Project {
+        name: "LispM Security",
+        description: "AST callee tracing, tool-call pinning, toxic-flow guards, and OSV package \
+                      vulnerability scanning for LispM agents and skills.",
+        repository: "https://github.com/LispMachineLab/lispm-security",
+        languages: &["Emacs Lisp"],
+        install: None,
     },
     Project {
         name: "LispM App Store",
@@ -1730,8 +1816,14 @@ pub const HOME_QUESTION_COUNT: usize = 5;
 pub const AGENT: &str = "/agent/";
 
 /// The description of the Agent page for search engines, within 160 characters.
-pub const AGENT_DESCRIPTION: &str = "LispM Agent is an Emacs Lisp AI agent harness and Emacs-native \
-     agent runtime: org-mode chats, Elisp tools, TODO approvals, MCP, Claude Code and Codex.";
+pub const AGENT_DESCRIPTION: &str = "LispM Agent is an Emacs Lisp AI agent harness: org-mode chats, \
+     Elisp tools, Algebraic Plan IR, SBCL Prolog, ACP (lispm-acp), MCP, Claude Code and Codex.";
+
+/// Search and AI-retrieval keywords for the Agent page.
+pub const AGENT_KEYWORDS: &str = "LispM Agent, Emacs Lisp AI agent harness, Emacs-native agent \
+     runtime, Algebraic Agent, Typed Plan IR, Algebraic Sandbox, Wave-Boundary Continuations, \
+     SBCL Prolog Emacs, lispm-prolog, lispm-acp, Agent Client Protocol Emacs, lispm-characters, \
+     LispM Office, org-mode AI chat, Elisp tools, MCP Emacs, Claude Code Emacs, Codex Emacs, LispM";
 
 /// The Desktop page's path on the site.
 pub const DESKTOP: &str = "/desktop/";
@@ -1744,13 +1836,14 @@ pub const DESKTOP_DESCRIPTION: &str = "LispM Desktop turns GNU Emacs into an AI 
 pub const BROWSER: &str = "/browser/";
 
 /// The description of the Browser page for search engines, within 160 characters.
-pub const BROWSER_DESCRIPTION: &str = "LispM Browser is a WebKit browser inside GNU Emacs with tabs, \
-     Vimium-style keyboard hints, bookmarks, proxy support and Chrome Web Store extensions on macOS.";
+pub const BROWSER_DESCRIPTION: &str = "LispM Browser is a WebKit browser in GNU Emacs with Vimium \
+     hints, Chrome extensions on macOS, and 11 AI-native S-expression DOM and screenshot tools.";
 
 /// Search and AI-retrieval keywords for the Browser page.
 pub const BROWSER_KEYWORDS: &str = "LispM Browser, Emacs WebKit browser, xwidgets Emacs browser, \
      Chrome extensions Emacs, WKWebExtension Emacs, Vimium Emacs browser, Netscape Communicator \
-     Emacs, Rabby Emacs, LispM";
+     Emacs, Rabby Emacs, AI browser automation Emacs, browser_dom S-expression, WKWebView \
+     browser_screenshot, LispM";
 
 /// Video walkthrough stages shown on `/browser/`.
 pub const BROWSER_STAGES: [Stage; 2] = [
@@ -1784,7 +1877,11 @@ pub const BROWSER_STAGES: [Stage; 2] = [
 ];
 
 /// Feature highlights shown on `/browser/`.
-pub const BROWSER_POINTS: [Point; 6] = [
+pub const BROWSER_POINTS: [Point; 7] = [
+    Point {
+        title: "11 AI-native S-expression tools",
+        text: "When LispM Agent is loaded, LispM Browser registers 11 deferred tools (browser_tabs, browser_open, browser_tab, browser_read, browser_dom, browser_screenshot, browser_act, browser_eval, browser_places, browser_bookmark, browser_extensions) and its bundled skill, returning structured dom.el S-expressions and native macOS WKWebView PNG screenshots.",
+    },
     Point {
         title: "Tabs, history & bookmark.el",
         text: "Every page in LispM Browser is a tab with its favicon and close button; history writes locally to lispm-browser-history-file and bookmarks use Emacs's own bookmark.el.",
@@ -1812,10 +1909,14 @@ pub const BROWSER_POINTS: [Point; 6] = [
 ];
 
 /// Frequently asked questions shown on `/browser/` and in its `FAQPage` JSON-LD.
-pub const BROWSER_FAQS: [Question; 3] = [
+pub const BROWSER_FAQS: [Question; 4] = [
     Question {
         question: "How do I install LispM Browser in my own GNU Emacs?",
-        answer: "LispM Browser runs in GNU Emacs 30.1 or later built with xwidgets (NS on macOS, or GTK with WebKitGTK on GNU/Linux and FreeBSD). Install it with (use-package lispm-browser :vc (:url \"https://github.com/LispMachineLab/lispm-browser\" :rev :newest) :config (lispm-browser-setup)) and start it with M-x lispm-browser.",
+        answer: "LispM Browser runs in GNU Emacs 30.1 or later built with xwidgets (NS on macOS, or GTK with WebKitGTK on GNU/Linux and FreeBSD). Install it with (use-package lispm-browser :vc (:url \"https://github.com/LispMachineLab/lispm-browser\" :lisp-dir \"lisp\" :rev :newest) :config (lispm-browser-setup)) and start it with M-x lispm-browser.",
+    },
+    Question {
+        question: "How can AI agents inspect and drive LispM Browser?",
+        answer: "LispM Browser automatically registers 11 deferred agent tools (browser_tabs, browser_open, browser_tab, browser_read, browser_dom, browser_screenshot, browser_act, browser_eval, browser_places, browser_bookmark and browser_extensions) and its bundled skills/browser.org manual with LispM Agent. Every tool returns structured S-expressions (including dom.el trees), and browser_screenshot captures full-viewport or element PNGs via native macOS WKWebView.",
     },
     Question {
         question: "Does LispM Browser support Chrome Web Store extensions like Dark Reader and Rabby?",
@@ -1845,7 +1946,7 @@ pub const REMOTE_DESCRIPTION: &str = "LispM Remote connects your phone and GNU E
 pub const QA: &str = "/qa/";
 
 /// What people ask about LispM, the first what it is.
-pub const QUESTIONS: [Question; 14] = [
+pub const QUESTIONS: [Question; 17] = [
     Question {
         question: "What is LispM?",
         answer: "LispM is an open-source Emacs Lisp AI agent harness and Emacs-native agent \
@@ -1871,8 +1972,10 @@ pub const QUESTIONS: [Question; 14] = [
                  sandboxed multi-agent workflows on top of gptel, and anvil.el exposes a running \
                  Emacs instance as an MCP server. LispM is a full Emacs Lisp AI agent harness and \
                  Emacs-native agent runtime: native agents keep conversations as org documents, \
-                 gate edits as org-mode TODOs, and run alongside Claude Code, Codex, Antigravity, \
-                 Hermes, Holon and OpenClaw over a local MCP message bus.",
+                 gate edits as org-mode TODOs, run Typed Plan IR inside an SBCL Algebraic Sandbox, \
+                 and also include lispm-acp, a standalone Emacs 29.1+ ACP client with 8 built-in \
+                 harness presets alongside Claude Code, Codex, Antigravity, Hermes, Holon and \
+                 OpenClaw over a local MCP message bus.",
     },
     Question {
         question: "Why build an AI agent harness on GNU Emacs and the Lisp Machine?",
@@ -1925,10 +2028,11 @@ pub const QUESTIONS: [Question; 14] = [
     Question {
         question: "What is LispM Browser, and does it run Chrome extensions?",
         answer: "LispM Browser is a keyboard-driven WebKit browser inside Emacs with tabs, \
-                 history, bookmarks and Vimium-style link hints. On macOS 15.4 and later, LispM \
-                 Browser runs Chrome Web Store extensions at lispm://extensions with \
-                 service-worker support, toolbar popups and M-e actions for extensions like Dark \
-                 Reader and Rabby.",
+                 history, bookmarks, Vimium-style link hints, and 11 AI-native S-expression \
+                 automation tools (browser_read, browser_dom, browser_screenshot, browser_act and \
+                 browser_eval) for LispM Agent. On macOS 15.4 and later, LispM Browser also runs \
+                 Chrome Web Store extensions at lispm://extensions with service-worker support, \
+                 toolbar popups and M-e actions for extensions like Dark Reader and Rabby.",
     },
     Question {
         question: "What apps come in the LispM App Store?",
@@ -1958,8 +2062,31 @@ pub const QUESTIONS: [Question; 14] = [
         answer: "Yes. LispM and its subprojects are free software under the GNU Affero General \
                  Public License v3+ for macOS 11+, Debian or Ubuntu GNU/Linux, Windows 10/11, and \
                  FreeBSD. GNU Emacs comes bundled or installed automatically, or you can install \
-                 LispM Agent, LispM Desktop and LispM Browser directly inside your own Emacs 30.1 \
-                 or later.",
+                 LispM Agent, LispM Desktop, LispM Browser, LispM UI and LispM ACP directly inside \
+                 your own Emacs 30.1 or later (29.1+ for lispm-acp).",
+    },
+    Question {
+        question: "What is LispM's Algebraic Agent, Typed Plan IR, and Algebraic Sandbox?",
+        answer: "LispM Kernel includes a typed Lisp Plan IR and AST-level Algebraic Sandbox that \
+                 check, parallelize, and isolate agent actions before execution. Plans support \
+                 selective branching, suspendable :llm and :human effects, Wave-Boundary \
+                 Continuations, pure SBCL content-addressed Merkle DAG merges, canonical AST \
+                 digests, and sandbox allowed-ops and disallow-handlers policies.",
+    },
+    Question {
+        question: "How does LispM's embedded SBCL Prolog engine work?",
+        answer: "LispM Kernel embeds an SBCL Prolog engine with an Org and Merkle projector, and \
+                 the optional lispm-prolog plugin exposes async parallel prolog_query and \
+                 prolog_explain tools for relational queries over Org-mode workspaces with \
+                 token-budgeted formatting and a toggle in the Agent control panel.",
+    },
+    Question {
+        question: "How does LispM support the Agent Client Protocol (ACP)?",
+        answer: "LispM provides lispm-acp, a standalone Emacs 29.1+ ACP JSON-RPC 2.0 client with \
+                 a directory-scoped terminal host, persistent .eld session store, chat UI, and 8 \
+                 built-in harness presets (codex-acp, claude-acp, gemini-acp, opencode-acp, \
+                 copilot-acp, goose-acp, qwen-acp, cursor-acp), paired with lispm-kernel's \
+                 bidirectional acp-proxy.",
     },
 ];
 
